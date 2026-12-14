@@ -1,0 +1,101 @@
+{%- comment -%}
+  Sitemap 2.10's supporting table — redesign <Specification/>.
+
+  THE TABLE PUBLISHES ITS OWN GAPS. The absences are rows: same label column,
+  same weight, with "Not published yet" where the value goes and a line saying
+  what will be measured. On a page whose argument is "everything here is
+  checkable", a table that admits what it cannot yet state does the argument's
+  work. blue-deep (not grey) on the marker, so a gap never reads as a quieter
+  class of row.
+
+  A wash panel; header 5/7. The rows split at their midpoint into two white
+  tiles, so the list still reads DOWN; on a phone the tiles stack in order.
+  Label and value sit side by side from sm on a fixed 10rem label track.
+
+  Known rows (Spec blocks) come first, then the gaps (Gap blocks).
+{%- endcomment -%}
+{%- liquid
+  assign known = section.blocks | where: 'type', 'spec'
+  assign gaps = section.blocks | where: 'type', 'gap'
+  assign total = known.size | plus: gaps.size
+  assign half = total | plus: 1 | divided_by: 2
+-%}
+<section id="{{ section.settings.anchor | default: 'specification' }}" class="panel scroll-mt-28 bg-wash" {{ section.shopify_attributes }}>
+  <div class="shell pace-base">
+    <div class="grid gap-x-16 gap-y-6 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+        <h2 class="type-h3 mt-4 max-w-[14ch] text-balance">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="type-body self-end text-pretty text-grey lg:col-span-7">
+        {{ section.settings.standfirst }}
+        {%- if section.settings.standfirst_strong != blank %} <span class="text-ink">{{ section.settings.standfirst_strong }}</span>{%- endif -%}
+      </p>
+    </div>
+
+    {%- if total > 0 -%}
+      <div class="mt-12 grid gap-3 lg:mt-16 lg:grid-cols-2 lg:gap-5">
+        {%- for c in (1..2) -%}
+          {%- if c == 2 and half >= total -%}{%- break -%}{%- endif -%}
+          <dl class="tile bg-paper px-5 sm:px-7">
+            {%- assign n = 0 -%}
+            {%- for spec in known -%}
+              {%- assign n = n | plus: 1 -%}
+              {%- if c == 1 and n > half -%}{%- continue -%}{%- endif -%}
+              {%- if c == 2 and n <= half -%}{%- continue -%}{%- endif -%}
+              <div class="border-b border-hairline py-5 last:border-0 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-x-6" {{ spec.shopify_attributes }}>
+                <dt class="eyebrow pt-0.5 text-grey">{{ spec.settings.label }}</dt>
+                <dd class="type-small-body mt-2 max-w-[46ch] text-pretty sm:mt-0">{{ spec.settings.value }}</dd>
+              </div>
+            {%- endfor -%}
+            {%- for spec in gaps -%}
+              {%- assign n = n | plus: 1 -%}
+              {%- if c == 1 and n > half -%}{%- continue -%}{%- endif -%}
+              {%- if c == 2 and n <= half -%}{%- continue -%}{%- endif -%}
+              <div class="border-b border-hairline py-5 last:border-0 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-x-6" {{ spec.shopify_attributes }}>
+                <dt class="eyebrow pt-0.5 text-grey">{{ spec.settings.label }}</dt>
+                <dd class="mt-2 max-w-[46ch] sm:mt-0">
+                  <span class="eyebrow block text-blue-deep">{{ section.settings.pending_label }}</span>
+                  <span class="type-small-body mt-1.5 block text-pretty text-grey">{{ spec.settings.note }}</span>
+                </dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product — specification",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "specification" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Specification" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything we can state." },
+    { "type": "textarea", "id": "standfirst", "label": "Standfirst", "default": "Every figure here is checkable, and every gap is a fact we are still confirming rather than a guess." },
+    { "type": "textarea", "id": "standfirst_strong", "label": "Standfirst, emphasised close", "default": "Weight, height in centimetres, fibre composition and country of manufacture are published the moment they are." },
+    { "type": "text", "id": "pending_label", "label": "Label for gaps", "default": "Not published yet" }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "textarea", "id": "value", "label": "Value" }
+      ]
+    },
+    {
+      "type": "gap",
+      "name": "Not published yet",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "note", "label": "What will be published" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product — specification" }]
+}
+{% endschema %}

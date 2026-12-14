@@ -1,367 +1,264 @@
 /**
- * <hs-buy> — colour, size and quantity-tier selection.
+ * <hs-buy> — colour, size and quantity-tier selection, live prices, and a real
+ * add to cart. Port of the redesign's <BuyWidget/> state, wired to Shopify.
  *
- * Reads the product's real variants from an inline JSON payload, resolves the
- * selected colour + size to a variant id, and keeps the submit button's total,
- * the savings line and availability in step with the chosen tier.
+ * Markup contract (all data attributes, so classes can change freely):
+ *   [data-variants]            JSON: [{ id, available, price, options }]
+ *   [data-colour]              colour buttons, value = option value
+ *   [data-size]                size buttons, value = option value
+ *   [data-tier]                tier buttons: data-qty, data-discount (pence), data-label
+ *   [data-per] [data-total] [data-save]   inside each tier
+ *   [data-colour-name]         the colour legend's live value
+ *   [data-variant-id] [data-quantity]     the form's hidden inputs
+ *   [data-submit] [data-submit-label] [data-submit-total]
+ *   [data-size-fieldset]       scrolled to when no size is chosen
+ *   data-choice-on / data-choice-off on the host: the two class strings of the
+ *   reference's choice() control.
  *
- * Tier totals are derived from the live variant price minus the tier's
- * discount, so they follow a price change in Shopify automatically.
+ * Presets: ?size=m&qty=3&colour=white, and the `hydrosox:buy-preset` window
+ * event ({ size, colour, qty }) a link elsewhere on the page can dispatch.
+ *
+ * Prices: total = variant price × qty − tier discount; per pair is rounded DOWN
+ * in whole pence (the reference's perPair); saving % = discount / gross.
  */
+const BUY_PRESET_EVENT = 'hydrosox:buy-preset';
 
-/** Formats cents using the shop's own money format string. */
 function formatMoney(cents, format) {
   const value = Number(cents) || 0;
-
-  const withDelimiters = (num, precision, thousands, decimal) => {
-    const fixed = (num / 100).toFixed(precision);
-    const [whole, fraction] = fixed.split('.');
+  const group = (num, precision, thousands, decimal) => {
+    const [whole, fraction] = (num / 100).toFixed(precision).split('.');
     const grouped = whole.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, `$1${thousands}`);
     return fraction ? `${grouped}${decimal}${fraction}` : grouped;
   };
-
-  const placeholder = /\{\{\s*(\w+)\s*\}\}/;
-  const match = (format || '${{amount}}').match(placeholder);
-  if (!match) return format || String(value);
-
-  let formatted;
-  switch (match[1]) {
-    case 'amount_no_decimals':
-      formatted = withDelimiters(value, 0, ',', '.');
-      break;
-    case 'amount_with_comma_separator':
-      formatted = withDelimiters(value, 2, '.', ',');
-      break;
-    case 'amount_no_decimals_with_comma_separator':
-      formatted = withDelimiters(value, 0, '.', ',');
-      break;
-    case 'amount_with_space_separator':
-      formatted = withDelimiters(value, 2, ' ', ',');
-      break;
-    case 'amount_no_decimals_with_space_separator':
-      formatted = withDelimiters(value, 0, ' ', ',');
-      break;
-    default:
-      formatted = withDelimiters(value, 2, ',', '.');
-  }
-
-  return (format || '${{amount}}').replace(placeholder, formatted);
+  const fmt = format || '£{{amount}}';
+  const match = fmt.match(/\{\{\s*(\w+)\s*\}\}/);
+  if (!match) return fmt;
+  const styles = {
+    amount: () => group(value, 2, ',', '.'),
+    amount_no_decimals: () => group(value, 0, ',', '.'),
+    amount_with_comma_separator: () => group(value, 2, '.', ','),
+    amount_no_decimals_with_comma_separator: () => group(value, 0, '.', ','),
+    amount_with_space_separator: () => group(value, 2, ' ', ','),
+    amount_no_decimals_with_space_separator: () => group(value, 0, ' ', ','),
+  };
+  return fmt.replace(match[0], (styles[match[1]] || styles.amount)());
 }
+
+/** "Black / Grey" → "black-grey", the id site.ts uses for presets. */
+const toId = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .replace(/\s*\/\s*/g, '-')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
 
 class HSBuy extends HTMLElement {
   connectedCallback() {
-    this.moneyFormat = this.dataset.moneyFormat || '${{amount}}';
+    try {
+      this.variants = JSON.parse(this.querySelector('[data-variants]')?.textContent || '[]');
+    } catch {
+      this.variants = [];
+    }
+    this.money = this.dataset.moneyFormat;
     this.colourIndex = parseInt(this.dataset.colourIndex || '0', 10) - 1;
     this.sizeIndex = parseInt(this.dataset.sizeIndex || '0', 10) - 1;
+    this.on = (this.dataset.choiceOn || '').split(/\s+/).filter(Boolean);
+    this.off = (this.dataset.choiceOff || '').split(/\s+/).filter(Boolean);
 
-    this.variants = this.readVariants();
-    if (!this.variants.length) return;
+    this.colourButtons = [...this.querySelectorAll('[data-colour]')];
+    this.sizeButtons = [...this.querySelectorAll('[data-size]')];
+    this.tierButtons = [...this.querySelectorAll('[data-tier]')];
+    this.form = this.querySelector('[data-buy-form]');
+    this.submit = this.querySelector('[data-submit]');
 
-    this.variantInput = this.querySelector('[data-hs-variant-id]');
-    this.quantityInput = this.querySelector('[data-hs-quantity]');
-    this.submit = this.querySelector('[data-hs-submit]');
-    this.submitLabel = this.querySelector('[data-hs-submit-label]');
-    this.submitTotal = this.querySelector('[data-hs-submit-total]');
-    this.savings = this.querySelector('[data-hs-savings]');
-
-    // Selection state, seeded from whichever variant the server rendered.
-    const initialId = parseInt(this.variantInput?.value || '0', 10);
-    const initial = this.variants.find((v) => v.id === initialId) || this.variants[0];
-    this.selection = {
-      colour: this.colourIndex >= 0 ? initial.options[this.colourIndex] : null,
-      size: this.sizeIndex >= 0 ? initial.options[this.sizeIndex] : null,
+    this.state = {
+      colour: this.colourButtons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.colour ?? null,
+      size: null,
+      qty: parseInt(this.tierButtons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.qty || '1', 10),
     };
+    this.submitLabel = this.querySelector('[data-submit-label]')?.textContent.trim() || '';
 
-    this.tier = this.querySelector('[data-hs-tier].is-selected') || this.querySelector('[data-hs-tier]');
+    this.colourButtons.forEach((b) => b.addEventListener('click', () => this.set({ colour: b.dataset.colour })));
+    this.sizeButtons.forEach((b) => b.addEventListener('click', () => this.set({ size: b.dataset.size })));
+    this.tierButtons.forEach((b) => b.addEventListener('click', () => this.set({ qty: parseInt(b.dataset.qty, 10) })));
+    this.form?.addEventListener('submit', (event) => this.onSubmit(event));
 
-    this.guardSwatches();
-
-    /*
-      The gallery sits beside this element rather than inside it — the layout
-      puts the picture in one column and the form in the other — so it has to be
-      looked up from the section, not from `this`. Scoped to the closest .hs-buy
-      so two widgets on one page never swap each other's picture.
-    */
-    this.gallery = this.closest('.hs-buy')?.querySelector('[data-hs-gallery] img') || null;
-
-    this.bindOptions();
-    this.bindTiers();
-    this.bindGuide();
-    this.update();
-  }
-
-  /**
-   * Keeps the colour swatches intact when a third-party script rewrites them.
-   *
-   * The Restock Rocket app's collection-page script treats any non-product
-   * page as a listing, takes the first button inside the product form to be
-   * the buy button, and replaces it with its own "Preorder" control. On every
-   * landing page that embeds this widget the first button in the form is the
-   * first colour swatch, so the Black swatch lost its dot and label
-   * site-wide. The right place to fix that is the app's settings; this is the
-   * theme's guarantee that its picker stays whole regardless.
-   *
-   * Two things this has to survive, both observed live rather than guessed:
-   * the app runs before this script, so the clean markup cannot come from the
-   * DOM — it is fetched from the Section Rendering API instead; and the app
-   * replaces the element rather than editing it, so nothing here holds a
-   * reference to a button — the container is observed and buttons are looked
-   * up fresh by their option value at repair time.
-   *
-   * Restores are throttled and budgeted: enough to outlast the app's warmup,
-   * finite so a script that reapplies forever gets the last word rather than
-   * a spin loop, with a console warning naming the fight.
-   */
-  guardSwatches() {
-    const container = this.querySelector('.hs-buy__swatches');
-    if (!container || !('MutationObserver' in window) || !window.fetch) return;
-
-    const sectionEl = this.closest('.shopify-section');
-    const sectionId = sectionEl ? sectionEl.id.replace(/^shopify-section-/, '') : null;
-    if (!sectionId) return;
-
-    const cleanByValue = new Map();
-    const healthy = (b) => !!b.querySelector('.hs-buy__swatch-ring');
-    const findByValue = (value) =>
-      [...container.querySelectorAll('.hs-buy__swatch')]
-        .find((b) => b.getAttribute('data-hs-value') === value);
-
-    let budget = 40;
-    let lastRepair = 0;
-    let queued = false;
-
-    const repair = () => {
-      queued = false;
-      const now = Date.now();
-      if (now - lastRepair < 300) {
-        queued = true;
-        setTimeout(repair, 320);
-        return;
-      }
-      let touched = false;
-      cleanByValue.forEach((snap, value) => {
-        const b = findByValue(value);
-        if (!b || healthy(b) || budget <= 0) return;
-        budget -= 1;
-        touched = true;
-        const selectedNow = b.classList.contains('is-selected');
-        const fresh = snap.node.cloneNode(true);
-        fresh.classList.toggle('is-selected', selectedNow);
-        fresh.setAttribute('aria-checked', selectedNow ? 'true' : 'false');
-        b.replaceWith(fresh);
-        // A clone carries no listeners; wire the replacement up like the rest.
-        this.attachOption(fresh);
-        if (budget === 0) {
-          console.warn('hs-buy: swatch guard budget exhausted; an external script keeps rewriting the colour swatches.');
-        }
-      });
-      if (touched) lastRepair = now;
-    };
-
-    fetch(`${window.location.pathname}?sections=${sectionId}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data) => {
-        const html = data[sectionId];
-        if (!html) return;
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        doc.querySelectorAll('.hs-buy__swatch').forEach((clean) => {
-          if (!clean.querySelector('.hs-buy__swatch-ring')) return;
-          const node = clean.cloneNode(true);
-          node.classList.remove('is-selected');
-          cleanByValue.set(clean.getAttribute('data-hs-value'), { node });
-        });
-        if (!cleanByValue.size) return;
-        this.swatchGuard = new MutationObserver(() => {
-          if (queued) return;
-          queued = true;
-          setTimeout(repair, 50);
-        });
-        this.swatchGuard.observe(container, { childList: true, subtree: true, characterData: true });
-        repair();
-      })
-      .catch(() => {
-        // Better a rewritten swatch than a broken widget.
-      });
-  }
-
-  readVariants() {
-    const node = this.querySelector('[data-hs-variants]');
-    if (!node) return [];
-    try {
-      return JSON.parse(node.textContent) || [];
-    } catch {
-      return [];
-    }
-  }
-
-  /* ------------------------------------------------------------- selection */
-
-  bindOptions() {
-    this.querySelectorAll('[data-hs-option]').forEach((button) => this.attachOption(button));
-  }
-
-  // One button's worth of the option binding, callable on its own so the
-  // swatch guard can wire up a freshly rebuilt button.
-  attachOption(button) {
-    button.addEventListener('click', () => {
-      const kind = button.dataset.hsOption;
-      this.selection[kind] = button.dataset.hsValue;
-
-      // Move the checked state across this group only.
-      this.querySelectorAll(`[data-hs-option="${kind}"]`).forEach((sibling) => {
-        const on = sibling === button;
-        sibling.classList.toggle('is-selected', on);
-        sibling.setAttribute('aria-checked', on ? 'true' : 'false');
-      });
-
-      this.update();
+    const params = new URLSearchParams(window.location.search);
+    this.applyPreset({
+      size: params.get('size') ?? undefined,
+      colour: params.get('colour') ?? undefined,
+      qty: Number(params.get('qty')) || undefined,
     });
+    this.onPreset = (event) => this.applyPreset(event.detail || {});
+    window.addEventListener(BUY_PRESET_EVENT, this.onPreset);
+
+    this.render();
   }
 
-  bindTiers() {
-    this.querySelectorAll('[data-hs-tier]').forEach((button) => {
-      button.addEventListener('click', () => {
-        this.tier = button;
-        this.querySelectorAll('[data-hs-tier]').forEach((sibling) => {
-          const on = sibling === button;
-          sibling.classList.toggle('is-selected', on);
-          sibling.setAttribute('aria-checked', on ? 'true' : 'false');
-        });
-        this.update();
-      });
-    });
+  disconnectedCallback() {
+    window.removeEventListener(BUY_PRESET_EVENT, this.onPreset);
   }
 
-  currentVariant() {
-    return this.variants.find((variant) => {
-      if (this.colourIndex >= 0 && variant.options[this.colourIndex] !== this.selection.colour) return false;
-      if (this.sizeIndex >= 0 && variant.options[this.sizeIndex] !== this.selection.size) return false;
+  /** Applies whatever in the preset is valid and ignores the rest. */
+  applyPreset(preset) {
+    const next = {};
+    const size = this.sizeButtons.find((b) => preset.size && (toId(b.dataset.size) === toId(preset.size)));
+    const colour = this.colourButtons.find((b) => preset.colour && toId(b.dataset.colour) === toId(preset.colour));
+    const tier = this.tierButtons.find((b) => preset.qty && parseInt(b.dataset.qty, 10) === Number(preset.qty));
+    if (size) next.size = size.dataset.size;
+    if (colour) next.colour = colour.dataset.colour;
+    if (tier) next.qty = parseInt(tier.dataset.qty, 10);
+    if (Object.keys(next).length) this.set(next);
+  }
+
+  set(patch) {
+    Object.assign(this.state, patch);
+    this.render();
+  }
+
+  /** The variant for the current colour and size. Before a size is chosen, the first size of that colour prices the tiers. */
+  variant() {
+    const matches = this.variants.filter((v) => {
+      if (this.colourIndex >= 0 && this.state.colour && v.options[this.colourIndex] !== this.state.colour) return false;
+      if (this.sizeIndex >= 0 && this.state.size && v.options[this.sizeIndex] !== this.state.size) return false;
       return true;
     });
+    if (this.state.size || this.sizeIndex < 0) return matches[0] || null;
+    return matches.find((v) => v.available) || matches[0] || null;
   }
 
-  update() {
-    const variant = this.currentVariant();
-    const quantity = parseInt(this.tier?.dataset.hsQty || '1', 10);
-    const discount = parseInt(this.tier?.dataset.hsDiscount || '0', 10);
+  choice(button, active) {
+    button.setAttribute('aria-pressed', String(active));
+    button.classList.remove(...(active ? this.off : this.on));
+    button.classList.add(...(active ? this.on : this.off));
+  }
 
-    if (this.quantityInput) this.quantityInput.value = String(quantity);
-    if (this.variantInput && variant) this.variantInput.value = String(variant.id);
+  render() {
+    const { colour, size, qty } = this.state;
 
-    this.refreshTierPrices(variant);
-    this.refreshGallery(variant);
+    this.colourButtons.forEach((b) => {
+      const active = b.dataset.colour === colour;
+      this.choice(b, active);
+      const label = b.querySelector('[data-choice-label]');
+      label?.classList.toggle('font-semibold', active);
+      label?.classList.toggle('text-ink', active);
+      label?.classList.toggle('text-grey', !active);
+    });
+    const colourName = this.querySelector('[data-colour-name]');
+    if (colourName && colour) colourName.textContent = colour;
 
-    const unavailable = !variant || !variant.available;
+    this.sizeButtons.forEach((b) => this.choice(b, b.dataset.size === size));
 
-    if (this.submit) {
-      this.submit.disabled = unavailable;
-      if (this.submitLabel) {
-        this.submitLabel.textContent = !variant
-          ? this.dataset.labelUnavailable
-          : variant.available
-            ? this.dataset.labelAdd
-            : this.dataset.labelSoldOut;
+    const variant = this.variant();
+    const price = variant?.price ?? 0;
+
+    this.tierButtons.forEach((b) => {
+      const q = parseInt(b.dataset.qty, 10);
+      const discount = parseInt(b.dataset.discount || '0', 10);
+      const active = q === qty;
+      this.choice(b, active);
+
+      const tick = b.querySelector('[data-tick]');
+      tick?.classList.toggle('bg-blue', active);
+      tick?.classList.toggle('text-paper', active);
+      tick?.classList.toggle('bg-paper', !active);
+      tick?.classList.toggle('ring-1', !active);
+      tick?.classList.toggle('ring-hairline-strong', !active);
+      tick?.classList.toggle('ring-inset', !active);
+      b.querySelector('[data-tick-icon]')?.classList.toggle('hidden', !active);
+
+      const gross = price * q;
+      const total = Math.max(0, gross - discount);
+      const per = Math.floor(total / q);
+      const pct = gross > 0 ? Math.round((discount / gross) * 100) : 0;
+
+      const save = b.querySelector('[data-save]');
+      if (save) {
+        save.textContent = `Save ${pct}%`;
+        save.classList.toggle('hidden', pct <= 0);
+        save.classList.toggle('bg-paper', active);
+        save.classList.toggle('bg-blue-wash', !active);
       }
-    }
+      const perEl = b.querySelector('[data-per]');
+      if (perEl) perEl.textContent = formatMoney(per, this.money);
+      const totalEl = b.querySelector('[data-total]');
+      if (totalEl) totalEl.textContent = formatMoney(total, this.money);
+    });
 
-    if (!variant) {
-      if (this.submitTotal) this.submitTotal.textContent = '';
-      if (this.savings) this.savings.textContent = '';
+    const tier = this.tierButtons.find((b) => parseInt(b.dataset.qty, 10) === qty) || this.tierButtons[0];
+    const discount = parseInt(tier?.dataset.discount || '0', 10);
+    const total = Math.max(0, price * qty - discount);
+
+    const idInput = this.querySelector('[data-variant-id]');
+    if (idInput && variant) idInput.value = String(variant.id);
+    const qtyInput = this.querySelector('[data-quantity]');
+    if (qtyInput) qtyInput.value = String(qty);
+
+    const totalEl = this.querySelector('[data-submit-total]');
+    if (totalEl) totalEl.textContent = formatMoney(total, this.money);
+
+    // Sold out only once a size is chosen: before that, the tiers are priced
+    // from the colour's first available size and the button still invites a choice.
+    const unavailable = Boolean(size) && (!variant || !variant.available);
+    if (this.submit) this.submit.disabled = unavailable;
+    const label = this.querySelector('[data-submit-label]');
+    if (label) label.textContent = unavailable ? 'Sold out' : this.submitLabel;
+  }
+
+  async onSubmit(event) {
+    event.preventDefault();
+    const { size, qty, colour } = this.state;
+
+    if (this.sizeIndex >= 0 && !size) {
+      window.hsToast?.({ title: this.dataset.sizeError || 'Choose a size first', tone: 'error' });
+      this.querySelector('[data-size-fieldset]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
 
-    const gross = variant.price * quantity;
-    const net = Math.max(0, gross - discount);
-
-    if (this.submitTotal) {
-      this.submitTotal.textContent = variant.available ? formatMoney(net, this.moneyFormat) : '';
-    }
-
-    if (this.savings) {
-      if (discount > 0 && variant.available) {
-        const against = (this.dataset.labelAgainst || 'against __AMOUNT__').replace(
-          '__AMOUNT__',
-          formatMoney(gross, this.moneyFormat)
-        );
-        this.savings.textContent = `${this.dataset.labelSave} ${formatMoney(discount, this.moneyFormat)} ${against}`;
-      } else {
-        this.savings.textContent = '';
-      }
-    }
-  }
-
-  /*
-    Show the selected variant's own photograph.
-
-    Nothing happens unless the variant actually carries an image and it differs
-    from what is already on screen — otherwise every quantity-tier click would
-    reset src and make the browser re-decode the same file.
-
-    `sizes` is left alone: it is a description of the layout, not of the file,
-    and the layout has not changed.
-  */
-  refreshGallery(variant) {
-    const img = this.gallery;
-    if (!img || !variant || !variant.image) return;
-    if (img.getAttribute('src') === variant.image) return;
-
-    img.setAttribute('src', variant.image);
-    if (variant.srcset) img.setAttribute('srcset', variant.srcset);
-    if (variant.alt) img.setAttribute('alt', variant.alt);
-  }
-
-  // Tier rows show the price of the variant actually selected.
-  refreshTierPrices(variant) {
+    const variant = this.variant();
     if (!variant) return;
-    this.querySelectorAll('[data-hs-tier]').forEach((row) => {
-      const qty = parseInt(row.dataset.hsQty || '1', 10);
-      const discount = parseInt(row.dataset.hsDiscount || '0', 10);
-      const net = Math.max(0, variant.price * qty - discount);
 
-      const total = row.querySelector('.hs-buy__tier-total');
-      if (total) total.textContent = formatMoney(net, this.moneyFormat);
+    this.submit.disabled = true;
+    this.submit.setAttribute('aria-busy', 'true');
+    try {
+      const response = await fetch(`${window.Shopify?.routes?.root || '/'}cart/add.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: variant.id, quantity: qty }] }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.description || result.message || 'Could not add to cart');
 
-      const unit = row.querySelector('.hs-buy__tier-unit');
-      if (unit && qty > 1) {
-        unit.textContent = `${formatMoney(Math.round(net / qty), this.moneyFormat)} ${
-          this.dataset.labelPerUnit || ''
-        }`.trim();
-      }
+      const cart = await fetch(`${window.Shopify?.routes?.root || '/'}cart.js`).then((r) => r.json());
+      document.dispatchEvent(new CustomEvent('hs:cart-updated', { detail: { itemCount: cart.item_count, cart } }));
 
-      const save = row.querySelector('.hs-buy__tier-save');
-      if (save && discount > 0) {
-        save.textContent = `${this.dataset.labelSave} ${formatMoney(discount, this.moneyFormat)}`;
-      }
-    });
-  }
-
-  /* ----------------------------------------------------------- size guide */
-
-  bindGuide() {
-    const dialog = this.closest('section')?.querySelector('[data-hs-guide]');
-    if (!dialog) return;
-
-    this.closest('section')
-      ?.querySelectorAll('[data-hs-guide-open]')
-      .forEach((button) =>
-        button.addEventListener('click', () => {
-          if (typeof dialog.showModal === 'function') dialog.showModal();
-          else dialog.setAttribute('open', '');
-        })
-      );
-
-    dialog.querySelectorAll('[data-hs-guide-close]').forEach((button) =>
-      button.addEventListener('click', () => {
-        if (typeof dialog.close === 'function') dialog.close();
-        else dialog.removeAttribute('open');
-      })
-    );
-
-    // Clicking the backdrop closes it, matching the rest of the site's overlays.
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
+      const tier = this.tierButtons.find((b) => parseInt(b.dataset.qty, 10) === qty);
+      window.hsToast?.({
+        title: `${tier?.dataset.label || 'Socks'} ${this.dataset.addedSuffix || 'added to your cart'}`,
+        description: [size && `Size ${size}`, colour].filter(Boolean).join(' · '),
+        action: { label: 'View cart', href: this.dataset.cartUrl || '/cart' },
+        tone: 'success',
+      });
+    } catch (error) {
+      window.hsToast?.({ title: 'Not added', description: error.message, tone: 'error' });
+    } finally {
+      this.submit.removeAttribute('aria-busy');
+      this.render();
+    }
   }
 }
 
 if (!customElements.get('hs-buy')) customElements.define('hs-buy', HSBuy);
+
+/** A link that also preselects the buy block ("Take three pairs"). Works as a plain #buy link without JS. */
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('[data-buy-preset]');
+  if (!link) return;
+  try {
+    const detail = JSON.parse(link.dataset.buyPreset);
+    window.dispatchEvent(new CustomEvent(BUY_PRESET_EVENT, { detail }));
+  } catch {
+    /* a malformed preset is just a link */
+  }
+});

@@ -1,0 +1,124 @@
+{%- comment -%}
+  Close — redesign <PageClose/> (content/sections.tsx) and the hand-built ink
+  closes on the technology, size-guide and wudu pages, which are the same
+  object with one or two extras:
+
+    · a caption under the buttons ("Free UK delivery on every order · 14-day
+      returns · Guest checkout") — technology, size guide;
+    · the size picker (size guide, CRO audit 9 Dec §3.12): the reader has just
+      measured, so the close asks for the band, not for a generic click. Each
+      tile opens the product page with that size already chosen (?size=…#buy);
+    · the large step (wudu): h2 heading, body at reading size.
+
+  Blue primary, grey secondary pill — the grey reads as a light control on ink.
+{%- endcomment -%}
+{%- liquid
+  assign large = false
+  if section.settings.scale == 'large'
+    assign large = true
+  endif
+  assign product_url = section.settings.size_product_url | default: '/products/hydrosox-waterproof-socks'
+  assign size_blocks = section.blocks | where: 'type', 'size'
+-%}
+<section
+  {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+  class="panel bg-ink text-paper{% if section.settings.anchor != blank %} scroll-mt-28{% endif %}"
+  {{ section.shopify_attributes }}
+>
+  <div class="shell pace-base text-center">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow text-blue">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if large -%}
+      <h2 class="type-h2 mx-auto mt-3 max-w-[20ch] text-balance">{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="type-body mx-auto mt-5 max-w-[50ch] text-pretty text-paper-70">{{ section.settings.body }}</p>
+      {%- endif -%}
+    {%- else -%}
+      <h2 class="type-h3 mx-auto mt-3 max-w-[22ch] text-balance">{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="type-small-body mx-auto mt-5 max-w-[50ch] text-pretty text-paper-70">{{ section.settings.body }}</p>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if size_blocks.size > 0 -%}
+      {%- if section.settings.size_intro != blank -%}
+        <p class="type-small-body mt-6 text-paper-70">{{ section.settings.size_intro }}</p>
+      {%- endif -%}
+      <div class="mx-auto mt-4 grid max-w-md grid-cols-2 gap-2 min-[22.5rem]:grid-cols-4">
+        {%- for block in size_blocks -%}
+          <a
+            href="{{ product_url }}?size={{ block.settings.id | default: block.settings.label | downcase | url_encode }}#buy"
+            class="flex flex-col items-center rounded-inner bg-paper/[0.08] py-3 transition-[scale,background-color] duration-160 ease-out active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/[0.16]"
+            {{ block.shopify_attributes }}
+          >
+            <span class="type-h4">{{ block.settings.label }}</span>
+            <span class="tabular type-caption mt-0.5 text-paper-70">{{ block.settings.sub }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+      <div class="{% if size_blocks.size > 0 %}mt-8{% else %}mt-9{% endif %} flex flex-wrap items-center justify-center gap-3">
+        {%- if section.settings.primary_label != blank -%}
+          <a href="{{ section.settings.primary_link | default: '/products/hydrosox-waterproof-socks' }}" class="{% render 'btn', size: 'lg' %}">
+            {{- section.settings.primary_label -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a href="{{ section.settings.secondary_link | default: '/' }}" class="{% render 'btn', variant: 'secondary', size: 'lg' %}">
+            {{- section.settings.secondary_label -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.caption != blank -%}
+      <p class="type-caption mt-5 font-normal text-paper-70">{{ section.settings.caption }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Closing panel",
+  "settings": [
+    {
+      "type": "select", "id": "scale", "label": "Heading size",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "standard"
+    },
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The product" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pick a colour and size." },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "primary_label", "label": "Primary button", "default": "Buy a pair — £20" },
+    { "type": "text", "id": "primary_link", "label": "Primary button link", "default": "/products/hydrosox-waterproof-socks" },
+    { "type": "text", "id": "secondary_label", "label": "Second button" },
+    { "type": "text", "id": "secondary_link", "label": "Second button link" },
+    { "type": "text", "id": "caption", "label": "Caption under the buttons" },
+    { "type": "header", "content": "Size picker" },
+    { "type": "paragraph", "content": "Add Size blocks to show a row of size tiles that open the product page with that size chosen." },
+    { "type": "text", "id": "size_intro", "label": "Line above the sizes", "default": "I measured, and I’m a…" },
+    { "type": "text", "id": "size_product_url", "label": "Product page", "default": "/products/hydrosox-waterproof-socks" }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "Size",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "M" },
+        { "type": "text", "id": "sub", "label": "Shoe sizes", "default": "UK 6-8" },
+        { "type": "text", "id": "id", "label": "Size id", "info": "Lower-case id read by the buy block, e.g. m. Leave empty to use the label." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Closing panel" }]
+}
+{% endschema %}

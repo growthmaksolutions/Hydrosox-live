@@ -1,33 +1,16 @@
-<section class="hs-scheme-paper">
-  <div class="hs-shell hs-pace-base hs-auth">
-    <h1 class="hs-h2 hs-balance hs-page__title">{{ 'customer.activate_account.title' | t }}</h1>
-    {%- form 'activate_customer_password', class: 'hs-auth__form' -%}
-      {%- if form.errors -%}
-        <p class="hs-form-error" role="alert">{{ form.errors | default_errors }}</p>
-      {%- endif -%}
-      <label class="hs-eyebrow hs-muted" for="hs-act-pw">{{ 'customer.activate_account.password' | t }}</label>
-      <input class="hs-field" id="hs-act-pw" type="password" name="customer[password]" autocomplete="new-password">
-      <label class="hs-eyebrow hs-muted" for="hs-act-pw2">{{ 'customer.activate_account.password_confirm' | t }}</label>
-      <input class="hs-field" id="hs-act-pw2" type="password" name="customer[password_confirmation]" autocomplete="new-password">
-      {% render 'hs-button', label: 'customer.activate_account.submit', style: 'primary', type: 'submit', full: true %}
-      {% render 'hs-button', label: 'customer.activate_account.decline', style: 'outline', type: 'submit', name: 'decline', full: true %}
-    {%- endform -%}
+<section>
+  <div class="shell pace-base">
+    <div class="tile mx-auto max-w-[30rem] bg-wash px-6 py-8 sm:px-10 sm:py-10">
+      <h1 class="type-h3 text-balance">{{ 'customer.activate_account.title' | t }}</h1>
+      {%- form 'activate_customer_password', class: 'mt-8 flex flex-col gap-5' -%}
+        {% render 'form-errors', form: form %}
+        {%- assign l_pw = 'customer.activate_account.password' | t -%}
+        {%- assign l_pw2 = 'customer.activate_account.password_confirm' | t -%}
+        {% render 'form-field', id: 'activate-password', label: l_pw, name: 'customer[password]', type: 'password', autocomplete: 'new-password' %}
+        {% render 'form-field', id: 'activate-password-confirm', label: l_pw2, name: 'customer[password_confirmation]', type: 'password', autocomplete: 'new-password' %}
+        <button type="submit" class="mt-2 {% render 'btn', size: 'lg', class: 'w-full' %}">{{ 'customer.activate_account.submit' | t }}</button>
+        <button type="submit" name="decline" class="{% render 'btn', variant: 'outline', size: 'lg', class: 'w-full' %}">{{ 'customer.activate_account.decline' | t }}</button>
+      {%- endform -%}
+    </div>
   </div>
 </section>
-{% comment %}
-
-This file has been rewritten to preserve the original behavior.
-
----
-Changes:
-- from: "{% render 'hs-button', label: 'customer.activate_account.submit' | t, style:
-    'primary', type: 'submit', full: true %}"
-  to: "{% render 'hs-button', label: 'customer.activate_account.submit', style: 'primary',
-    type: 'submit', full: true %}"
-  position: 866..979
-- from: "{% render 'hs-button', label: 'customer.activate_account.decline' | t, style:
-    'outline', type: 'submit', name: 'decline', full: true %}"
-  to: "{% render 'hs-button', label: 'customer.activate_account.decline', style: 'outline',
-    type: 'submit', name: 'decline', full: true %}"
-  position: 986..1117
-{% endcomment %}

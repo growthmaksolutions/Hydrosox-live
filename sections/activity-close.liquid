@@ -1,0 +1,54 @@
+{%- comment -%}
+  Activity page — the close (redesign <ActivityPage/>): centred, one CTA pair,
+  on the ink panel.
+
+  The heading reads "One sock. {meta}." with the activity's meta line used
+  verbatim — it is already sentence-cased; lowercasing it produced "One sock.
+  long days, wet ground." The primary button goes to #buy, not to the product
+  page: the buy block is on this page, one screen tall.
+
+  The trade line (CRO audit §3.6 — the site manager reading the all-day page is
+  buying for a crew) renders only when its link label is filled in.
+{%- endcomment -%}
+<section class="panel bg-ink text-paper">
+  <div class="shell pace-base text-center">
+    <h2 class="type-h3 mx-auto max-w-[22ch] text-balance">{{ section.settings.heading }}</h2>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link | default: '#buy' }}" class="{% render 'btn', size: 'lg' %}">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.secondary_label != blank -%}
+        <a href="{{ section.settings.secondary_link | default: '/#comparison' }}" class="{% render 'btn', variant: 'secondary', size: 'lg' %}">{{ section.settings.secondary_label }}</a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.trade_label != blank -%}
+      <p class="type-small-body mt-8 text-paper-70">
+        {{ section.settings.trade_prefix }}
+        <a
+          href="{{ section.settings.trade_link | default: '/pages/partner-with-us' }}"
+          class="tap font-medium text-blue underline decoration-blue/40 underline-offset-[5px] transition-colors duration-160 ease-out hover:text-paper"
+        >
+          {{- section.settings.trade_label -}}
+        </a>
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Activity close",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One sock. Long days, wet ground." },
+    { "type": "text", "id": "cta_label", "label": "Primary button", "default": "Buy a pair — £20" },
+    { "type": "text", "id": "cta_link", "label": "Primary button link", "default": "#buy" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button", "default": "How it compares" },
+    { "type": "text", "id": "secondary_link", "label": "Secondary button link", "default": "/#comparison" },
+    { "type": "header", "content": "Trade line" },
+    { "type": "text", "id": "trade_prefix", "label": "Text", "default": "Buying for a team?" },
+    { "type": "text", "id": "trade_label", "label": "Link", "info": "Leave empty to hide the line." },
+    { "type": "text", "id": "trade_link", "label": "Link target", "default": "/pages/partner-with-us" }
+  ],
+  "presets": [{ "name": "Activity close" }]
+}
+{% endschema %}

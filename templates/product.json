@@ -10,716 +10,812 @@
 {
   "sections": {
     "breadcrumb": {
-      "type": "breadcrumb",
+      "type": "product-breadcrumb",
       "settings": {
-        "color_scheme": "paper",
         "home_label": "Home",
-        "parent_label": "Waterproof socks",
-        "parent_url": "/pages/waterproof-socks",
-        "current_label": "HydroSox Waterproof Socks"
+        "current_label": ""
       }
     },
-    "buy": {
-      "type": "buy-widget",
+    "main": {
+      "type": "product-main",
       "blocks": {
-        "c1": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image_fallback": "Buy_More_Save_MoreUsers.jpg",
+            "alt": "All four HydroSox colourways standing unsupported side by side — black with grey, white, black with navy, and plain black — each with a woven HydroSox label at the cuff.",
+            "caption": "Four colourways, standing unsupported"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image_fallback": "product-black-pair.webp",
+            "alt": "A pair of black HydroSox crew socks side by side on white, the left and right markings on each foot.",
+            "caption": "Black, left and right"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image_fallback": "activity-hiking-01.webp",
+            "alt": "A walker standing on a rock ledge in black and grey HydroSox crew socks and brown hiking boots, a river valley and forested ridges below.",
+            "caption": "In a boot, on the hill"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image_fallback": "activity-walking-01.webp",
+            "alt": "Brown lace-up boots and black HydroSox crew socks on concrete steps, chinos turned up at the ankle, a flask and a canvas bag alongside.",
+            "caption": "On foot, every day"
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image_fallback": "wet-city-rain.webp",
+            "alt": "A black and grey HydroSox sock in standing water on a wet city street, from our own product film.",
+            "caption": "In the wet — a still from our own film"
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "image_fallback": "product-putting-on.webp",
+            "alt": "Someone seated on a stool pulling on a pair of white HydroSox crew socks, trouser cuffs pushed up.",
+            "caption": "Pulling them on"
+          }
+        },
+        "colour_1": {
           "type": "colour",
           "settings": {
             "value": "Black",
-            "colour_one": "#111111",
-            "colour_two": ""
+            "swatch": "#111111",
+            "accent": "#111111"
           }
         },
-        "c2": {
+        "colour_2": {
           "type": "colour",
           "settings": {
             "value": "Black / Grey",
-            "colour_one": "#111111",
-            "colour_two": "#8b9096"
+            "swatch": "#111111",
+            "accent": "#9aa1a8"
           }
         },
-        "c3": {
+        "colour_3": {
           "type": "colour",
           "settings": {
             "value": "Black / Navy",
-            "colour_one": "#111111",
-            "colour_two": "#1f3160"
+            "swatch": "#111111",
+            "accent": "#1e3a72"
           }
         },
-        "c4": {
+        "colour_4": {
           "type": "colour",
           "settings": {
             "value": "White",
-            "colour_one": "#f4f6f8",
-            "colour_two": ""
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea"
           }
         },
-        "z1": {
+        "size_1": {
           "type": "size",
           "settings": {
             "value": "S",
-            "sublabel": "UK 3-5"
+            "sublabel": "UK 3-5",
+            "foot": "22.0 - 24.0 cm"
           }
         },
-        "z2": {
+        "size_2": {
           "type": "size",
           "settings": {
             "value": "M",
-            "sublabel": "UK 6-8"
+            "sublabel": "UK 6-8",
+            "foot": "24.5 - 26.5 cm"
           }
         },
-        "z3": {
+        "size_3": {
           "type": "size",
           "settings": {
             "value": "L",
-            "sublabel": "UK 9-11"
+            "sublabel": "UK 9-11",
+            "foot": "27.0 - 29.0 cm"
           }
         },
-        "z4": {
+        "size_4": {
           "type": "size",
           "settings": {
             "value": "XL",
-            "sublabel": "UK 12-14"
+            "sublabel": "UK 12-14",
+            "foot": "29.5 - 32.0 cm"
           }
         },
-        "t1": {
+        "tier_1": {
           "type": "tier",
           "settings": {
             "label": "Single pair",
             "quantity": 1,
-            "discount_pence": 0
+            "discount_pence": 0,
+            "badge": ""
           }
         },
-        "t2": {
+        "tier_2": {
           "type": "tier",
           "settings": {
             "label": "Two pairs",
             "quantity": 2,
-            "discount_pence": 301
+            "discount_pence": 301,
+            "badge": "Most popular"
           }
         },
-        "t3": {
+        "tier_3": {
           "type": "tier",
           "settings": {
             "label": "Three pairs",
             "quantity": 3,
-            "discount_pence": 701
+            "discount_pence": 701,
+            "badge": ""
           }
         },
-        "t4": {
+        "tier_4": {
           "type": "tier",
           "settings": {
             "label": "Four pairs",
             "quantity": 4,
-            "discount_pence": 1201
+            "discount_pence": 1201,
+            "badge": ""
           }
         },
-        "t5": {
+        "tier_5": {
           "type": "tier",
           "settings": {
             "label": "Five pairs",
             "quantity": 5,
-            "discount_pence": 2001
+            "discount_pence": 2001,
+            "badge": "Best value"
           }
         },
-        "r1": {
-          "type": "trust",
+        "term_1": {
+          "type": "term",
           "settings": {
             "label": "Delivery",
-            "value": "Free UK delivery on every order — single pairs included, as an exclusive offer"
+            "text": "Free UK delivery on every order",
+            "wide": false
           }
         },
-        "r2": {
-          "type": "trust",
+        "term_2": {
+          "type": "term",
           "settings": {
-            "label": "Sent from",
-            "value": "Our UK warehouse"
+            "label": "Dispatch",
+            "text": "UK company, UK warehouse",
+            "wide": false
           }
         },
-        "r3": {
-          "type": "trust",
+        "term_3": {
+          "type": "term",
           "settings": {
-            "label": "Returns",
-            "value": "14 days, no reason needed"
+            "label": "Checkout",
+            "text": "Guest — no account required",
+            "wide": false
           }
         },
-        "r4": {
-          "type": "trust",
+        "term_4": {
+          "type": "term",
           "settings": {
-            "label": "Pay with",
-            "value": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
-          }
-        },
-        "l1": {
-          "type": "link",
-          "settings": {
-            "label": "Full product details",
-            "link": "",
-            "use_product_url": true
-          }
-        },
-        "l2": {
-          "type": "link",
-          "settings": {
-            "label": "How it is built",
-            "link": "/#construction",
-            "use_product_url": false
-          }
-        },
-        "l3": {
-          "type": "link",
-          "settings": {
-            "label": "Delivery and sizing",
-            "link": "/#faq",
-            "use_product_url": false
-          }
-        },
-        "g1": {
-          "type": "guide_row",
-          "settings": {
-            "size": "S",
-            "foot_length": "22.0 - 24.0 cm",
-            "uk_shoe": "UK 3-5"
-          }
-        },
-        "g2": {
-          "type": "guide_row",
-          "settings": {
-            "size": "M",
-            "foot_length": "24.5 - 26.5 cm",
-            "uk_shoe": "UK 6-8"
-          }
-        },
-        "g3": {
-          "type": "guide_row",
-          "settings": {
-            "size": "L",
-            "foot_length": "27.0 - 29.0 cm",
-            "uk_shoe": "UK 9-11"
-          }
-        },
-        "g4": {
-          "type": "guide_row",
-          "settings": {
-            "size": "XL",
-            "foot_length": "29.5 - 32.0 cm",
-            "uk_shoe": "UK 12-14"
-          }
-        },
-        "n1": {
-          "type": "guide_note",
-          "settings": {
-            "label": "How to measure",
-            "body": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark."
-          }
-        },
-        "n2": {
-          "type": "guide_note",
-          "settings": {
-            "label": "Between two sizes",
-            "body": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
+            "label": "Payment",
+            "text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay",
+            "wide": true
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "z1",
-        "z2",
-        "z3",
-        "z4",
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "l1",
-        "l2",
-        "l3",
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "n1",
-        "n2"
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "colour_1",
+        "colour_2",
+        "colour_3",
+        "colour_4",
+        "size_1",
+        "size_2",
+        "size_3",
+        "size_4",
+        "tier_1",
+        "tier_2",
+        "tier_3",
+        "tier_4",
+        "tier_5",
+        "term_1",
+        "term_2",
+        "term_3",
+        "term_4"
       ],
       "settings": {
-        "product": "hydrosox-waterproof-socks",
-        "color_scheme": "paper",
-        "anchor_id": "buy",
-        "eyebrow": "Order",
-        "heading": "Choose your colour and size",
-        "lede": "<p>Waterproof socks for hiking, work, cycling, running and wudu. Four colours, four sizes, from £20 a pair.</p>",
-        "image_alt": "The four HydroSox colourways side by side: black with grey, white, black with navy and black.",
         "colour_option_name": "Colour",
         "size_option_name": "Size",
-        "delivery_charge_pence": 499,
-        "delivery_label": "delivery",
-        "total_label": "total",
+        "anchor": "buy",
+        "title": "",
+        "strapline": "Three-layer Porelle® membrane · Crew height · Unisex",
+        "per_pair_suffix": "per pair",
+        "colour_label": "Colour",
+        "size_label": "Size",
         "quantity_label": "Quantity",
-        "default_quantity": 3,
-        "add_label": "Add to cart",
-        "save_label": "Save",
-        "per_unit_label": "per pair",
-        "empty_help": "Choose a product for this section in the theme editor.",
+        "default_colour": "Black",
+        "default_quantity": 2,
+        "cta_label": "Add to cart",
+        "sold_out_label": "Sold out",
+        "size_error": "Choose a size first",
+        "added_suffix": "added",
+        "saving_line": "You save [pct]% against buying single pairs",
+        "delivery_line": "Free UK delivery on every order",
+        "delivery_note": "No delivery date is quoted anywhere on this site yet. Stock is not confirmed, and we will not print a speed we cannot meet.",
+        "show_bar": true,
+        "gallery_label": "Product photos",
+        "proof_title": "Our own film · Straight through the puddle",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns",
+        "proof_video_file": "wet-running.mp4",
+        "proof_poster_file": "wet-running.webp",
         "guide_label": "Size guide",
         "guide_heading": "Size guide",
         "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
-        "guide_col_size": "Size",
-        "guide_col_length": "Foot length",
-        "guide_col_shoe": "UK shoe",
+        "guide_how": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark.",
+        "guide_between": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane.",
         "guide_link_label": "The full sizing and fit guide",
-        "guide_link_url": "/pages/size-guide",
-        "guide_close_label": "Close",
-        "ladder_note": "Two is the most common order. A pair needs a day to air dry, so a second one means there is always a dry pair ready.",
-        "offer_label": "Exclusive offer — free UK delivery on a single pair"
+        "guide_link_url": "/pages/size-guide"
       }
     },
-    "about": {
-      "type": "detail-folds",
-      "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "what-it-is",
-        "eyebrow": "What it is",
-        "heading": "What it is",
-        "head_note": "<p>A crew-height waterproof sock built in three layers: a knitted lining against your skin, a Porelle® waterproof layer in the middle, and a tough knit on the outside. One height, one build, four colours, four sizes. The same sock whether you bought it for a hill, a commute, a shift or for wudu.</p>",
-        "shots_aspect": "1 / 1",
-        "cta_label": "Buy a pair",
-        "cta_url": "#buy",
-        "cta_note": "Back to the top of the page — size, colour and quantity are all there."
-      },
+    "details": {
+      "type": "product-details",
       "blocks": {
-        "d1": {
-          "type": "image",
+        "fact_1": {
+          "type": "fact",
           "settings": {
-            "image_fallback": "diagram-anatomy.jpg",
-            "image_alt": "Anatomy diagram of a HydroSox sock labelling the ribbed cuff, breathable mesh panel, seamless toe, heel-fit shaping and non-slip sole.",
+            "label": "Waterproof layer",
+            "value": "Porelle® membrane"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Build",
+            "value": "Three layers"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Sizes",
+            "value": "UK 3 to 14"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Price",
+            "value": "From £20 a pair"
+          }
+        },
+        "figure_1": {
+          "type": "figure",
+          "settings": {
+            "image_fallback": "HydroSox.jpg",
+            "alt": "Anatomy diagram of a HydroSox sock labelling the ribbed cuff, breathable mesh panel, seamless toe, heel-fit shaping and non-slip sole.",
             "caption": "Anatomy — cuff, mesh panel, seamless toe, heel-fit"
           }
         },
-        "d2": {
-          "type": "image",
+        "figure_2": {
+          "type": "figure",
           "settings": {
-            "image_fallback": "diagram-layers.jpg",
-            "image_alt": "Cutaway diagram of the three-layer fabric: the Porelle® waterproof barrier, the moisture-management layer, and the breathable inner face.",
+            "image_fallback": "Fabric_Details.jpg",
+            "alt": "Cutaway diagram of the three-layer fabric: the Porelle® waterproof barrier, the moisture-management layer, and the breathable inner face.",
             "caption": "The three layers, in section"
           }
         },
-        "f1": {
-          "type": "fold",
+        "panel_1": {
+          "type": "panel",
           "settings": {
-            "title": "Three-layer construction",
-            "note": "The mechanism behind the waterproof claim, layer by layer."
+            "summary": "Three-layer construction",
+            "anchor": "construction",
+            "lede": "The mechanism behind the waterproof claim, layer by layer.",
+            "unpublished": ""
           }
         },
-        "w1": {
+        "panel_1_row_1": {
           "type": "row",
           "settings": {
-            "title": "Inner layer",
-            "body": "<p>A soft knitted lining that moves sweat off the foot and stops the membrane sitting against the skin.</p>"
+            "term": "Inner layer",
+            "detail": "A soft knitted lining against your foot. It moves sweat away and keeps the waterproof layer off your skin."
           }
         },
-        "w2": {
+        "panel_1_row_2": {
           "type": "row",
           "settings": {
-            "title": "Porelle® membrane",
-            "body": "<p>A licensed third-party waterproof-breathable membrane — not a name we invented. Water cannot get in; vapour from the foot can get out.</p>"
+            "term": "Waterproof layer",
+            "detail": "A Porelle® membrane — a licensed third-party layer, not a name we invented. Water can’t get in; sweat vapour from your foot can get out. PFOA free."
           }
         },
-        "w3": {
+        "panel_1_row_3": {
           "type": "row",
           "settings": {
-            "title": "Outer layer",
-            "body": "<p>The knitted face that takes the abrasion inside a boot or shoe, and holds the sock's shape when it is not being worn.</p>"
+            "term": "Outer layer",
+            "detail": "The knitted face that takes the rubbing inside your boot or shoe, and holds the sock’s shape when you’re not wearing it."
           }
         },
-        "f2": {
-          "type": "fold",
+        "panel_2": {
+          "type": "panel",
           "settings": {
-            "title": "What it will not do",
-            "note": "The limits are real and physical. No competitor in the mapped set states theirs."
+            "summary": "What it will not do",
+            "anchor": "limits",
+            "lede": "The limits are real and physical. No competitor in the mapped set states theirs.",
+            "unpublished": ""
           }
         },
-        "w4": {
+        "panel_2_row_1": {
           "type": "row",
           "settings": {
-            "title": "They are not a boot replacement.",
-            "body": "<p>One component of a system. If your footwear is wrong for the ground, this will not fix it.</p>"
+            "term": "They won’t replace your boots.",
+            "detail": "If your footwear is wrong for the ground, socks won’t fix it. These keep your feet dry. They don’t add grip or ankle support."
           }
         },
-        "w5": {
+        "panel_2_row_2": {
           "type": "row",
           "settings": {
-            "title": "Water over the cuff gets in.",
-            "body": "<p>A sock is open at the top. Go deeper than the cuff and you are wet, and no waterproof sock behaves otherwise.</p>"
+            "term": "Water can get in over the top.",
+            "detail": "A sock is open at the top. Step into water deeper than the sock and it fills up, the same as any sock would."
           }
         },
-        "w6": {
+        "panel_2_row_3": {
           "type": "row",
           "settings": {
-            "title": "They are not indestructible.",
-            "body": "<p>A membrane is a membrane. Abrasion, toenails and the wrong wash cycle will eventually end one.</p>"
+            "term": "They won’t last forever.",
+            "detail": "Toenails, sharp stones and a tumble dryer will all finish off a waterproof layer. Looked after properly, they last a long time."
           }
         },
-        "w7": {
+        "panel_2_row_4": {
           "type": "row",
           "settings": {
-            "title": "Breathable does not mean dry inside.",
-            "body": "<p>Work hard enough and you will sweat faster than any membrane can move vapour. Breathability slows that. It does not repeal it.</p>"
+            "term": "You can still get sweaty feet.",
+            "detail": "Work hard enough and you’ll sweat faster than the membrane can cope with. It slows it down. It doesn’t stop it."
           }
         }
       },
       "block_order": [
-        "d1",
-        "d2",
-        "f1",
-        "w1",
-        "w2",
-        "w3",
-        "f2",
-        "w4",
-        "w5",
-        "w6",
-        "w7"
-      ]
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "figure_1",
+        "figure_2",
+        "panel_1",
+        "panel_1_row_1",
+        "panel_1_row_2",
+        "panel_1_row_3",
+        "panel_2",
+        "panel_2_row_1",
+        "panel_2_row_2",
+        "panel_2_row_3",
+        "panel_2_row_4"
+      ],
+      "settings": {
+        "anchor": "details",
+        "eyebrow": "What it is",
+        "heading": "A membrane, sealed inside a knitted sock.",
+        "body": "<p>A crew-height sock with a waterproof-breathable membrane sealed between two knitted layers. You wear them under the boots, shoes or trainers you already own — the water that gets past your footwear stops at the sock.</p><p>They are built for the days the forecast is wrong: a hill walk that turns, a commute in the rain, a shift that runs long on wet ground. One pair covers most of what a British year does to your feet.</p>",
+        "unpublished_label": "Not published yet",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "cta_note": "Back to the top of the page — size, colour and quantity are all there."
+      }
     },
     "specification": {
-      "type": "content-columns",
+      "type": "product-specification",
+      "blocks": {
+        "spec_1": {
+          "type": "spec",
+          "settings": {
+            "label": "Construction",
+            "value": "Three layers: knitted lining, membrane, knitted wear face."
+          }
+        },
+        "spec_2": {
+          "type": "spec",
+          "settings": {
+            "label": "Membrane",
+            "value": "Porelle®, licensed third-party waterproof-breathable laminate."
+          }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": {
+            "label": "Height",
+            "value": "Crew."
+          }
+        },
+        "spec_4": {
+          "type": "spec",
+          "settings": {
+            "label": "Sizes",
+            "value": "S (UK 3–5) · M (UK 6–8) · L (UK 9–11) · XL (UK 12–14)."
+          }
+        },
+        "spec_5": {
+          "type": "spec",
+          "settings": {
+            "label": "Sized on",
+            "value": "Foot length in centimetres, not shoe size."
+          }
+        },
+        "spec_6": {
+          "type": "spec",
+          "settings": {
+            "label": "Colours",
+            "value": "Black · Black / Grey · Black / Navy · White."
+          }
+        },
+        "spec_7": {
+          "type": "spec",
+          "settings": {
+            "label": "Chemistry",
+            "value": "PFOA free."
+          }
+        },
+        "spec_8": {
+          "type": "spec",
+          "settings": {
+            "label": "Care",
+            "value": "Cool wash, no softener, no bleach, air dry, never tumble dry or iron."
+          }
+        },
+        "spec_9": {
+          "type": "spec",
+          "settings": {
+            "label": "Warranty",
+            "value": "Covered by UK consumer law: if a seam fails through a fault, we replace or refund."
+          }
+        },
+        "spec_10": {
+          "type": "spec",
+          "settings": {
+            "label": "Origin",
+            "value": "UK company, UK warehouse."
+          }
+        },
+        "spec_11": {
+          "type": "spec",
+          "settings": {
+            "label": "Price",
+            "value": "£20.00 a pair, £18.49 a pair in a 2-pack, £17.66 a pair in a 3-pack, £16.99 a pair in a 4-pack, £15.99 a pair in a 5-pack"
+          }
+        },
+        "gap_1": {
+          "type": "gap",
+          "settings": {
+            "label": "Weight",
+            "note": "Per pair, in grams."
+          }
+        },
+        "gap_2": {
+          "type": "gap",
+          "settings": {
+            "label": "Height in centimetres",
+            "note": "Cuff to sole, measured flat."
+          }
+        },
+        "gap_3": {
+          "type": "gap",
+          "settings": {
+            "label": "Fibre composition",
+            "note": "Percentage split across the three layers."
+          }
+        },
+        "gap_4": {
+          "type": "gap",
+          "settings": {
+            "label": "Country of manufacture",
+            "note": "The factory, not the company address."
+          }
+        }
+      },
+      "block_order": [
+        "spec_1",
+        "spec_2",
+        "spec_3",
+        "spec_4",
+        "spec_5",
+        "spec_6",
+        "spec_7",
+        "spec_8",
+        "spec_9",
+        "spec_10",
+        "spec_11",
+        "gap_1",
+        "gap_2",
+        "gap_3",
+        "gap_4"
+      ],
       "settings": {
-        "color_scheme": "wash",
-        "layout": "definition",
-        "numbered": false,
-        "anchor_id": "specification",
+        "anchor": "specification",
         "eyebrow": "Specification",
-        "heading": "The full specification",
-        "lede": ""
-      },
-      "blocks": {
-        "sp1": {
-          "type": "item",
-          "settings": {
-            "title": "Build",
-            "body": "<p>Three layers: knitted lining, waterproof layer, outer knit</p>"
-          }
-        },
-        "sp2": {
-          "type": "item",
-          "settings": {
-            "title": "Waterproof layer",
-            "body": "<p>Porelle® membrane</p>"
-          }
-        },
-        "sp3": {
-          "type": "item",
-          "settings": {
-            "title": "Height",
-            "body": "<p>Crew</p>"
-          }
-        },
-        "sp4": {
-          "type": "item",
-          "settings": {
-            "title": "Sizes",
-            "body": "<p>S (UK 3–5) · M (UK 6–8) · L (UK 9–11) · XL (UK 12–14)</p>"
-          }
-        },
-        "sp5": {
-          "type": "item",
-          "settings": {
-            "title": "Sized by",
-            "body": "<p>Foot length in centimetres, not shoe size</p>"
-          }
-        },
-        "sp6": {
-          "type": "item",
-          "settings": {
-            "title": "Colours",
-            "body": "<p>Black · Black / Grey · Black / Navy · White</p>"
-          }
-        },
-        "sp7": {
-          "type": "item",
-          "settings": {
-            "title": "Care",
-            "body": "<p>Cool wash, no softener, no bleach, air dry, never tumble dry or iron</p>"
-          }
-        },
-        "sp8": {
-          "type": "item",
-          "settings": {
-            "title": "Warranty",
-            "body": "<p>Your statutory rights apply in full. No extra warranty at present.</p>"
-          }
-        },
-        "sp9": {
-          "type": "item",
-          "settings": {
-            "title": "Sent from",
-            "body": "<p>Our UK warehouse</p>"
-          }
-        },
-        "sp10": {
-          "type": "item",
-          "settings": {
-            "title": "Price",
-            "body": "<p>£20.00 a pair, or £16.00 each in a five-pack</p>"
-          }
-        }
-      },
-      "block_order": [
-        "sp1",
-        "sp2",
-        "sp3",
-        "sp4",
-        "sp5",
-        "sp6",
-        "sp7",
-        "sp8",
-        "sp9",
-        "sp10"
-      ]
+        "heading": "Everything we can state.",
+        "standfirst": "Every figure here is checkable, and every gap is a fact we are still confirming rather than a guess.",
+        "standfirst_strong": "Weight, height in centimetres, fibre composition and country of manufacture are published the moment they are.",
+        "pending_label": "Not published yet"
+      }
     },
-    "colourways": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "stack",
-        "numbered": false,
-        "gallery_aspect": "4 / 5",
-        "anchor_id": "colourways",
-        "eyebrow": "Colours",
-        "heading": "The four colours"
-      },
+    "colours": {
+      "type": "product-colours",
       "blocks": {
-        "cw1": {
-          "type": "item",
+        "colour_1": {
+          "type": "colour",
           "settings": {
-            "title": "Black",
-            "body": "<p>Disappears under work trousers and inside a boot. The most forgiving on wet ground.</p>",
-            "image_fallback": "colour-black.webp",
-            "image_alt": "HydroSox waterproof socks in black, crew height, shown upright"
+            "name": "Black",
+            "swatch": "#111111",
+            "accent": "#111111",
+            "note": "No contrast panel. The one that reads as an ordinary sock under work trousers."
           }
         },
-        "cw2": {
-          "type": "item",
+        "colour_2": {
+          "type": "colour",
           "settings": {
-            "title": "Black / Grey",
-            "body": "<p>The everyday pair. Enough contrast to look deliberate with trainers, dark enough to survive a muddy day.</p>",
-            "image_fallback": "colour-black-grey.webp",
-            "image_alt": "HydroSox waterproof socks in black / grey, crew height, shown upright"
+            "name": "Black / Grey",
+            "swatch": "#111111",
+            "accent": "#9aa1a8",
+            "note": "Grey panel down the foot, black cuff. The one most people pick first."
           }
         },
-        "cw3": {
-          "type": "item",
+        "colour_3": {
+          "type": "colour",
           "settings": {
-            "title": "Black / Navy",
-            "body": "<p>The same idea in a colder tone. Sits better with blue and grey kit.</p>",
-            "image_fallback": "colour-black-navy.webp",
-            "image_alt": "HydroSox waterproof socks in black / navy, crew height, shown upright"
+            "name": "Black / Navy",
+            "swatch": "#111111",
+            "accent": "#1e3a72",
+            "note": "Navy panel in place of the grey. Same sock, colder tone."
           }
         },
-        "cw4": {
-          "type": "item",
+        "colour_4": {
+          "type": "colour",
           "settings": {
-            "title": "White",
-            "body": "<p>The running and cycling pair. Shows the dirt, and it’s the one people photograph.</p>",
-            "image_fallback": "colour-white.webp",
-            "image_alt": "HydroSox waterproof socks in white, crew height, shown upright"
+            "name": "White",
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea",
+            "note": "The only light colourway — and the only one that will show you exactly what you walked through."
           }
         }
       },
       "block_order": [
-        "cw1",
-        "cw2",
-        "cw3",
-        "cw4"
-      ]
+        "colour_1",
+        "colour_2",
+        "colour_3",
+        "colour_4"
+      ],
+      "settings": {
+        "anchor": "colours",
+        "eyebrow": "Colours",
+        "heading": "Four, and what each is for.",
+        "standfirst": "One sock in four finishes. There is no technical difference between them — the membrane, the knit and the sizing are identical, so the only thing you are choosing is what it looks like at the ankle."
+      }
     },
     "sizing": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "wash",
-        "layout": "panel",
-        "numbered": false,
-        "anchor_id": "sizing",
-        "eyebrow": "Sizing",
-        "heading": "Getting the size right",
-        "lede": "<p>Shoe sizes aren’t consistent between brands. Foot length is, and it’s what actually has to fit inside the sock.</p>",
-        "link_label": "Open the size guide",
-        "link_url": "/pages/size-guide"
-      },
+      "type": "product-sizing",
       "blocks": {
-        "sz1": {
-          "type": "item",
+        "note_1": {
+          "type": "note",
           "settings": {
-            "title": "Four sizes",
-            "body": "<p>S fits UK 3–5, M fits UK 6–8, L fits UK 9–11, XL fits UK 12–14. Each one is set by foot length in centimetres, published in full on the size guide.</p>"
+            "term": "Four bands",
+            "detail": "S fits UK 3–5, M fits UK 6–8, L fits UK 9–11, XL fits UK 12–14. Each band is set by foot length in centimetres, published in full on the size guide."
           }
         },
-        "sz2": {
-          "type": "item",
+        "note_2": {
+          "type": "note",
           "settings": {
-            "title": "Between two sizes",
-            "body": "<p>Take the bigger one. The fit is close and stretchy, so the larger size will not feel loose — and a size down puts constant tension on the waterproof layer.</p>"
+            "term": "Between two bands",
+            "detail": "Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
           }
         },
-        "sz3": {
-          "type": "item",
+        "note_3": {
+          "type": "note",
           "settings": {
-            "title": "Inside boots and cycling shoes",
-            "body": "<p>They add roughly the bulk of a mid-weight sock. If your footwear is already tight with a thick sock, it’ll be tight with these.</p>"
+            "term": "Inside a boot or a cycling shoe",
+            "detail": "They add roughly the bulk of a mid-weight sock. If your footwear is already tight with a thick sock, it will be tight with these."
           }
         }
       },
       "block_order": [
-        "sz1",
-        "sz2",
-        "sz3"
-      ]
-    },
-    "aftercare": {
-      "type": "content-columns",
+        "note_1",
+        "note_2",
+        "note_3"
+      ],
       "settings": {
-        "color_scheme": "ink",
-        "layout": "band",
-        "mirror": false,
-        "numbered": false,
-        "anchor_id": "after-you-buy",
-        "eyebrow": "After you buy",
-        "heading": "Three things worth knowing now"
-      },
+        "anchor": "sizing",
+        "eyebrow": "Sizing",
+        "heading": "Measure the foot, not the shoe.",
+        "standfirst": "Shoe sizing is not consistent between brands. Foot length is, and it is the thing that actually has to fit inside the sock.",
+        "link_label": "Open the size guide",
+        "link_url": "/pages/size-guide"
+      }
+    },
+    "after_you_buy": {
+      "type": "product-after-you-buy",
       "blocks": {
-        "ab1": {
+        "item_1": {
           "type": "item",
           "settings": {
-            "title": "Washing them won’t ruin them. Heat will.",
-            "body": "<p>Cool wash, no fabric softener, no bleach, air dry. A waterproof layer fails from heat, softener and rubbing long before it fails from age.</p>",
+            "heading": "Washing them will not ruin them. Heat will.",
+            "detail": "Cool wash, no fabric softener, no bleach, air dry. A membrane fails from heat, softener and abrasion long before it fails from age.",
             "link_label": "How to wash them",
             "link_url": "/pages/care-and-washing"
           }
         },
-        "ab2": {
+        "item_2": {
           "type": "item",
           "settings": {
-            "title": "Fourteen days, no reason needed.",
-            "body": "<p>Unworn and in the original packaging. Your statutory rights are the floor here, not the ceiling — the returns page sets out both.</p>",
+            "heading": "Fourteen days to change your mind.",
+            "detail": "Unworn and in the original packaging. Return postage is yours on a change of mind and ours if a pair is faulty — the returns page sets out both.",
             "link_label": "The returns policy",
             "link_url": "/pages/returns-and-refunds"
           }
         },
-        "ab3": {
+        "item_3": {
           "type": "item",
           "settings": {
-            "title": "A fault isn’t the same as wear.",
-            "body": "<p>A seam letting water through in the first few weeks is a fault. Thinning at the heel after months is wear. The returns page draws that line honestly.</p>",
-            "link_label": "The returns page",
+            "heading": "A fault is not the same as wear.",
+            "detail": "A seam that lets water through in the first weeks of normal use is a fault. Thinning at the heel after months is wear. The returns page draws the line honestly.",
+            "link_label": "Returns and faults",
             "link_url": "/pages/returns-and-refunds"
           }
         }
       },
       "block_order": [
-        "ab1",
-        "ab2",
-        "ab3"
-      ]
-    },
-    "questions": {
-      "type": "faq-accordion",
+        "item_1",
+        "item_2",
+        "item_3"
+      ],
       "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "questions",
-        "one_at_a_time": false,
-        "emit_schema": false,
-        "eyebrow": "Questions",
-        "heading": "About this sock, specifically.",
-        "help_prefix": "Something not here?",
-        "help_label": "Phone or email us",
-        "help_link": "/pages/contact",
-        "cta_link": "#buy",
-        "cta_label": "Buy a pair"
-      },
+        "anchor": "after-you-buy",
+        "eyebrow": "After you buy",
+        "heading": "Three things worth knowing now."
+      }
+    },
+    "cross_links": {
+      "type": "product-cross-links",
       "blocks": {
-        "q1": {
-          "type": "question",
+        "activity_1": {
+          "type": "activity",
           "settings": {
-            "question": "Do HydroSox come up big or small?",
-            "answer": "<p>They run true to the foot-length sizes on the size guide, and they’re a close stretchy fit rather than a loose one. Between two sizes, take the bigger — going down grips your toes and is hard on the waterproof layer.</p>"
+            "title": "Hiking",
+            "condition": "Boots that wet out four hours into a long day in the hills.",
+            "link": "/pages/hiking"
           }
         },
-        "q2": {
-          "type": "question",
+        "activity_2": {
+          "type": "activity",
           "settings": {
-            "question": "Do they come in different heights?",
-            "answer": "<p>No. One height, crew, in every colour and size. Having one build is part of why they’re £20 and not £35.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Are they unisex?",
-            "answer": "<p>Yes. The sizes run from UK 3 to UK 14 and the sock is the same for everyone. Go by foot length rather than the men’s or women’s size you’re used to.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "How many pairs do most people buy?",
-            "answer": "<p>Two or three. They need washing and air drying between wears, and air drying takes longer than a tumble dryer, so one pair rarely keeps up with a daily problem.</p>"
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "Can I put them in the washing machine?",
-            "answer": "<p>Cool wash, gentle cycle, inside out, no fabric softener and no bleach. Then air dry away from a radiator. Never tumble dry and never iron — both are heat straight onto the waterproof layer.</p>"
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "What arrives in the parcel?",
-            "answer": "<p>The pairs you chose, in the colour and size you picked. No boxes, no printed inserts. Keeping the packaging simple is part of what keeps postage out of the price.</p>"
+            "title": "All Day in Boots",
+            "condition": "Boots that keep the rain out and then seal the sweat in.",
+            "link": "/pages/all-day-in-boots"
           }
         }
       },
       "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6"
-      ]
-    },
-    "reviews_note": {
-      "type": "content-columns",
+        "activity_1",
+        "activity_2"
+      ],
       "settings": {
-        "color_scheme": "blue",
-        "layout": "list",
-        "numbered": false,
+        "anchor": "",
+        "eyebrow": "Where it gets used",
+        "heading": "Same sock, different problem.",
+        "button_1_label": "How it compares",
+        "button_1_link": "/#comparison",
+        "button_2_label": "See it in the wet",
+        "button_2_link": "/#in-the-wet",
+        "more_label": "All five activities",
+        "more_link": "/#activity"
+      }
+    },
+    "faq": {
+      "type": "faq-accordion",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Will my feet get sweaty?",
+            "answer": "<p>If you work hard enough, yes. The membrane lets sweat vapour out, which slows down the point at which your foot gets damp from the inside. It doesn’t stop it. On warm, dry days a normal sock is the better choice.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Do HydroSox come up big or small?",
+            "answer": "<p>True to the band, with a close, stretchy fit. Between two bands, take the larger one — a size down grips the toes and shortens the life of the membrane. The bands are set on foot length in centimetres rather than shoe size, because shoe sizing is not consistent between brands.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do HydroSox come in different heights?",
+            "answer": "<p>One height: crew. The cuff sits above the collar of a low or mid boot, a trainer and most cycling shoes, which is where spray and grit arrive. No ankle or knee-height version exists yet.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Are HydroSox suitable for women?",
+            "answer": "<p>Yes. Sizing is unisex and set on foot length rather than gendered sizing, so the band you need is the band your foot measures — S starts at UK 3.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "How many pairs do most people buy?",
+            "answer": "<p>We do not know yet, and we are not going to guess. HydroSox is new and has no order history worth quoting. What we can say is the practical number: two pairs means one on and one drying, which is the point at which the sock stops being an occasional item.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wash HydroSox in a machine?",
+            "answer": "<p>Yes — a cool machine wash, no fabric softener and no bleach, then air dry. Never tumble dry and never iron them. Heat and softener are what end a membrane; the wash itself is not the problem.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "What is included when I order?",
+            "answer": "<p>One pair per unit, in its packaging, with the care label attached. No extras, no bundled accessories, and nothing that needs assembling.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7"
+      ],
+      "settings": {
+        "color_scheme": "paper",
+        "anchor_id": "faq",
+        "source": "blocks",
+        "one_at_a_time": false,
+        "emit_schema": true,
+        "eyebrow": "Questions",
+        "heading": "About this sock, specifically.",
+        "lede": "<p>Answered with the same facts as the rest of this page.</p>",
+        "help_prefix": "Something not here?",
+        "help_label": "Phone or email us",
+        "help_link": "/#about",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "cta_note": ""
+      }
+    },
+    "reviews": {
+      "type": "product-reviews-note",
+      "settings": {
+        "show": true,
+        "anchor": "reviews",
         "eyebrow": "Reviews",
-        "heading": "Nothing here yet",
-        "lede": "<p>No customer has reviewed this product so far, so there is nothing to show. Reviews will appear in this space once real orders have been placed and used. The standard we will hold them to is set out on its own page.</p>",
-        "link_label": "The standard we’ll hold this to",
-        "link_url": "/pages/reviews"
+        "heading": "There are none yet, and we are not going to invent any.",
+        "body": "HydroSox is new. A rating with nothing behind it is worth nothing, and a feed of five-star reviews with no negatives in it reads as filtered to exactly the person who is reading it carefully."
       }
     }
   },
   "order": [
     "breadcrumb",
-    "buy",
-    "about",
+    "main",
+    "details",
     "specification",
-    "colourways",
+    "colours",
     "sizing",
-    "aftercare",
-    "questions",
-    "reviews_note"
+    "after_you_buy",
+    "cross_links",
+    "faq",
+    "reviews"
   ]
 }

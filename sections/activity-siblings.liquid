@@ -1,0 +1,73 @@
+{%- comment -%}
+  Activity page — "Other ways people wear them" (redesign <ActivityPage/>).
+
+  The other activities, so a reader who arrived from a campaign that guessed
+  wrong about them is one click from the right page. The one tile set on the
+  page whose tiles are LINKS, so the one set that earns a hover state, a press
+  and a moving affordance. Same auto-fit track as the rest: a sixth activity
+  needs no layout change.
+
+  Tile class is cn(card({ tone: "wash" }), "group w-full justify-between
+  gap-8", "transition-[scale,background-color] duration-160 active:scale-[0.97]",
+  hover) resolved with tailwind-merge.
+
+  A link block whose target is the page being viewed is skipped, so one block
+  set can be shared by all five pages.
+{%- endcomment -%}
+{%- assign links = section.blocks | where: 'type', 'activity' -%}
+<section>
+  <div class="shell pace-base">
+    <div class="mx-auto max-w-[44rem] text-center">
+      <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+      <h2 class="type-h3 mt-3 text-balance">{{ section.settings.heading }}</h2>
+    </div>
+
+    {%- if links.size > 0 -%}
+      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))] stagger mt-10 gap-3 sm:gap-4 lg:mt-12 lg:gap-5">
+        {%- for block in links -%}
+          {%- if block.settings.url == request.path -%}{%- continue -%}{%- endif -%}
+          <li class="flex" {{ block.shopify_attributes }}>
+            <a
+              href="{{ block.settings.url }}"
+              class="tile relative flex min-w-0 flex-col ease-out bg-wash p-6 lg:p-7 group w-full justify-between gap-8 transition-[scale,background-color] duration-160 active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep"
+            >
+              <span>
+                <span class="type-h4 block transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue-deep">{{ block.settings.title }}</span>
+                {%- if block.settings.condition != blank -%}
+                  <span class="type-small-body mt-2 block text-pretty text-grey">{{ block.settings.condition }}</span>
+                {%- endif -%}
+              </span>
+              {% render 'icon',
+                name: 'arrow-up-right',
+                class: 'size-5 shrink-0 text-grey transition-[translate,color] duration-250 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue-deep',
+                stroke: 1.75
+              %}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Other activities",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Other ways people wear them" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Same sock, different day." }
+  ],
+  "blocks": [
+    {
+      "type": "activity",
+      "name": "Activity link",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Hiking" },
+        { "type": "text", "id": "condition", "label": "Condition" },
+        { "type": "text", "id": "url", "label": "Link", "default": "/pages/hiking", "info": "Hidden on the page it links to." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Other activities" }]
+}
+{% endschema %}

@@ -1,137 +1,70 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
-/* Composed by scripts/build-sitemap-templates.py from the sitemap.
-   Re-run that script rather than hand-editing this file; section
-   content itself is editable in the Shopify theme editor. */
 {
   "sections": {
-    "crumb": {
-      "type": "breadcrumb",
+    "hero": {
+      "type": "content-hero",
       "settings": {
-        "color_scheme": "paper",
-        "home_label": "Home"
-      }
-    },
-    "intro": {
-      "type": "centre-note",
-      "settings": {
-        "color_scheme": "wash",
-        "heading_tag": "h1",
-        "heading_size": "h2",
-        "hide_rule": true,
         "eyebrow": "About HydroSox",
-        "heading": "About HydroSox",
-        "body": "<p>A UK company selling one waterproof sock properly. One product, one price, and every claim on this site either checkable or absent.</p>",
-        "pace": "tight"
+        "heading": "A UK company selling one product properly.",
+        "body": "One sock, one page, one price. The interesting part of this business is the membrane and the honesty, not the origin story."
       }
     },
-    "what": {
-      "type": "content-columns",
+    "saying": {
+      "type": "content-cards",
       "settings": {
-        "color_scheme": "paper",
-        "layout": "band",
-        "numbered": false,
-        "anchor_id": "what",
-        "eyebrow": "The short version",
-        "heading": "What there is to say",
-        "outlined": true
+        "ground": "paper",
+        "pace": "pace-base",
+        "columns": "4",
+        "eyebrow": "What there is to say",
+        "heading": "What there is to say"
       },
       "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "card",
           "settings": {
             "title": "What we sell",
-            "body": "<p>One waterproof sock, with a Porelle® layer sealed inside a three-layer knit, in four colours and four sizes, at one price that doesn’t change depending on how you got here.</p>"
+            "detail": "A waterproof sock with a licensed Porelle® membrane sealed inside a three-layer knit, in four colourways and four sizes, at one price that does not change depending on how you arrived."
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "card",
           "settings": {
             "title": "How we talk about it",
-            "body": "<p>Every claim on this site is either checkable or absent. We publish what the socks won’t do on the homepage, which is the half most brands leave out.</p>"
+            "detail": "Every claim on this site is either checkable or absent. We publish what the product will not do on the homepage, which is the half most brands leave out."
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "card",
           "settings": {
             "title": "Where we are",
-            "body": "<p>A UK registered company with a UK warehouse. The address and phone number are on every page.</p>"
+            "detail": "A UK registered company with a UK warehouse. The address and phone number are on every page."
           }
         },
-        "i4": {
-          "type": "item",
+        "b4": {
+          "type": "card",
           "settings": {
-            "title": "What it costs, and why",
-            "body": "<p>Twenty pounds a pair against thirty to fifty for the established names. That isn’t a cheaper waterproof layer — it’s one product sold direct, with no shop markup and no range of hats and jackets to fund.</p>"
+            "title": "What it costs and why",
+            "detail": "Twenty pounds a pair, against thirty to fifty for the established performance brands. That is not a lower-quality membrane; it is one product sold direct, with no retail markup and no thirty-item accessory range to fund."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
-    "gap": {
-      "type": "content-columns",
+    "register": {
+      "type": "content-register",
       "settings": {
-        "color_scheme": "wash",
-        "layout": "band",
-        "numbered": false,
-        "anchor_id": "missing",
-        "eyebrow": "What’s missing",
-        "heading": "What’s missing, and why we’re saying so",
-        "divided": true
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "Who’s behind it",
-            "body": "<p>No founder or team is named on this site yet. That’s a real gap rather than a stylistic choice, and it’ll be filled with named people rather than a stock photograph and a mission statement.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "How the product was developed",
-            "body": "<p>Not written yet. When it is, it won’t carry invented timelines or made-up test counts.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "Independent test data",
-            "body": "<p>We don’t publish a waterproof rating or a breathability figure, because we don’t have independently tested ones. The technology page explains what those numbers mean and why we’d rather have none than an unverified one.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
-    },
-    "company": {
-      "type": "company-details",
-      "settings": {
-        "color_scheme": "wash",
+        "ground": "wash",
+        "pace": "pace-base",
         "eyebrow": "The company",
-        "heading": "Who you’re buying from",
-        "lede": "<p>If something goes wrong you should know exactly who you are dealing with.</p>",
-        "link_label": "",
-        "link_url": ""
+        "heading": "Who you are buying from, in full.",
+        "aside": "If something goes wrong you should know exactly who you are dealing with."
       },
       "blocks": {
-        "d1": {
+        "b1": {
           "type": "row",
           "settings": {
             "label": "Company",
@@ -139,91 +72,57 @@
             "value": "HydroSox, UK registered"
           }
         },
-        "d2": {
+        "b2": {
           "type": "row",
           "settings": {
             "label": "Registered address",
-            "kind": "address"
+            "kind": "address",
+            "value": ""
           }
         },
-        "d3": {
+        "b3": {
           "type": "row",
           "settings": {
             "label": "Phone",
-            "kind": "tel"
+            "kind": "tel",
+            "value": ""
           }
         },
-        "d4": {
+        "b4": {
           "type": "row",
           "settings": {
             "label": "Email",
-            "kind": "email"
-          }
-        },
-        "wa": {
-          "type": "row",
-          "settings": {
-            "label": "WhatsApp",
-            "kind": "whatsapp",
-            "value": "+44 7441 396244"
+            "kind": "email",
+            "value": ""
           }
         }
       },
       "block_order": [
-        "d1",
-        "d2",
-        "d3",
-        "wa",
-        "d4"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
-    "reviews": {
-      "type": "review-module",
-      "settings": {
-        "layout": "strip",
-        "color_scheme": "paper",
-        "pace": "tight",
-        "show_aggregate": true,
-        "eyebrow": "Reviews",
-        "aggregate_link_label": "Read every review",
-        "aggregate_link_url": "/pages/reviews"
-      }
-    },
     "close": {
-      "type": "closing-cta",
+      "type": "content-close",
       "settings": {
-        "color_scheme": "ink",
-        "show_rule": false,
+        "scale": "standard",
         "eyebrow": "The product",
-        "heading": "Two decisions and a quantity.",
-        "body": "<p>No account needed.</p>",
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "alt_label": "How it is built",
-        "alt_url": "/pages/technology"
-      }
-    },
-    "support": {
-      "type": "centre-note",
-      "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "beyond-the-product",
-        "eyebrow": "Beyond the socks",
-        "heading": "Two partnerships, and no logo wall",
-        "body": "<p>HydroSox works with The Fair Group, supporting mental health innovation and neuro-diagnostic services, and with Humanity Welfare Trust, which delivers humanitarian aid projects. What each arrangement actually involves is published on the partners page once it can be shown rather than asserted.</p>",
-        "link_label": "What each partnership involves",
-        "link_url": "/pages/our-partners"
+        "heading": "Pick a colour and size.",
+        "body": "Guest checkout takes about a minute.",
+        "primary_label": "Buy a pair — £20",
+        "primary_link": "/products/hydrosox-waterproof-socks",
+        "secondary_label": "How it is built",
+        "secondary_link": "/pages/technology",
+        "caption": ""
       }
     }
   },
   "order": [
-    "crumb",
-    "intro",
-    "what",
-    "gap",
-    "company",
-    "support",
-    "reviews",
+    "hero",
+    "saying",
+    "register",
     "close"
   ]
 }

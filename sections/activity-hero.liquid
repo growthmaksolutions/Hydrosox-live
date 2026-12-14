@@ -1,0 +1,131 @@
+{%- comment -%}
+  Activity page — hero panel and spec tiles (redesign <ActivityPage/>, the
+  first two objects of the sequence).
+
+  The photograph as one large rounded PANEL, inset from the viewport like
+  every other ground on the page, with the type set over it from the bottom
+  edge. `min-h` rather than a fixed aspect: an aspect-locked panel on a 320px
+  phone is either a letterbox too short for a headline or a portrait crop that
+  loses the subject.
+
+  Two scrims: a vertical wash weighted to the BOTTOM (the subject sits low in
+  all five frames and the type sits under it) and a lighter left-weighted pass
+  because the copy is left-set. The supplied frames are bright, and white type
+  over an unscrimmed one is unreadable rather than merely low-contrast.
+
+  The h1 is `type-h1`, not the homepage's `type-display-xl`: the homepage hero
+  should stay the loudest single moment on the site.
+
+  The spec tiles repeat the homepage hero's four checkable facts for a reader
+  who landed here from a campaign. The row is itself a `.panel` with no
+  ground, so the tiles take the photo panel's inset and the gap between them
+  is the panel gap — one composed bento rather than a banner with a strip.
+{%- endcomment -%}
+{%- liquid
+  assign facts = section.settings.proof_facts | newline_to_br | split: '<br />'
+  assign specs = section.blocks | where: 'type', 'spec'
+-%}
+<section class="panel relative isolate flex min-h-[30rem] flex-col justify-end bg-ink text-paper sm:min-h-[34rem] lg:min-h-[40rem]">
+  {% render 'media',
+    image: section.settings.image,
+    fallback: section.settings.image_fallback,
+    alt: section.settings.image_alt,
+    sizes: '(min-width: 1440px) 1392px, 100vw',
+    class: '-z-10 object-cover object-center',
+    fill: true,
+    priority: true
+  %}
+  <span aria-hidden="true" class="absolute inset-0 -z-10" style="background-image: linear-gradient(180deg, rgba(17,17,17,0.30) 0%, rgba(17,17,17,0.20) 28%, rgba(17,17,17,0.72) 68%, rgba(17,17,17,0.94) 100%)"></span>
+  <span aria-hidden="true" class="absolute inset-0 -z-10" style="background-image: linear-gradient(90deg, rgba(17,17,17,0.70) 0%, rgba(17,17,17,0.42) 45%, rgba(17,17,17,0.12) 100%)"></span>
+
+  {%- comment -%} On phones the type starts lower, so the top of the panel shows the photograph. {%- endcomment -%}
+  <div class="shell pt-[min(62vw,17rem)] pb-8 sm:pt-36 sm:pb-12 lg:pb-14">
+    {%- comment -%} text-blue, not text-blue-deep: blue-deep fails AA on the scrim. {%- endcomment -%}
+    <p class="eyebrow text-blue">
+      {%- if section.settings.index != blank -%}
+        <span class="tabular">{{ section.settings.index }}</span><span aria-hidden="true"> — </span>
+      {%- endif -%}
+      {{- section.settings.eyebrow -}}
+    </p>
+    <h1 class="type-h1 mt-3 max-w-[18ch] text-balance">{{ section.settings.heading }}</h1>
+    {%- if section.settings.lede != blank -%}
+      <p class="type-hero-body mt-5 max-w-[54ch] text-pretty text-paper-80">{{ section.settings.lede }}</p>
+    {%- endif -%}
+
+    <div class="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link | default: '#buy' }}" class="{% render 'btn', size: 'lg', class: 'w-full sm:w-auto' %}">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.secondary_label != blank -%}
+        <a href="{{ section.settings.secondary_link | default: '/#construction' }}" class="{% render 'btn', variant: 'secondary', size: 'lg', class: 'w-full sm:w-auto' %}">{{ section.settings.secondary_label }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} CRO audit 9 Dec §3.4–3.8 — the three risk-removers before the scroll. {%- endcomment -%}
+    {%- if section.settings.proof_facts != blank -%}
+      <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 sm:mt-6">
+        {%- for fact in facts -%}
+          {%- assign fact = fact | strip -%}
+          {%- if fact == blank -%}{%- continue -%}{%- endif -%}
+          <li class="type-caption flex items-center gap-1.5 text-paper-80">
+            {%- render 'icon', name: 'check', class: 'size-3.5 shrink-0 text-blue', stroke: 2.5 -%}
+            {{ fact }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if specs.size > 0 -%}
+  <dl class="panel grid grid-cols-2 gap-[var(--panel-gap)] lg:grid-cols-4">
+    {%- for block in specs -%}
+      <div class="tile bg-wash p-4 sm:px-6 sm:py-6" {{ block.shopify_attributes }}>
+        <dt class="eyebrow text-ink-60">{{ block.settings.label }}</dt>
+        <dd class="type-h4 mt-1.5 text-pretty max-sm:text-[1.125rem] sm:mt-2">{{ block.settings.value }}</dd>
+      </div>
+    {%- endfor -%}
+  </dl>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Activity hero",
+  "settings": [
+    { "type": "text", "id": "index", "label": "Index", "default": "01" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by use" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Four hours in, the boot gives up." },
+    { "type": "textarea", "id": "lede", "label": "Lede" },
+    { "type": "image_picker", "id": "image", "label": "Photograph" },
+    { "type": "text", "id": "image_fallback", "label": "Bundled image file", "default": "activity-hiking.webp", "info": "Used when no photograph is picked." },
+    { "type": "text", "id": "image_alt", "label": "Photograph description (alt text)" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "cta_label", "label": "Primary button", "default": "Buy a pair — £20" },
+    { "type": "text", "id": "cta_link", "label": "Primary button link", "default": "#buy" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button", "default": "See how it is built" },
+    { "type": "text", "id": "secondary_link", "label": "Secondary button link", "default": "/#construction" },
+    { "type": "textarea", "id": "proof_facts", "label": "Proof facts", "info": "One per line.", "default": "Porelle® membrane\nFree UK delivery on every order\n14-day returns" }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec tile",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Waterproof layer" },
+        { "type": "text", "id": "value", "label": "Value", "default": "Porelle® membrane" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Activity hero",
+      "blocks": [
+        { "type": "spec", "settings": { "label": "Waterproof layer", "value": "Porelle® membrane" } },
+        { "type": "spec", "settings": { "label": "Build", "value": "Three layers" } },
+        { "type": "spec", "settings": { "label": "Sizes", "value": "UK 3 to 14" } },
+        { "type": "spec", "settings": { "label": "Price", "value": "From £20 a pair" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

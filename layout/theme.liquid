@@ -4,9 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="{{ settings.color_ink }}">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="{{ canonical_url }}">
-    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
     {%- comment -%}
       The favicon is the square HS shield, bundled as assets rather than read
@@ -141,7 +140,7 @@
       template and is not one of these.
     {%- endcomment -%}
     {%- if template.name == 'page' -%}
-      {%- assign category_pages = 'waterproof-socks,hiking-and-walking,running-and-trail,cycling-and-commuting,all-day-in-boots' | split: ',' -%}
+      {%- assign category_pages = 'waterproof-socks,hiking,walking,hiking-and-walking,running-and-trail,cycling-and-commuting,all-day-in-boots' | split: ',' -%}
       {%- if category_pages contains page.handle -%}
         {% render 'hs-schema-collection-page' %}
       {%- elsif page.handle == 'wudu-socks' -%}
@@ -149,40 +148,30 @@
       {%- endif -%}
     {%- endif -%}
 
-    {{ 'hs-base.css' | asset_url | stylesheet_tag }}
-    {{ 'hs-chrome.css' | asset_url | stylesheet_tag }}
-    {{ 'hs-home.css' | asset_url | stylesheet_tag }}
-    {{ 'hs-pages.css' | asset_url | stylesheet_tag }}
+    {%- comment -%}
+      Inter, and only Inter (DESIGN.md §4), bundled with the theme rather than
+      fetched from a font service. The latin file is preloaded because the
+      hero headline — the LCP element — is set in it.
+    {%- endcomment -%}
+    {{ 'inter-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {% render 'hs-fonts' %}
 
-    {% render 'hs-tokens' %}
+    {%- comment -%}
+      The whole design system in one compiled file: the redesign's tokens and
+      Tailwind utilities, built from tailwind/hs.css (`npm run build:css`).
+    {%- endcomment -%}
+    {{ 'hs.css' | asset_url | stylesheet_tag }}
 
     {{ content_for_header }}
 <meta name="google-site-verification" content="JDdSEmg0AYjSGX1ytLIbPskISc-J4nbedwodcsqFByc"/>
   </head>
 
-  <body
-    class="hs-page template-{{ template.name | handle }}{% if template.suffix %} template-suffix-{{ template.suffix | handle }}{% endif %}"
-  >
-    <a class="hs-skip" href="#hs-main">{{ 'general.accessibility.skip_to_content' | t }}</a>
-
-    {%- comment -%}
-      A hairline showing how far through the page the reader is. The guidance
-      pages are long by necessity — the argument is the product — and length
-      reads as burden when there is no sense of how much is left.
-
-      Purely decorative, so aria-hidden: a screen reader already knows where it
-      is in the document. Driven by the scroll position itself where the
-      browser supports a scroll timeline, and simply absent where it does not,
-      because a progress bar that needs JavaScript to move is not worth the
-      JavaScript.
-    {%- endcomment -%}
-    {%- if settings.reading_progress -%}
-      <div class="hs-progress" aria-hidden="true"><span class="hs-progress__bar"></span></div>
-    {%- endif -%}
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-suffix-{{ template.suffix | handle }}{% endif %}">
+    <a class="skip-link" href="#main">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}
 
-    <main id="hs-main" role="main">
+    <main id="main" role="main">
       {{ content_for_layout }}
     </main>
 
@@ -198,6 +187,6 @@
       {% section 'cart-drawer' %}
     {%- endif -%}
 
-    <script src="{{ 'hs-reveal.js' | asset_url }}" defer></script>
+    <script src="{{ 'hs-chrome.js' | asset_url }}" defer></script>
   </body>
 </html>

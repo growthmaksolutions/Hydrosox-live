@@ -6,115 +6,157 @@
 {%- endcomment -%}
 {%- assign hs_cta_fallback = all_products[settings.schema_product].url | default: routes.all_products_collection_url -%}
 {%- comment -%}
-  Company details.
+  Company details — redesign <About/> ("Who we are").
 
-  A heading row with the lede settling beside it, then one ruled four-column
-  row of label/value cells — the light counterpart of the hero's spec strip.
-  Each row states its own kind, so a phone number renders as a tel: link and
-  an email as a mailto: without the merchant building the link. Values left
-  empty fall back to the global brand settings.
+  The company as spec tiles: deliberately the same object as the hero's spec
+  tiles, so the page opens with checkable facts about the product and closes
+  with checkable facts about the company. White tiles on a grey panel by
+  default. Each row states its own kind, so a phone number renders as a tel:
+  link and an email as a mailto: without the merchant building the link. Values
+  left empty fall back to the global brand settings.
+
+  Tile widths follow the redesign for its five rows (company and address wide,
+  the three ways to reach a person sharing the row beneath) and fall back to an
+  even grid for any other count — the press fact sheet runs to nine.
 {%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign rows = section.blocks | where: 'type', 'row'
+  assign row_count = rows.size
+  assign show_eyebrow = true
+  if section.settings.eyebrow == blank or section.settings.eyebrow == section.settings.heading
+    assign show_eyebrow = false
+  endif
+  if scheme == 'ink'
+    assign link_class = 'tap underline decoration-paper-45 underline-offset-[6px] transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-paper'
+  else
+    assign link_class = 'tap underline decoration-hairline-strong underline-offset-[6px] transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue-deep [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-blue-deep'
+  endif
+-%}
 
 <section
-  class="hs-company hs-scheme-{{ section.settings.color_scheme }} hs-border-b hs-anchor"
-  {% if section.settings.anchor_id != blank %}
-    id="{{ section.settings.anchor_id }}"
-  {% endif %}
+  class="scroll-mt-28 {% render 'scheme', scheme: scheme, part: 'panel' %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
   {{ section.shopify_attributes }}
 >
-  <div class="hs-shell hs-pace-base">
-    {%- comment -%}
-      Two head shapes: the default sets the lede beside the heading; centred
-      stacks everything on the centre line and can carry the brand email as a
-      large mailto CTA — the wudu scholarly-questions treatment, where the
-      section IS the invitation to write in.
-    {%- endcomment -%}
-    <div class="hs-company__head{% if section.settings.centre_head %} hs-company__head--centre{% endif %}">
-      <div>
-        {% render 'hs-eyebrow',
-          eyebrow: section.settings.eyebrow,
-          heading: section.settings.heading
-        %}
+  <div class="shell pace-base">
+    {%- if section.settings.centre_head -%}
+      <div class="flex flex-col items-center text-center">
+        {%- if show_eyebrow -%}
+          <p class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
         {%- if section.settings.heading != blank -%}
-          <h2 class="hs-h3 hs-company__heading hs-measure-18 hs-balance">{{ section.settings.heading }}</h2>
+          <h2 class="type-h3 {% if show_eyebrow %}mt-3 {% endif %}max-w-[20ch] text-balance">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.lede != blank -%}
+          <div class="rte type-small-body mt-5 max-w-[52ch] text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">
+            {{ section.settings.lede }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.email_cta and settings.email != blank -%}
+          <a href="mailto:{{ settings.email }}" class="type-h4 mt-8 {{ link_class }}">{{ settings.email }}</a>
         {%- endif -%}
       </div>
-      {%- if section.settings.lede != blank -%}
-        <div class="hs-small-body hs-company__lede hs-measure-42 hs-pretty hs-muted">
-          {{ section.settings.lede }}
+    {%- else -%}
+      <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
+        <div>
+          {%- if show_eyebrow -%}
+            <p class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="type-h3 {% if show_eyebrow %}mt-3 {% endif %}max-w-[18ch] text-balance">{{ section.settings.heading }}</h2>
+          {%- endif -%}
         </div>
-      {%- endif -%}
+        {%- if section.settings.lede != blank -%}
+          <div class="rte type-small-body max-w-[42ch] text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">
+            {{ section.settings.lede }}
+          </div>
+        {%- endif -%}
+      </div>
       {%- if section.settings.email_cta and settings.email != blank -%}
-        <a class="hs-tap hs-company__cta" href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+        <a href="mailto:{{ settings.email }}" class="type-h4 mt-8 inline-block {{ link_class }}">{{ settings.email }}</a>
       {%- endif -%}
-    </div>
+    {%- endif -%}
 
-    {%- if section.blocks.size > 0 -%}
-      {%- comment -%}
-        The press fact sheet runs to eight rows, which is the longest this
-        component gets. Staggering them in stops a dense block of company facts
-        landing as one slab.
-      {%- endcomment -%}
-      <dl class="hs-company__list hs-stagger">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'row' -%}
-            {%- liquid
-              # Fall back to the global brand setting when the row is left empty.
-              assign value = block.settings.value
-              if value == blank
-                case block.settings.kind
-                  when 'tel'
-                    assign value = settings.phone
-                  when 'email'
-                    assign value = settings.email
-                  when 'address'
-                    assign value = settings.address
-                endcase
+    {%- if row_count > 0 -%}
+      <dl class="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-12 lg:grid-cols-6 lg:gap-4">
+        {%- for block in rows -%}
+          {%- liquid
+            # Fall back to the global brand setting when the row is left empty.
+            assign value = block.settings.value
+            if value == blank
+              case block.settings.kind
+                when 'tel'
+                  assign value = settings.phone
+                when 'email'
+                  assign value = settings.email
+                when 'address'
+                  assign value = settings.address
+                when 'whatsapp'
+                  assign value = settings.whatsapp_number
+              endcase
+            endif
+
+            if row_count == 5
+              if forloop.index <= 2
+                assign span = 'lg:col-span-3'
+              else
+                assign span = 'lg:col-span-2'
               endif
-            -%}
-            {%- if value != blank -%}
-              <div class="hs-company__cell hs-reveal" {{ block.shopify_attributes }}>
-                <dt class="hs-eyebrow hs-muted">{{ block.settings.label }}</dt>
-                <dd class="hs-small-body hs-company__value hs-measure-24 hs-pretty">
-                  {%- case block.settings.kind -%}
-                    {%- when 'tel' -%}
-                      <a class="hs-tap hs-company__link hs-tnum" href="tel:{{ value | replace: ' ', '' }}">{{ value }}</a>
-                    {%- when 'whatsapp' -%}
-                      {%- comment -%}
-                        WhatsApp numbers open the chat, never the dialler —
-                        the client's split: 0203 for calls, the +44 74 41
-                        number for WhatsApp only. wa.me wants digits with the
-                        country code and no plus.
-                      {%- endcomment -%}
-                      <a class="hs-tap hs-company__link hs-tnum" href="https://wa.me/{{ value | replace: ' ', '' | replace: '+', '' }}" rel="noopener">{{ value }}</a>
-                    {%- when 'email' -%}
-                      <a class="hs-tap hs-company__link" href="mailto:{{ value }}">{{ value }}</a>
-                    {%- when 'address' -%}
-                      <address class="hs-company__address">
-                        {%- comment -%}
-                          Runs as one flowing line. A merchant who types the
-                          address over several lines gets them comma-joined
-                          rather than mashed together.
-                        {%- endcomment -%}
-                        {{- value | newline_to_br | replace: '<br />', ', ' | replace: '<br>', ', ' | strip -}}
-                      </address>
-                    {%- else -%}
-                      {{ value }}
-                  {%- endcase -%}
-                </dd>
-              </div>
-            {%- endif -%}
+            elsif row_count == 2 or row_count == 4
+              assign span = 'lg:col-span-3'
+            elsif row_count == 1
+              assign span = 'sm:col-span-2 lg:col-span-6'
+            else
+              assign span = 'lg:col-span-2'
+            endif
+            # An odd last tile on the two-column tablet grid takes the row.
+            assign odd = row_count | modulo: 2
+            if forloop.last and odd == 1 and row_count > 1
+              assign span = span | append: ' sm:col-span-2'
+            endif
+          -%}
+          {%- if value != blank -%}
+            <div class="tile px-5 py-5 sm:px-6 sm:py-6 {% render 'scheme', scheme: scheme, part: 'tile' %} {{ span }}" {{ block.shopify_attributes }}>
+              <dt class="eyebrow {% if scheme == 'ink' %}text-paper-70{% else %}text-grey{% endif %}">{{ block.settings.label }}</dt>
+              <dd class="type-small-body mt-2 font-medium text-pretty">
+                {%- case block.settings.kind -%}
+                  {%- when 'tel' -%}
+                    {%- comment -%} 0203… dials as +44 203…: drop the trunk 0. {%- endcomment -%}
+                    {%- assign tel = value | remove: ' ' -%}
+                    {%- assign first = tel | slice: 0 -%}
+                    {%- if first == '0' -%}{%- assign tel = tel | remove_first: '0' | prepend: '+44' -%}{%- endif -%}
+                    <a class="{{ link_class }}" href="tel:{{ tel }}">{{ value }}</a>
+                  {%- when 'whatsapp' -%}
+                    {%- comment -%}
+                      WhatsApp numbers open the chat, never the dialler — the
+                      client's split: 0203 for calls, the +44 7441 number for
+                      WhatsApp only. wa.me wants digits with the country code
+                      and no plus.
+                    {%- endcomment -%}
+                    <a class="{{ link_class }}" href="https://wa.me/{{ value | remove: ' ' | remove: '+' }}" rel="noopener">{{ value }}</a>
+                  {%- when 'email' -%}
+                    <a class="{{ link_class }}" href="mailto:{{ value }}">{{ value }}</a>
+                  {%- when 'address' -%}
+                    <address class="not-italic">
+                      {{- value | newline_to_br | replace: '<br />', ', ' | replace: '<br>', ', ' | strip_newlines | strip -}}
+                    </address>
+                  {%- else -%}
+                    {{ value }}
+                {%- endcase -%}
+              </dd>
+            </div>
           {%- endif -%}
         {%- endfor -%}
       </dl>
     {%- endif -%}
 
     {%- if section.settings.link_label != blank -%}
-      <div class="hs-company__foot">
-        <a class="hs-tap hs-small-body hs-company__foot-link" href="{{ section.settings.link_url | default: hs_cta_fallback }}">
+      <p class="type-small-body mt-8">
+        <a class="font-medium {{ link_class }}" href="{{ section.settings.link_url | default: hs_cta_fallback }}">
           {{- section.settings.link_label -}}
         </a>
-      </div>
+      </p>
     {%- endif -%}
   </div>
 </section>

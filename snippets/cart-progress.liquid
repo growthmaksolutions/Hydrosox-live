@@ -1,0 +1,55 @@
+{%- comment -%}
+  Progress towards free delivery — the cart drawer's strip. Every number is
+  computed in Liquid from the real cart; nothing is passed in from a script.
+
+  It counts pairs, not money, because the promise is stated in pairs (theme
+  setting "free delivery from N items"). With the minimum at 1 — free UK
+  delivery on every order, as the redesign states it — the strip reads as
+  qualified the moment anything is in the cart. Renders nothing when the rule
+  is switched off: an unset minimum must not become "0 more to go".
+{%- endcomment -%}
+{%- liquid
+  assign min_items = settings.free_delivery_min_items | plus: 0
+  assign charge = settings.delivery_charge_pence | plus: 0
+  assign show = false
+  if settings.cart_show_progress and min_items > 0 and cart.item_count > 0
+    assign show = true
+  endif
+  assign short_by = min_items | minus: cart.item_count
+  assign qualified = false
+  if short_by <= 0
+    assign qualified = true
+  endif
+  assign pct = cart.item_count | times: 100 | divided_by: min_items
+  if pct > 100
+    assign pct = 100
+  endif
+-%}
+{%- if show -%}
+  <div class="tile bg-wash px-4 py-3.5">
+    <p class="type-caption flex items-center gap-1.5 font-medium text-pretty text-ink">
+      {%- if qualified -%}
+        {% render 'icon', name: 'check', class: 'size-3.5 shrink-0 text-blue', stroke: 2.5 %}
+        {{ 'cart.delivery.qualified' | t }}
+      {%- elsif charge > 0 -%}
+        {%- comment -%} Formatted first: piped after `t`, money ran on the sentence and printed £0.00. {%- endcomment -%}
+        {%- assign charge_money = charge | money -%}
+        {{ 'cart.delivery.add_more_saving' | t: count: short_by, amount: charge_money }}
+      {%- else -%}
+        {{ 'cart.delivery.add_more' | t: count: short_by }}
+      {%- endif -%}
+    </p>
+    {%- unless qualified -%}
+      <div
+        class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-paper"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="{{ pct }}"
+        aria-label="{{ 'cart.delivery.progress_label' | t }}"
+      >
+        <span class="block h-full rounded-full bg-blue transition-[width] duration-250 ease-out" style="width: {{ pct }}%"></span>
+      </div>
+    {%- endunless -%}
+  </div>
+{%- endif -%}

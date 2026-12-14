@@ -1,0 +1,82 @@
+{%- comment -%}
+  Maps the legacy `color_scheme` setting (paper / wash / ink / blue), which
+  every pre-redesign section carries and every saved template sets, onto the
+  redesign's surfaces (DESIGN.md §2, "soft premium bento"):
+
+    paper  plain white, no panel — the page itself
+    wash   a grey panel lifted off the page, white tiles inside
+    ink    the dark panel (as InTheWet), translucent tiles
+    blue   the blue-wash panel (as EmailCapture / Limitations). Blue is an
+           accent, never a surface — so not a saturated blue band.
+
+  Usage: class="{% render 'scheme', scheme: section.settings.color_scheme, part: 'panel' %}"
+
+  part: panel | tile | tile-hover | details-hover | muted | eyebrow | rule
+{%- endcomment -%}
+{%- liquid
+  assign s = scheme | default: 'paper'
+  case part
+    when 'panel'
+      case s
+        when 'wash'
+          echo 'panel bg-wash'
+        when 'ink'
+          echo 'panel bg-ink text-paper'
+        when 'blue'
+          echo 'panel bg-blue-wash'
+      endcase
+    when 'tile'
+      case s
+        when 'ink'
+          echo 'bg-paper/5'
+        when 'wash'
+          echo 'bg-paper'
+        when 'blue'
+          echo 'bg-paper'
+        else
+          echo 'bg-wash'
+      endcase
+    when 'tile-hover'
+      case s
+        when 'ink'
+          echo '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/[0.08]'
+        when 'wash'
+          echo '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/70'
+        when 'blue'
+          echo '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/70'
+        else
+          echo '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep'
+      endcase
+    when 'details-hover'
+      # As tile-hover, but only while a <details> is closed: an open answer
+      # does not flicker when the pointer crosses it.
+      case s
+        when 'ink'
+          echo '[@media(hover:hover)_and_(pointer:fine)]:[&:not([open])]:hover:bg-paper/[0.08]'
+        when 'wash'
+          echo '[@media(hover:hover)_and_(pointer:fine)]:[&:not([open])]:hover:bg-paper/70'
+        when 'blue'
+          echo '[@media(hover:hover)_and_(pointer:fine)]:[&:not([open])]:hover:bg-paper/70'
+        else
+          echo '[@media(hover:hover)_and_(pointer:fine)]:[&:not([open])]:hover:bg-wash-deep'
+      endcase
+    when 'muted'
+      if s == 'ink'
+        echo 'text-paper-70'
+      else
+        echo 'text-ink-60'
+      endif
+    when 'eyebrow'
+      if s == 'ink'
+        echo 'text-blue'
+      else
+        echo 'text-blue-deep'
+      endif
+    when 'rule'
+      if s == 'ink'
+        echo 'border-rule-dark'
+      else
+        echo 'border-hairline'
+      endif
+  endcase
+-%}

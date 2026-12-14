@@ -1,97 +1,110 @@
 {%- comment -%}
-  Newsletter offer.
+  Newsletter offer — redesign <EmailCapture/> (sitemap 1.11).
 
-  Copy on the left, a pill email field and ink pill button on the right. Uses
-  Shopify's own customer form, so a submission creates a real marketing
-  contact and the success and error states come back from the platform.
+  Copy on the left, a pill email field and ink pill button on the right, in
+  the blue-wash panel: it sits between the grey "Who we are" panel and the
+  grey footer, and three grey panels in a row read as one slab. Set the colour
+  scheme to "blue" for that; the other schemes still work.
+
+  Uses Shopify's own customer form, so a submission creates a real marketing
+  contact and the success and error states come back from the platform (the
+  redesign's toast stood in for a Klaviyo call that was never wired). The
+  welcome flow issues the code — it is deliberately never printed here.
+
+  The submit's class string is cn(buttonVariants({ variant: "ink" }),
+  "shrink-0 sm:h-13 lg:h-13") resolved with tailwind-merge
+  (scripts/redesign/btn.mjs) — appended raw, lg:h-11 and lg:h-13 would fight.
 {%- endcomment -%}
-
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  # Translate only the fallback. Piping the merchant's own wording through `t`
+  # would look it up as a translation key and lose it.
+  assign field_label = section.settings.field_label
+  if field_label == blank
+    assign field_label = 'general.newsletter.email' | t
+  endif
+  # The field is a white pill on a tinted panel; on plain white it needs the
+  # grey to be seen at all.
+  if scheme == 'paper'
+    assign field_ground = 'bg-wash'
+  else
+    assign field_ground = 'bg-paper'
+  endif
+-%}
 <section
-  class="hs-signup hs-scheme-{{ section.settings.color_scheme }} hs-border-b hs-anchor"
-  {% if section.settings.anchor_id != blank %}
-    id="{{ section.settings.anchor_id }}"
-  {% endif %}
+  class="scroll-mt-28 {% render 'scheme', scheme: scheme, part: 'panel' %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
   {{ section.shopify_attributes }}
 >
-  <div class="hs-shell hs-signup__pad">
-    <div class="hs-signup__grid">
-      <div class="hs-signup__lead">
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
+  <div class="shell pace-tight grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="type-h3 mt-3 max-w-[18ch] text-balance">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <div class="rte type-small-body mt-4 max-w-[42ch] text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">
+          {{ section.settings.body }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="lg:col-span-6">
+      {%- form 'customer', id: 'hs-signup-form' -%}
+        <input type="hidden" name="contact[tags]" value="{{ section.settings.tag | escape }}">
+        <input type="hidden" name="contact[accepts_marketing]" value="true">
+
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <label for="hs-signup-email-{{ section.id }}" class="sr-only">{{ field_label }}</label>
+          <input
+            id="hs-signup-email-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            inputmode="email"
+            autocomplete="email"
+            required
+            value="{{ form.email }}"
+            placeholder="{{ field_label | escape }}"
+            {% if form.errors %}aria-invalid="true" aria-describedby="hs-signup-error-{{ section.id }}"{% endif %}
+            class="type-small-body h-12 w-full rounded-full {{ field_ground }} px-5 text-ink ring-1 outline-none placeholder:text-ink-60 focus-visible:ring-2 focus-visible:ring-blue sm:h-13 sm:flex-1 {% if form.errors %}ring-blue-deep{% else %}ring-transparent{% endif %}"
+          >
+          <button
+            type="submit"
+            class="inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-ink text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink-80 type-nav min-h-12 min-w-36 px-6 py-2.5 font-semibold lg:min-h-0 lg:py-0 shrink-0 sm:h-13 lg:h-13"
+          >
+            {{ section.settings.submit_label }}
+          </button>
+        </div>
+
+        {%- if form.errors -%}
+          <p id="hs-signup-error-{{ section.id }}" role="alert" class="type-small-body mt-4 font-medium text-blue-deep">
+            {{ form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email }}
+          </p>
+        {%- elsif form.posted_successfully? -%}
+          <p role="status" class="type-small-body mt-4 flex items-center gap-2 font-medium">
+            {% render 'icon', name: 'check', class: 'size-4 shrink-0 text-blue', stroke: 2.5 %}
+            {%- comment -%}
+              Printed, not translated. `default` resolves before `t`, so a
+              filled-in success message was being looked up as a translation
+              key — every successful signup showed "Translation missing".
+            {%- endcomment -%}
+            {%- if section.settings.success_message != blank -%}
+              {{ section.settings.success_message }}
+            {%- else -%}
+              {{ 'general.newsletter.success' | t }}
+            {%- endif -%}
+          </p>
         {%- endif -%}
-        {%- if section.settings.heading != blank -%}
-          <h2 class="hs-h3 hs-signup__heading hs-measure-18 hs-balance">{{ section.settings.heading }}</h2>
-        {%- endif -%}
-        {%- if section.settings.body != blank -%}
-          <div class="hs-small-body hs-signup__body hs-measure-42 hs-pretty hs-muted">
-            {{ section.settings.body }}
+
+        {%- if section.settings.note != blank -%}
+          <div class="rte type-caption mt-4 max-w-[52ch] font-normal text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">
+            {{ section.settings.note }}
           </div>
         {%- endif -%}
-      </div>
-
-      <div class="hs-signup__form-col">
-        {%- liquid
-          # Translate only the fallback. Piping the merchant's own wording
-          # through `t` would look it up as a translation key and lose it.
-          assign field_label = section.settings.field_label
-          if field_label == blank
-            assign field_label = 'general.newsletter.email' | t
-          endif
-        -%}
-        {%- form 'customer', id: 'hs-signup-form', class: 'hs-signup__form' -%}
-          <input type="hidden" name="contact[tags]" value="{{ section.settings.tag | escape }}">
-          <input type="hidden" name="contact[accepts_marketing]" value="true">
-
-          <div class="hs-signup__field-row">
-            <label class="hs-visually-hidden" for="hs-signup-email-{{ section.id }}">
-              {{ field_label }}
-            </label>
-            <input
-              class="hs-signup__input hs-small-body"
-              id="hs-signup-email-{{ section.id }}"
-              type="email"
-              name="contact[email]"
-              value="{{ form.email }}"
-              placeholder="{{ field_label | escape }}"
-              autocomplete="email"
-              required
-              {% if form.errors %}
-                aria-invalid="true"
-                aria-describedby="hs-signup-error-{{ section.id }}"
-              {% endif %}
-            >
-            <button class="hs-signup__submit hs-small-body" type="submit">
-              {{ section.settings.submit_label }}
-            </button>
-          </div>
-
-          {%- if form.errors -%}
-            <p class="hs-form-error hs-signup__message" id="hs-signup-error-{{ section.id }}" role="alert">
-              {{ form.errors.translated_fields.email | capitalize }}
-              {{ form.errors.messages.email }}
-            </p>
-          {%- elsif form.posted_successfully? -%}
-            <p class="hs-form-success hs-signup__message" role="status">
-              {%- comment -%}
-                Printed, not translated. `default` resolves before `t`, so a
-                filled-in success message was being looked up as a translation
-                key — every successful signup showed "Translation missing".
-              {%- endcomment -%}
-              {%- if section.settings.success_message != blank -%}
-                {{ section.settings.success_message }}
-              {%- else -%}
-                {{ 'general.newsletter.success' | t }}
-              {%- endif -%}
-            </p>
-          {%- endif -%}
-
-          {%- if section.settings.note != blank -%}
-            <div class="hs-caption hs-signup__note hs-measure-52 hs-pretty hs-muted">
-              {{ section.settings.note }}
-            </div>
-          {%- endif -%}
-        {%- endform -%}
-      </div>
+      {%- endform -%}
     </div>
   </div>
 </section>
@@ -108,9 +121,10 @@
       "options": [
         { "value": "wash", "label": "t:common.scheme_wash" },
         { "value": "paper", "label": "t:common.scheme_paper" },
-        { "value": "ink", "label": "t:common.scheme_ink" }
+        { "value": "ink", "label": "t:common.scheme_ink" },
+        { "value": "blue", "label": "t:common.scheme_blue" }
       ],
-      "default": "wash"
+      "default": "blue"
     },
     {
       "type": "text",

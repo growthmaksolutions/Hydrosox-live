@@ -62,36 +62,50 @@
 -%}
 
 {%- if total > 0 -%}
+  {%- comment -%}
+    Laid out as the redesign's <GuidesTeaser/>: heading left, "all guides"
+    link right, then a three-up grid of guide cards (snippets/guide-card).
+  {%- endcomment -%}
+  {%- liquid
+    assign scheme = section.settings.color_scheme
+    if scheme == 'ink'
+      assign eyebrow_class = 'text-blue'
+      assign link_tone = 'text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue'
+    else
+      assign eyebrow_class = 'text-blue-deep'
+      assign link_tone = 'text-blue-deep [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue'
+    endif
+  -%}
   <section
-    class="hs-scheme-{{ section.settings.color_scheme }} hs-guides"
+    class="{% render 'scheme', scheme: scheme, part: 'panel' %}{% if section.settings.anchor_id != blank %} scroll-mt-28{% endif %}"
     {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
     {{ section.shopify_attributes }}
   >
-    <div class="hs-shell hs-pace-{{ section.settings.pace }}">
-      <header class="hs-guides__head">
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
-        {%- if section.settings.heading != blank -%}
-          <h2 class="hs-h3 hs-measure-19 hs-balance hs-guides__heading">{{ section.settings.heading }}</h2>
-        {%- endif -%}
+    <div class="shell {% case section.settings.pace %}{% when 'tight' %}pace-tight{% when 'loose' %}pace-loose{% else %}pace-base{% endcase %}">
+      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <div>
+          {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: eyebrow_class %}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="type-h3 mt-3 max-w-[22ch] text-balance">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+        </div>
         {%- if section.settings.link_label != blank -%}
           <a
-            class="hs-link hs-small-body hs-guides__all"
-            href="{{ section.settings.link_url | default: blog.url }}"
+            href="{{ section.settings.link_url | default: blog.url | default: routes.root_url }}"
+            class="tap type-small-body inline-flex items-center gap-2 font-medium transition-colors duration-160 ease-out {{ link_tone }}"
           >
             {{- section.settings.link_label -}}
-            {% render 'hs-icon', icon: 'arrow-right', size: 15 %}
+            {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
           </a>
         {%- endif -%}
-      </header>
+      </div>
 
-      <ul class="hs-guides__grid hs-stagger" role="list">
+      <ul role="list" class="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-4">
         {%- comment -%} Editorial picks. {%- endcomment -%}
         {%- for block in picks -%}
           {%- if block.settings.article != blank -%}
-            <li class="hs-reveal" {{ block.shopify_attributes }}>
-              {% render 'hs-guide-card', article: block.settings.article, eager: forloop.first %}
+            <li {{ block.shopify_attributes }}>
+              {% render 'guide-card', article: block.settings.article, ground: scheme %}
             </li>
           {%- endif -%}
         {%- endfor -%}
@@ -102,8 +116,8 @@
           {%- for candidate in blog.articles -%}
             {%- assign needle = candidate.id | append: '' -%}
             {%- if fill_list contains needle -%}
-              <li class="hs-reveal">
-                {% render 'hs-guide-card', article: candidate %}
+              <li>
+                {% render 'guide-card', article: candidate, ground: scheme %}
               </li>
             {%- endif -%}
           {%- endfor -%}

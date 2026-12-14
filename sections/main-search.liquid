@@ -17,46 +17,60 @@
   endif
 -%}
 
-<section class="hs-scheme-{{ section.settings.color_scheme }}">
-  <div class="hs-shell hs-pace-{{ section.settings.pace }}">
-    <header class="hs-page__head">
-      <h1 class="hs-h2 hs-balance hs-page__title">
-        {%- if has_terms -%}
-          {{ 'general.search.results_for' | t: terms: search.terms }}
-        {%- else -%}
-          {{ 'general.search.heading' | t }}
-        {%- endif -%}
-      </h1>
-    </header>
+{%- assign scheme = section.settings.color_scheme -%}
+<section class="{% render 'scheme', scheme: scheme, part: 'panel' %}">
+  <div class="shell pace-{{ section.settings.pace }}">
+    <h1 class="type-h2 max-w-[22ch] text-balance">
+      {%- if has_terms -%}
+        {{ 'general.search.results_for' | t: terms: search.terms }}
+      {%- else -%}
+        {{ 'general.search.heading' | t }}
+      {%- endif -%}
+    </h1>
 
-    <form class="hs-search__form" action="{{ routes.search_url }}" method="get" role="search">
-      {%- comment -%}
-        Restricted to the three resource types the grouping below renders, so a
-        result can never arrive that has nowhere to go.
-      {%- endcomment -%}
-      <input type="hidden" name="options[prefix]" value="last">
-      <input type="hidden" name="type" value="product,page,article">
-      <label class="hs-visually-hidden" for="hs-search-input">{{ 'general.search.placeholder' | t }}</label>
-      <input
-        class="hs-field hs-search__input"
-        id="hs-search-input"
-        type="search"
-        name="q"
-        value="{{ search.terms | escape }}"
-        placeholder="{{ 'general.search.placeholder' | t | escape }}"
-      >
-      {%- comment -%}
-        Assigned first, not filtered inline. A filter inside a {% render %}
-        argument is silently ignored — the raw key reaches the snippet and the
-        button reads "general.search.submit".
-      {%- endcomment -%}
-      {%- assign search_submit = 'general.search.submit' | t -%}
-      {% render 'hs-button', label: search_submit, style: 'primary', type: 'submit' %}
-    </form>
+    {%- comment -%}
+      A real GET form to /search — Enter always searches. hs-search.js adds
+      suggestions (the predictive-search section) in a panel under the field.
+      Restricted to the three resource types the grouping below renders.
+    {%- endcomment -%}
+    <hs-search class="relative mt-8 block max-w-[42rem] lg:mt-10">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="flex flex-col gap-3 sm:flex-row">
+        <input type="hidden" name="options[prefix]" value="last">
+        <input type="hidden" name="type" value="product,page,article">
+        <label class="sr-only" for="search-input-{{ section.id }}">{{ 'general.search.placeholder' | t }}</label>
+        <div class="relative sm:flex-1">
+          {%- render 'icon', name: 'search', class: 'pointer-events-none absolute top-1/2 left-5 size-[1.125rem] -translate-y-1/2 text-ink-60', stroke: 1.75 -%}
+          <input
+            id="search-input-{{ section.id }}"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t | escape }}"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="search-suggest-{{ section.id }}"
+            aria-expanded="false"
+            data-search-input
+            class="type-small-body h-12 w-full rounded-full {% if scheme == 'paper' %}bg-wash{% else %}bg-paper{% endif %} pr-5 pl-12 text-ink ring-1 ring-transparent outline-none placeholder:text-ink-60 focus-visible:ring-2 focus-visible:ring-blue sm:h-13 [&::-webkit-search-cancel-button]:hidden"
+          >
+        </div>
+        <button type="submit" class="inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-ink text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink-80 type-nav min-h-12 min-w-36 px-6 py-2.5 font-semibold lg:min-h-0 lg:py-0 shrink-0 sm:h-13 lg:h-13">{{ 'general.search.submit' | t }}</button>
+      </form>
+      <div
+        id="search-suggest-{{ section.id }}"
+        class="absolute inset-x-0 top-full z-30 mt-2 hidden max-h-[min(70vh,32rem)] overflow-y-auto rounded-tile bg-paper shadow-float ring-1 ring-hairline/60 data-[open=true]:block"
+        data-open="false"
+        data-search-body
+      ></div>
+    </hs-search>
+    <script src="{{ 'hs-search.js' | asset_url }}" defer></script>
 
     {%- if search.performed -%}
       {%- if search.results_count > 0 -%}
-        <p class="hs-caption hs-muted hs-search__count">
+        <p class="type-caption tabular mt-4 font-normal {% render 'scheme', scheme: scheme, part: 'muted' %}">
           {{- 'general.search.results_count' | t: count: search.results_count -}}
         </p>
 
@@ -68,45 +82,41 @@
           -%}
 
           {%- if products.size > 0 -%}
-            <section class="hs-search__group">
-              <h2 class="hs-eyebrow hs-search__group-title">{{ 'general.search.products' | t }}</h2>
-              <ul class="hs-grid hs-stagger" role="list">
+            <section class="mt-12 lg:mt-16">
+              <h2 class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ 'general.search.products' | t }}</h2>
+              <ul role="list" class="mt-5 grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-5">
                 {%- for item in products -%}
-                  <li class="hs-reveal">
-                    {% render 'hs-product-card', card_product: item, eager: forloop.first %}
-                  </li>
+                  <li>{% render 'product-card', card_product: item, eager: forloop.first %}</li>
                 {%- endfor -%}
               </ul>
             </section>
           {%- endif -%}
 
           {%- if articles.size > 0 -%}
-            <section class="hs-search__group">
-              <h2 class="hs-eyebrow hs-search__group-title">{{ 'general.search.articles' | t }}</h2>
-              <ul class="hs-guides__grid hs-stagger" role="list">
+            <section class="mt-12 lg:mt-16">
+              <h2 class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ 'general.search.articles' | t }}</h2>
+              <ul role="list" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
                 {%- for item in articles -%}
-                  <li class="hs-reveal">
-                    {% render 'hs-guide-card', article: item %}
-                  </li>
+                  <li>{% render 'guide-card', article: item, show_image: false %}</li>
                 {%- endfor -%}
               </ul>
             </section>
           {%- endif -%}
 
           {%- if pages.size > 0 -%}
-            <section class="hs-search__group">
-              <h2 class="hs-eyebrow hs-search__group-title">{{ 'general.search.pages' | t }}</h2>
-              <ul class="hs-search__pages" role="list">
+            <section class="mt-12 lg:mt-16">
+              <h2 class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ 'general.search.pages' | t }}</h2>
+              <ul role="list" class="mt-5 grid gap-2">
                 {%- for item in pages -%}
-                  <li class="hs-search__page">
-                    <a class="hs-search__page-link" href="{{ item.url }}">
-                      <span class="hs-h4">{{ item.title }}</span>
-                      {%- if item.content != blank -%}
-                        <span class="hs-small-body hs-muted hs-pretty hs-measure-54">
-                          {{- item.content | strip_html | truncate: 150 -}}
-                        </span>
-                      {%- endif -%}
-                      {% render 'hs-icon', icon: 'arrow-right', size: 16, class: 'hs-search__page-cue' %}
+                  <li>
+                    <a href="{{ item.url }}" class="group tile flex items-center justify-between gap-6 px-5 py-5 transition-colors duration-160 ease-out sm:px-7 sm:py-6 {% render 'scheme', scheme: scheme, part: 'tile' %} {% render 'scheme', scheme: scheme, part: 'tile-hover' %}">
+                      <span class="flex min-w-0 flex-col">
+                        <span class="type-h4 text-balance transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue-deep">{{ item.title }}</span>
+                        {%- if item.content != blank -%}
+                          <span class="type-small-body mt-1.5 max-w-[62ch] text-pretty text-ink-60">{{- item.content | strip_html | truncate: 150 -}}</span>
+                        {%- endif -%}
+                      </span>
+                      {% render 'icon', name: 'arrow-right', class: 'size-5 shrink-0 text-ink-60 transition-transform duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5' %}
                     </a>
                   </li>
                 {%- endfor -%}
@@ -114,28 +124,28 @@
             </section>
           {%- endif -%}
 
-          {% render 'hs-pagination', paginate: paginate %}
+          {% render 'pagination', paginate: paginate %}
         {%- endpaginate -%}
       {%- else -%}
         {%- comment -%}
           Nothing found. The routes are blocks so the merchant decides where a
-          dead end leads, rather than it being fixed in this file.
+          dead end leads.
         {%- endcomment -%}
-        <div class="hs-search__empty">
-          <p class="hs-body">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+        <div class="mt-10 lg:mt-12">
+          <p class="type-body text-pretty">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
           {%- if section.settings.empty_help != blank -%}
-            <div class="hs-small-body hs-muted hs-measure-46 hs-pretty">{{ section.settings.empty_help }}</div>
+            <div class="rte type-small-body mt-3 max-w-[46ch] text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">{{ section.settings.empty_help }}</div>
           {%- endif -%}
           {%- if section.blocks.size > 0 -%}
-            <ul class="hs-search__routes" role="list">
+            <ul role="list" class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
               {%- for block in section.blocks -%}
                 <li {{ block.shopify_attributes }}>
-                  <a class="hs-search__route" href="{{ block.settings.link | default: routes.root_url }}">
-                    <span class="hs-small-body hs-search__route-label">{{ block.settings.label }}</span>
+                  <a href="{{ block.settings.link | default: routes.root_url }}" class="group tile flex h-full flex-col px-5 py-5 transition-colors duration-160 ease-out sm:px-6 {% render 'scheme', scheme: scheme, part: 'tile' %} {% render 'scheme', scheme: scheme, part: 'tile-hover' %}">
+                    <span class="type-small-body font-semibold transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue-deep">{{ block.settings.label }}</span>
                     {%- if block.settings.note != blank -%}
-                      <span class="hs-caption hs-muted">{{ block.settings.note }}</span>
+                      <span class="type-caption mt-1 font-normal text-pretty text-grey">{{ block.settings.note }}</span>
                     {%- endif -%}
-                    {% render 'hs-icon', icon: 'arrow-right', size: 15 %}
+                    {% render 'icon', name: 'arrow-right', class: 'mt-4 size-4 text-blue-deep' %}
                   </a>
                 </li>
               {%- endfor -%}

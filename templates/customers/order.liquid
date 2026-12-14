@@ -1,32 +1,66 @@
-<section class="hs-scheme-paper">
-  <div class="hs-shell hs-pace-base">
-    <header class="hs-page__head">
-      <h1 class="hs-h2 hs-balance hs-page__title">{{ 'customer.order.title' | t: name: order.name }}</h1>
-      <p class="hs-caption hs-muted">
-        {{ 'customer.order.date' | t: date: order.created_at | date: format: 'date' }}
-      </p>
-    </header>
-    <table class="hs-small-body hs-orders__table">
-      <thead>
-        <tr>
-          <th class="hs-eyebrow hs-muted" scope="col">{{ 'customer.order.product' | t }}</th>
-          <th class="hs-eyebrow hs-muted" scope="col">{{ 'customer.order.quantity' | t }}</th>
-          <th class="hs-eyebrow hs-muted" scope="col">{{ 'customer.order.total' | t }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {%- for line in order.line_items -%}
-          <tr>
-            <td>{{ line.title }}</td>
-            <td class="hs-tnum">{{ line.quantity }}</td>
-            <td class="hs-tnum">{{ line.final_line_price | money }}</td>
-          </tr>
+<section>
+  <div class="shell pace-base">
+    <a href="{{ routes.account_url }}" class="tap type-small-body inline-flex items-center gap-1 font-medium text-ink-60 hover:text-ink">
+      {%- render 'icon', name: 'chevron-right', class: 'size-4 rotate-180' -%}
+      {{ 'customer.account.title' | t }}
+    </a>
+    <h1 class="type-h2 mt-4 text-balance">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    {%- assign order_date = order.created_at | date: format: 'date' -%}
+    <p class="type-small-body mt-2 text-ink-60">{{ 'customer.order.date' | t: date: order_date }}</p>
+
+    <div class="mt-10 grid items-start gap-x-12 gap-y-8 lg:grid-cols-12">
+      <div class="overflow-x-auto lg:col-span-8">
+        <table class="type-small-body w-full text-left">
+          <thead>
+            <tr class="border-b border-hairline-strong">
+              <th scope="col" class="eyebrow pb-3 text-grey">{{ 'customer.order.product' | t }}</th>
+              <th scope="col" class="eyebrow pb-3 text-right text-grey">{{ 'customer.order.quantity' | t }}</th>
+              <th scope="col" class="eyebrow pb-3 text-right text-grey">{{ 'customer.order.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line in order.line_items -%}
+              <tr class="border-b border-hairline">
+                <td class="py-4 pr-4">
+                  <span class="font-semibold">{{ line.title }}</span>
+                  {%- if line.fulfillment.tracking_url -%}
+                    <a href="{{ line.fulfillment.tracking_url }}" class="type-caption mt-1 block font-medium text-blue-deep underline underline-offset-4" target="_blank" rel="noopener">{{ 'customer.order.tracking' | t }}</a>
+                  {%- endif -%}
+                </td>
+                <td class="tabular py-4 text-right">{{ line.quantity }}</td>
+                <td class="tabular py-4 text-right">{{ line.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      <dl class="tile bg-wash px-5 py-5 sm:px-6 lg:col-span-4">
+        <div class="flex justify-between gap-4 py-1.5">
+          <dt class="type-small-body text-ink-60">{{ 'customer.order.subtotal' | t }}</dt>
+          <dd class="type-small-body tabular">{{ order.line_items_subtotal_price | money }}</dd>
+        </div>
+        {%- for discount in order.cart_level_discount_applications -%}
+          <div class="flex justify-between gap-4 py-1.5">
+            <dt class="type-small-body text-blue-deep">{{ discount.title }}</dt>
+            <dd class="type-small-body tabular text-blue-deep">&minus;{{ discount.total_allocated_amount | money }}</dd>
+          </div>
         {%- endfor -%}
-      </tbody>
-    </table>
-    <p class="hs-h4 hs-tnum hs-cart__subtotal">
-      <span>{{ 'customer.order.total' | t }}</span>
-      <span>{{ order.total_price | money }}</span>
-    </p>
+        <div class="flex justify-between gap-4 py-1.5">
+          <dt class="type-small-body text-ink-60">{{ 'customer.order.shipping' | t }}</dt>
+          <dd class="type-small-body tabular">{{ order.shipping_price | money }}</dd>
+        </div>
+        {%- for tax_line in order.tax_lines -%}
+          <div class="flex justify-between gap-4 py-1.5">
+            <dt class="type-small-body text-ink-60">{{ 'customer.order.tax' | t }} ({{ tax_line.title }})</dt>
+            <dd class="type-small-body tabular">{{ tax_line.price | money }}</dd>
+          </div>
+        {%- endfor -%}
+        <div class="mt-2 flex justify-between gap-4 border-t border-hairline-strong pt-3">
+          <dt class="type-body font-semibold">{{ 'customer.order.total' | t }}</dt>
+          <dd class="type-body tabular font-semibold">{{ order.total_price | money }}</dd>
+        </div>
+      </dl>
+    </div>
   </div>
 </section>

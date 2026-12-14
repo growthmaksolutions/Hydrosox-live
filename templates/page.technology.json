@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "crumb": {
@@ -15,595 +6,297 @@
         "color_scheme": "paper",
         "home_label": "Home",
         "parent_label": "",
-        "parent_url": "",
-        "current_label": "The technology",
+        "current_label": "The Technology",
         "aria_label": "Breadcrumb"
       }
     },
-    "intro": {
-      "type": "centre-note",
+    "hero": {
+      "type": "content-hero",
       "settings": {
-        "color_scheme": "paper",
-        "hide_rule": false,
-        "anchor_id": "",
-        "max_width": 46,
         "eyebrow": "The technology",
-        "heading": "How waterproof socks work",
-        "heading_tag": "h1",
-        "heading_size": "h2",
-        "lead_first_para": false,
-        "body": "<p>“Waterproof” is a word anyone can print on a label. This is what’s underneath ours, so you can judge it rather than take our word for it.</p>",
-        "footnote": "",
-        "pointer_label": "",
-        "pointer_link_label": "",
-        "pointer_url": "",
-        "cta_label": "",
-        "cta_url": "",
-        "link_label": "",
-        "link_url": "",
-        "tail_note": ""
+        "heading": "The mechanism, not the claim.",
+        "body": "“Waterproof” is a word anybody can print on a label. This is what is underneath ours, so you can judge it rather than take our word."
       }
     },
     "membrane": {
-      "type": "content-columns",
+      "type": "content-prose",
       "settings": {
-        "color_scheme": "paper",
-        "layout": "prose",
-        "mirror": false,
-        "numbered": false,
-        "row_density": "standard",
-        "hide_rule": false,
-        "anchor_id": "",
-        "eyebrow": "The waterproof layer",
-        "heading": "Porelle® isn’t a name we made up",
-        "head_note": "",
-        "link_label": "",
-        "link_url": "",
-        "link2_label": "",
-        "link2_url": "",
-        "lede": "",
-        "lead_first_para": true,
-        "prose": "<p>The waterproof layer is Porelle®, made by a separate company. That matters more than it sounds: a named layer is one someone else has to stand behind, and you can go and look them up. Water can’t get through it. Sweat, as vapour, can.</p><p>Brands that don’t name their waterproof layer are asking you to trust an unnamed one. We’d rather you checked ours.</p><p>The principle isn’t new and isn’t ours. A waterproof breathable layer works because liquid water and water vapour are very different sizes. The holes are far too small for a droplet to pass through and comfortably big for a vapour molecule. That difference is the whole technology, and it’s been in outdoor clothing for decades.</p>",
-        "gallery_aspect": "4 / 5",
-        "footnote": "",
-        "cta_label": "",
-        "cta_url": "",
-        "media_fallback": "",
-        "media_alt": ""
-      }
+        "ground": "paper",
+        "pace": "pace-base",
+        "eyebrow": "The membrane",
+        "heading": "Porelle® is not a name we invented."
+      },
+      "blocks": {
+        "b1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "The waterproof layer is Porelle®, a licensed third-party waterproof-breathable membrane. That distinction matters more than it sounds: a membrane you can look up is a membrane someone else has to stand behind. Water cannot get through it; vapour from the foot can. It is PFOA free."
+          }
+        },
+        "b2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "Brands that do not name their membrane are asking you to trust an unnamed laminate. We would rather you checked ours."
+          }
+        },
+        "b3": {
+          "type": "paragraph",
+          "settings": {
+            "text": "The principle is not new and is not proprietary to us. A waterproof-breathable membrane works because liquid water and water vapour are very different sizes. The pores are far too small for a droplet to pass through and comfortably large for a vapour molecule. That asymmetry is the entire technology, and it has been in outdoor clothing for decades."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
     },
     "layers": {
-      "type": "construction-layers",
+      "type": "content-steps",
+      "settings": {
+        "ground": "wash",
+        "pace": "pace-base",
+        "eyebrow": "The construction",
+        "heading": "Three layers, and what each one is for",
+        "note": "The middle layer is the one doing the waterproofing, and it is the one you never touch. That is deliberate: a membrane exposed to abrasion is a membrane with a short life."
+      },
       "blocks": {
-        "y1": {
-          "type": "layer",
+        "b1": {
+          "type": "step",
           "settings": {
-            "heading": "Inner layer",
-            "role": "Against your skin",
-            "body": "<p>A soft knitted lining that moves sweat off your foot and keeps the waterproof layer from sitting directly against you. Without it a waterproof sock feels like a carrier bag, and the layer wears out against your foot instead of against the shoe.</p>",
-            "image_alt": "",
-            "tint": "#eaeef1"
+            "index": "01",
+            "title": "Inner layer",
+            "role": "Next to the skin",
+            "detail": "A soft knitted lining that moves sweat off the foot and stops the membrane sitting against the skin."
           }
         },
-        "y2": {
-          "type": "layer",
+        "b2": {
+          "type": "step",
           "settings": {
-            "heading": "Middle layer",
-            "role": "The waterproof one",
-            "body": "<p>The Porelle® membrane. Water can’t get in. Sweat can get out. It’s sealed between the other two and never forms the outside of the sock.</p>",
-            "image_alt": "",
-            "tint": "#0093ff"
+            "index": "02",
+            "title": "Porelle® membrane",
+            "role": "The waterproof barrier",
+            "detail": "A licensed third-party laminate. Water cannot get in; vapour from the foot can get out."
           }
         },
-        "y3": {
-          "type": "layer",
+        "b3": {
+          "type": "step",
           "settings": {
-            "heading": "Outer layer",
-            "role": "The wear surface",
-            "body": "<p>The knitted face that takes the rubbing inside a boot or shoe. It’s also what holds the sock’s shape when you’re not wearing it, which matters for how long it lasts and, separately, for masah.</p>",
-            "image_alt": "",
-            "tint": "#111111"
+            "index": "03",
+            "title": "Outer layer",
+            "role": "Wear surface",
+            "detail": "The knitted face that takes abrasion inside a boot or shoe, and holds the sock’s shape when it is not being worn."
           }
         }
       },
       "block_order": [
-        "y1",
-        "y2",
-        "y3"
-      ],
-      "settings": {
-        "color_scheme": "wash",
-        "anchor_id": "construction",
-        "eyebrow": "The build",
-        "heading": "Why there are three layers",
-        "lede": "<p>One waterproof layer on its own would be uncomfortable and wouldn’t last. The other two exist to make it wearable.</p><p>The layer doing the waterproofing is the one you never touch. That’s deliberate — a waterproof layer exposed to rubbing is a waterproof layer with a short life.</p>",
-        "scroll_hint": "",
-        "track_height": 220,
-        "frame_count": 60,
-        "frame_prefix": "hs-layer-frame-",
-        "frame_ext": "webp",
-        "frame_alt": "A HydroSox sock separating into its three layers",
-        "frame_width": 1280,
-        "frame_height": 720,
-        "stage_background": "#f0ede8"
-      }
+        "b1",
+        "b2",
+        "b3"
+      ]
     },
     "breathability": {
-      "type": "content-columns",
+      "type": "content-ledger",
       "settings": {
-        "color_scheme": "paper",
-        "layout": "list",
-        "numbered": false,
-        "anchor_id": "breathability",
+        "ground": "paper",
+        "pace": "pace-base",
         "eyebrow": "Breathability",
-        "heading": "Breathable doesn’t mean dry",
-        "lede": "<p>This is where most waterproof sock pages go vague. It’s also the question nearly everyone actually has, so here’s the mechanism and the limit.</p>",
+        "heading": "Breathable and dry are not the same word.",
+        "standfirst": "This is where most waterproof sock pages become vague. It is also the question almost everybody actually has, so here is the mechanism and the limit.",
         "link_label": "When these are the wrong sock",
-        "link_url": "/pages/running-and-trail"
+        "link_url": "/#limits"
       },
       "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "row",
           "settings": {
-            "title": "Breathability is a rate, not a state",
-            "body": "<p>The layer moves sweat outwards at a certain speed. It doesn’t remove moisture and it doesn’t make a sock ventilated.</p>"
+            "title": "What breathability actually means",
+            "detail": "It is a rate, not a state. A membrane moves vapour outwards at a certain speed. It does not remove moisture, and it does not make a sock ventilated."
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "row",
           "settings": {
             "title": "Where the limit is",
-            "body": "<p>Your foot produces sweat at a rate that depends on effort and temperature. Produce it faster than the layer can move it and the surplus stays inside. That isn’t a fault, it’s arithmetic.</p>"
+            "detail": "Your foot produces vapour at a rate that depends on effort and temperature. If you produce it faster than the membrane can move it, the surplus condenses and you feel damp. That is not a fault. It is arithmetic."
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "row",
           "settings": {
-            "title": "When you’ll notice",
-            "body": "<p>Walking pace in British weather is comfortably within it. A steep climb in mild air, a hard run, or summer rain will exceed it. Cold air helps, because the difference in humidity across the layer is what drives it out.</p>"
+            "title": "When you will notice it",
+            "detail": "Walking pace in British weather is comfortably within it. A steep sustained climb in mild air, a hard run, or summer rain will exceed it. Cold air helps, because the difference in vapour pressure across the membrane is what drives the transfer."
           }
         },
-        "i4": {
-          "type": "item",
+        "b4": {
+          "type": "row",
           "settings": {
             "title": "What actually helps",
-            "body": "<p>A sock that fits, footwear that isn’t sealed shut, and taking them off at the end of the day. No waterproof layer changes the fact that a foot in a boot for ten hours is in a humid place.</p>"
+            "detail": "A sock that fits, footwear that is not sealed shut, and taking them off at the end of the day. Nothing about a membrane changes the fact that a foot in a boot for ten hours is in a humid space."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
     "testing": {
-      "type": "centre-note",
+      "type": "content-statement",
       "settings": {
-        "color_scheme": "blue",
-        "hide_rule": false,
-        "anchor_id": "",
-        "max_width": 46,
-        "eyebrow": "Testing",
-        "heading": "We don’t publish test figures yet",
-        "heading_tag": "h2",
-        "heading_size": "h3",
-        "lead_first_para": false,
-        "body": "<p>Independent test data is the only kind worth printing and we don’t have it yet. Rather than quote a waterproof rating or a breathability number we can’t stand behind, we’ve left this section empty until we can.</p>",
-        "footnote": "<p>For what it’s worth, the two numbers to ask any brand in this category for are hydrostatic head — how much water pressure a fabric holds back before it leaks — and a breathability rating, usually given as grams of vapour passed per square metre in twenty-four hours.</p>",
-        "pointer_label": "",
-        "pointer_link_label": "",
-        "pointer_url": "",
-        "cta_label": "",
-        "cta_url": "",
-        "link_label": "",
-        "link_url": "",
-        "tail_note": ""
+        "ground": "blue-wash",
+        "pace": "pace-loose",
+        "eyebrow": "How this is tested",
+        "heading": "We publish no test figures yet.",
+        "body": "Independent test data is the only kind worth printing, and we do not have it yet. Rather than quote a hydrostatic head or a breathability rating we cannot evidence, we name the membrane and let you look it up.",
+        "note": "For context: hydrostatic head measures the water pressure a fabric resists before it lets water through, and breathability is usually given as grams of vapour passed per square metre in twenty-four hours. Those are the two numbers to ask any brand in this category for."
       }
     },
     "failure": {
-      "type": "content-columns",
+      "type": "content-cards",
       "settings": {
-        "color_scheme": "paper",
-        "layout": "band",
-        "numbered": false,
-        "anchor_id": "failure",
-        "eyebrow": "What ends it",
-        "heading": "Four ways a waterproof layer dies",
-        "lede": "<p>A waterproof sock almost never fails from age. It fails from one of these, and three are avoidable.</p>",
-        "link_label": "How to wash them properly",
-        "link_url": "/pages/care-and-washing"
+        "ground": "paper",
+        "pace": "pace-base",
+        "columns": "4",
+        "eyebrow": "Failure",
+        "heading": "Four ways a membrane dies.",
+        "standfirst": "A waterproof sock almost never fails from age. It fails from one of these, and three of them are avoidable."
       },
       "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "card",
           "settings": {
             "title": "Heat",
-            "body": "<p>A tumble dryer, an iron, or a radiator. Direct heat is the fastest way to finish one off and the most common. Air dry, always.</p>"
+            "detail": "A tumble dryer, an iron, or a radiator. Direct heat is the fastest way to end a laminate and the most common. Air dry, always."
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "card",
           "settings": {
             "title": "Fabric softener",
-            "body": "<p>Softener coats the holes the layer breathes through. The sock still keeps water out and stops letting sweat out, which is the worst of both.</p>"
+            "detail": "Softeners coat the pores the membrane breathes through. The sock still keeps water out and stops moving vapour, which is the worst of both."
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "card",
           "settings": {
-            "title": "Rubbing",
-            "body": "<p>The outer knit takes this, which is why there are three layers. But a sock worn in a boot with a rough interior, or over months on site, will eventually wear through.</p>"
+            "title": "Abrasion",
+            "detail": "The outer knit takes this, which is why there are three layers. But a sock worn inside a boot with a rough interior, or over months on site, will eventually wear through."
           }
         },
-        "i4": {
-          "type": "item",
+        "b4": {
+          "type": "card",
           "settings": {
-            "title": "A hole",
-            "body": "<p>A toenail, a thorn, or a sharp stone inside a boot. Once it’s pierced the waterproofing is gone and can’t be restored. No spray or reproofing treatment brings a waterproof layer back.</p>"
+            "title": "Puncture",
+            "detail": "A toenail, a thorn, or a sharp stone inside a boot. Once the laminate is pierced the waterproofing is gone and cannot be restored — no spray or reproofing treatment brings a membrane back."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
     "faq": {
       "type": "faq-accordion",
       "settings": {
         "color_scheme": "paper",
-        "anchor_id": "questions",
+        "anchor_id": "technology-faq",
+        "source": "blocks",
         "one_at_a_time": false,
         "emit_schema": true,
         "eyebrow": "Questions",
-        "heading": "Common questions",
+        "heading": "The technical ones.",
+        "lede": "<p>About the mechanism rather than about the product. Where we do not have a number, the answer says so.</p>",
+        "help_prefix": "Something not here?",
+        "help_label": "Phone or email us",
+        "help_link": "/#about",
+        "cta_label": "Buy a pair — £20",
         "cta_link": "/products/hydrosox-waterproof-socks",
-        "help_link": "/pages/contact",
-        "cta_label": "Buy a pair"
+        "cta_note": ""
       },
       "blocks": {
-        "q1": {
+        "b1": {
           "type": "question",
           "settings": {
             "question": "How do waterproof socks work?",
-            "answer": "<p>A thin waterproof layer is sealed between two knitted layers. Its holes are too small for liquid water to pass through and big enough for water vapour to escape, so rain and puddle water stay out while sweat can move away from your foot.</p>"
+            "answer": "<p>A waterproof-breathable membrane is sealed between two knitted layers. Its pores are far too small for a droplet of liquid water to pass through and comfortably large for a molecule of water vapour, so water cannot get in while sweat can get out. The knit either side of it handles comfort and abrasion.</p>"
           }
         },
-        "q2": {
+        "b2": {
           "type": "question",
           "settings": {
             "question": "What is a waterproof breathable membrane?",
-            "answer": "<p>A thin sheet that blocks liquid water one way while letting water vapour through the other. It works because a water droplet is far bigger than a vapour molecule. HydroSox uses Porelle®, made by a separate company.</p>"
+            "answer": "<p>A thin laminate that blocks liquid water in one direction while letting vapour pass in the other. Ours is Porelle®, a licensed third-party membrane rather than an unnamed layer — which means someone other than us stands behind it and you can look it up.</p>"
           }
         },
-        "q3": {
+        "b3": {
           "type": "question",
           "settings": {
-            "question": "Why do waterproof socks need three layers?",
-            "answer": "<p>Because the waterproof layer needs protecting on both sides. The inner knit keeps it off your skin and moves sweat towards it. The outer knit takes the rubbing inside a boot. A waterproof layer used as the wear surface wouldn’t last a season.</p>"
+            "question": "Why do waterproof socks have three layers?",
+            "answer": "<p>Because a membrane on its own would not survive being worn. The inner knit moves sweat off the foot and keeps the laminate off your skin; the outer knit takes the abrasion inside a boot. The middle layer does the waterproofing and is the one you never touch, which is what gives it a usable life.</p>"
           }
         },
-        "q4": {
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "What is PFOA and why does it matter?",
+            "answer": "<p>PFOA is a perfluorinated compound historically associated with water-repellent treatments and with environmental and health concerns. Ours is PFOA free, and we print that because it is true rather than because it tests well.</p>"
+          }
+        },
+        "b5": {
           "type": "question",
           "settings": {
             "question": "Can waterproof socks be reproofed?",
-            "answer": "<p>No. Reproofing works on a water-repellent finish applied to a fabric surface. It can’t repair a waterproof layer. Once one is pierced or worn through, the waterproofing is gone for good.</p>"
+            "answer": "<p>No. Reproofing treatments restore a water-repellent finish on an outer fabric; they do nothing for a laminate sealed inside a knit. Once a membrane is punctured the waterproofing is gone and no spray brings it back.</p>"
           }
         },
-        "q5": {
+        "b6": {
           "type": "question",
           "settings": {
             "question": "What is hydrostatic head?",
-            "answer": "<p>The standard measure of how much water pressure a fabric holds back before water passes through, given in millimetres. It’s the number worth asking any waterproof brand for. We don’t publish one yet because we don’t have independent test data.</p>"
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "Do all waterproof socks use the same membrane?",
-            "answer": "<p>No, and many don’t say what they use at all. Some use a named third-party layer, some use an unnamed one, and some are just a tightly knitted or treated sock with no waterproof layer in it. If a listing doesn’t name one, that’s usually why.</p>"
+            "answer": "<p>The water pressure a fabric resists before it lets water through, given as a height of water in millimetres. It is the standard number in this category — and we do not publish one, because we have no independently tested figure and an untested number is worth less than none.</p>"
           }
         }
       },
       "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6"
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
       ]
     },
-    "buy": {
-      "type": "buy-widget",
-      "blocks": {
-        "c1": {
-          "type": "colour",
-          "settings": {
-            "value": "Black",
-            "colour_one": "#111111",
-            "colour_two": ""
-          }
-        },
-        "c2": {
-          "type": "colour",
-          "settings": {
-            "value": "Black / Grey",
-            "colour_one": "#111111",
-            "colour_two": "#8b9096"
-          }
-        },
-        "c3": {
-          "type": "colour",
-          "settings": {
-            "value": "Black / Navy",
-            "colour_one": "#111111",
-            "colour_two": "#1f3160"
-          }
-        },
-        "c4": {
-          "type": "colour",
-          "settings": {
-            "value": "White",
-            "colour_one": "#f4f6f8",
-            "colour_two": ""
-          }
-        },
-        "z1": {
-          "type": "size",
-          "settings": {
-            "value": "S",
-            "sublabel": "UK 3-5"
-          }
-        },
-        "z2": {
-          "type": "size",
-          "settings": {
-            "value": "M",
-            "sublabel": "UK 6-8"
-          }
-        },
-        "z3": {
-          "type": "size",
-          "settings": {
-            "value": "L",
-            "sublabel": "UK 9-11"
-          }
-        },
-        "z4": {
-          "type": "size",
-          "settings": {
-            "value": "XL",
-            "sublabel": "UK 12-14"
-          }
-        },
-        "t1": {
-          "type": "tier",
-          "settings": {
-            "label": "Single pair",
-            "quantity": 1,
-            "discount_pence": 0
-          }
-        },
-        "t2": {
-          "type": "tier",
-          "settings": {
-            "label": "Two pairs",
-            "quantity": 2,
-            "discount_pence": 301
-          }
-        },
-        "t3": {
-          "type": "tier",
-          "settings": {
-            "label": "Three pairs",
-            "quantity": 3,
-            "discount_pence": 701
-          }
-        },
-        "t4": {
-          "type": "tier",
-          "settings": {
-            "label": "Four pairs",
-            "quantity": 4,
-            "discount_pence": 1201
-          }
-        },
-        "t5": {
-          "type": "tier",
-          "settings": {
-            "label": "Five pairs",
-            "quantity": 5,
-            "discount_pence": 2001
-          }
-        },
-        "r1": {
-          "type": "trust",
-          "settings": {
-            "label": "Delivery",
-            "value": "Free UK delivery on every order — single pairs included, as an exclusive offer"
-          }
-        },
-        "r2": {
-          "type": "trust",
-          "settings": {
-            "label": "Dispatch",
-            "value": "UK company, UK warehouse"
-          }
-        },
-        "r3": {
-          "type": "trust",
-          "settings": {
-            "label": "Checkout",
-            "value": "Guest — no account required"
-          }
-        },
-        "r4": {
-          "type": "trust",
-          "settings": {
-            "label": "Payment",
-            "value": "Visa · Mastercard · American Express · Apple Pay · Google Pay · Shop Pay"
-          }
-        },
-        "l1": {
-          "type": "link",
-          "settings": {
-            "label": "Full product details",
-            "link": "",
-            "use_product_url": true
-          }
-        },
-        "l2": {
-          "type": "link",
-          "settings": {
-            "label": "How it is built",
-            "link": "/#construction",
-            "use_product_url": false
-          }
-        },
-        "l3": {
-          "type": "link",
-          "settings": {
-            "label": "Delivery and sizing",
-            "link": "/#faq",
-            "use_product_url": false
-          }
-        },
-        "g1": {
-          "type": "guide_row",
-          "settings": {
-            "size": "S",
-            "foot_length": "22.0 - 24.0 cm",
-            "uk_shoe": "UK 3-5"
-          }
-        },
-        "g2": {
-          "type": "guide_row",
-          "settings": {
-            "size": "M",
-            "foot_length": "24.5 - 26.5 cm",
-            "uk_shoe": "UK 6-8"
-          }
-        },
-        "g3": {
-          "type": "guide_row",
-          "settings": {
-            "size": "L",
-            "foot_length": "27.0 - 29.0 cm",
-            "uk_shoe": "UK 9-11"
-          }
-        },
-        "g4": {
-          "type": "guide_row",
-          "settings": {
-            "size": "XL",
-            "foot_length": "29.5 - 32.0 cm",
-            "uk_shoe": "UK 12-14"
-          }
-        },
-        "n1": {
-          "type": "guide_note",
-          "settings": {
-            "label": "How to measure",
-            "body": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark."
-          }
-        },
-        "n2": {
-          "type": "guide_note",
-          "settings": {
-            "label": "Between two sizes",
-            "body": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "z1",
-        "z2",
-        "z3",
-        "z4",
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "l1",
-        "l2",
-        "l3",
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "n1",
-        "n2"
-      ],
-      "disabled": true,
-      "settings": {
-        "product": "hydrosox-waterproof-socks",
-        "color_scheme": "paper",
-        "anchor_id": "buy",
-        "eyebrow": "Order",
-        "heading": "Two decisions and a quantity.",
-        "lede": "<p>One product, one page, one price that does not change depending on how you found us.</p>",
-        "image_alt": "The four HydroSox colourways side by side: black with grey, white, black with navy and black.",
-        "colour_option_name": "Colour",
-        "size_option_name": "Size",
-        "delivery_charge_pence": 499,
-        "delivery_label": "delivery",
-        "total_label": "total",
-        "quantity_label": "Quantity",
-        "default_quantity": 3,
-        "add_label": "Add to cart",
-        "save_label": "Save",
-        "per_unit_label": "per pair",
-        "empty_help": "Choose a product for this section in the theme editor.",
-        "guide_label": "Size guide",
-        "guide_heading": "Size guide",
-        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
-        "guide_col_size": "Size",
-        "guide_col_length": "Foot length",
-        "guide_col_shoe": "UK shoe",
-        "guide_link_label": "The full sizing and fit guide",
-        "guide_link_url": "/pages/size-guide",
-        "guide_close_label": "Close",
-        "offer_label": "Exclusive offer — free UK delivery on a single pair"
-      }
-    },
     "close": {
-      "type": "closing-cta",
+      "type": "content-close",
       "settings": {
-        "color_scheme": "ink",
-        "anchor_id": "close",
+        "scale": "standard",
         "eyebrow": "The product",
         "heading": "The mechanism is the argument. This is the sock.",
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "alt_label": "How to wash them",
-        "alt_url": "/pages/care-and-washing"
+        "body": "",
+        "primary_label": "Buy a pair — £20",
+        "primary_link": "/products/hydrosox-waterproof-socks",
+        "secondary_label": "How to wash them",
+        "secondary_link": "/pages/care-and-washing",
+        "caption": "Free UK delivery on every order · 14-day returns · Guest checkout"
       }
     }
   },
   "order": [
     "crumb",
-    "intro",
+    "hero",
     "membrane",
     "layers",
     "breathability",
     "testing",
     "failure",
     "faq",
-    "buy",
     "close"
   ]
 }

@@ -1,121 +1,94 @@
 {%- comment -%}
-  Cart.
+  Cart page — in the redesign's language: a page title, the lines on the left
+  and a sticky grey summary tile on the right with the one action that
+  matters, checkout (client instruction 2026-08-07: summary and checkout on
+  the right, steppers instead of a bare field and a Remove link).
 
-  Server-rendered end to end — no script touches money. Each line owns its
-  own small form posting to /cart/change with a − and a + button, so a
-  quantity change applies the moment it is tapped and there is no Update
-  button to forget; − on a quantity of one posts zero, which removes the
-  line. The summary stands as a sticky aside on the right with the one
-  action that matters — checkout — as a plain link to the platform's
-  checkout. Both were the client's instruction (2026-08-07): summary and
-  checkout on the right, steppers instead of a bare field and Remove link.
+  Server-rendered end to end. Each line is its own /cart/change form (see the
+  cart-line snippet), so the page works with no script; hs-cart.js swaps the
+  re-rendered section in place instead of reloading. No delivery progress
+  strip here — the client pulled it from this page (2026-08-07).
 {%- endcomment -%}
-<section class="hs-scheme-{{ section.settings.color_scheme }}">
-  <div class="hs-shell hs-pace-base">
-    <header class="hs-page__head">
-      <h1 class="hs-h2 hs-balance hs-page__title">{{ 'cart.general.title' | t }}</h1>
-    </header>
-
-    {%- comment -%}
-      No delivery progress strip here — the client pulled it from this page
-      (2026-08-07). The drawer keeps its own; on the full cart the summary
-      column carries everything the buyer needs.
-    {%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme -%}
+<section class="{% render 'scheme', scheme: scheme, part: 'panel' %}">
+  <div class="shell pace-base" data-cart-swap="{{ section.id }}" data-cart-count="{{ cart.item_count }}">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+      <h1 class="type-h2 text-balance">{{ 'cart.general.title' | t }}</h1>
+      {%- if cart.item_count > 0 -%}
+        <p class="type-small-body tabular {% render 'scheme', scheme: scheme, part: 'muted' %}">{{ 'cart.general.item_count' | t: count: cart.item_count }}</p>
+      {%- endif -%}
+    </div>
 
     {%- if cart.item_count > 0 -%}
-      <div class="hs-cart__layout">
-        <ul class="hs-cart__list" role="list">
+      <div class="mt-8 grid items-start gap-x-12 gap-y-8 lg:mt-12 lg:grid-cols-12">
+        <ul role="list" class="lg:col-span-7">
           {%- for item in cart.items -%}
-            <li class="hs-cart__item">
-              <a class="hs-cart__item-media" href="{{ item.url }}">
-                {% render 'hs-image', image: item.image, alt: item.product.title,
-                   aspect: '1 / 1', sizes: '96px', wrapper_class: 'hs-cart__thumb' %}
-              </a>
-              <div class="hs-cart__item-body">
-                <a class="hs-small-body hs-cart__item-title" href="{{ item.url }}">{{ item.product.title }}</a>
-                {%- unless item.product.has_only_default_variant -%}
-                  <p class="hs-caption hs-muted">{{ item.variant.title }}</p>
-                {%- endunless -%}
-                {%- if item.line_level_discount_allocations.size > 0 -%}
-                  {%- for allocation in item.line_level_discount_allocations -%}
-                    <p class="hs-caption hs-cart__discount">
-                      {{ allocation.discount_application.title }}
-                      (&minus;{{ allocation.amount | money }})
-                    </p>
-                  {%- endfor -%}
-                {%- endif -%}
-                {%- comment -%}
-                  One form per line, two submit buttons: the button that is
-                  pressed supplies `quantity`. No JavaScript anywhere in the
-                  path — the platform applies the change and re-renders.
-                {%- endcomment -%}
-                <form action="{{ routes.cart_change_url }}" method="post" class="hs-cart__stepper">
-                  <input type="hidden" name="line" value="{{ forloop.index }}">
-                  <button
-                    class="hs-tap hs-cart__step"
-                    type="submit"
-                    name="quantity"
-                    value="{{ item.quantity | minus: 1 }}"
-                    aria-label="{{ 'cart.general.decrease' | t: title: item.product.title }}"
-                  >&minus;</button>
-                  <span class="hs-small-body hs-tnum hs-cart__qty-value">{{ item.quantity }}</span>
-                  <button
-                    class="hs-tap hs-cart__step"
-                    type="submit"
-                    name="quantity"
-                    value="{{ item.quantity | plus: 1 }}"
-                    aria-label="{{ 'cart.general.increase' | t: title: item.product.title }}"
-                  >+</button>
-                </form>
-              </div>
-              <p class="hs-small-body hs-tnum hs-cart__item-total">{{ item.final_line_price | money }}</p>
-            </li>
+            {% render 'cart-line', item: item, index: forloop.index, large: true %}
           {%- endfor -%}
         </ul>
 
-        <aside class="hs-cart__aside">
-          <div class="hs-cart__summary">
-            {%- if cart.cart_level_discount_applications.size > 0 -%}
+        <aside class="lg:sticky lg:top-[calc(var(--chrome)+1.5rem)] lg:col-span-5">
+          <div class="tile px-5 py-5 sm:px-7 sm:py-6 {% render 'scheme', scheme: scheme, part: 'tile' %}">
+            <h2 class="eyebrow text-grey">{{ 'cart.general.total' | t }}</h2>
+            <dl class="mt-3">
               {%- for discount in cart.cart_level_discount_applications -%}
-                <p class="hs-caption hs-cart__discount">
-                  {{ discount.title }} (&minus;{{ discount.total_allocated_amount | money }})
-                </p>
+                <div class="flex items-baseline justify-between gap-4 py-1">
+                  <dt class="type-caption font-medium text-blue-deep">{{ discount.title }}</dt>
+                  <dd class="type-caption tabular font-medium text-blue-deep">&minus;{{ discount.total_allocated_amount | money }}</dd>
+                </div>
               {%- endfor -%}
+              <div class="flex items-baseline justify-between gap-4 py-2">
+                <dt class="type-small-body text-ink-60">{{ 'cart.general.subtotal' | t }}</dt>
+                <dd class="type-small-body tabular font-semibold">{{ cart.total_price | money }}</dd>
+              </div>
+              {% render 'cart-delivery-line' %}
+            </dl>
+
+            {%- if settings.cart_show_note -%}
+              <label class="type-caption mt-4 block font-medium text-ink-60" for="cart-page-note">{{ 'cart.general.note' | t }}</label>
+              <textarea
+                id="cart-page-note"
+                name="note"
+                rows="3"
+                data-cart-note
+                class="type-small-body mt-2 w-full resize-none rounded-inner bg-paper px-4 py-3 text-ink outline-none focus-visible:ring-2 focus-visible:ring-blue"
+              >{{ cart.note }}</textarea>
             {%- endif -%}
-            <p class="hs-h4 hs-tnum hs-cart__subtotal">
-              <span>{{ 'cart.general.subtotal' | t }}</span>
-              <span>{{ cart.total_price | money }}</span>
+
+            <p class="type-caption mt-3 font-normal text-grey">
+              {%- if settings.free_delivery_min_items > 0 and settings.delivery_charge_pence > 0 -%}
+                {{ 'cart.general.taxes_only' | t }}
+              {%- else -%}
+                {{ 'cart.general.taxes_and_shipping' | t }}
+              {%- endif -%}
             </p>
-            {% render 'hs-cart-delivery-line' %}
-            {%- if settings.free_delivery_min_items > 0 and settings.delivery_charge_pence > 0 -%}
-              <p class="hs-caption hs-muted">{{ 'cart.general.taxes_only' | t }}</p>
-            {%- else -%}
-              <p class="hs-caption hs-muted">{{ 'cart.general.taxes_and_shipping' | t }}</p>
-            {%- endif -%}
             {%- if settings.delivery_estimate != blank -%}
-              <p class="hs-caption hs-cartd__eta">
-                {% render 'hs-icon', icon: 'check', size: 14 %}
+              <p class="type-caption mt-1.5 flex items-center gap-1.5 font-normal text-grey">
+                {% render 'icon', name: 'truck', class: 'size-3.5 shrink-0 text-blue' %}
                 {{ settings.delivery_estimate }}
               </p>
             {%- endif -%}
-            {%- assign checkout_label = 'cart.general.checkout' | t -%}
-            {% render 'hs-button', label: checkout_label, href: '/checkout',
-               style: 'primary', full: true %}
+
+            <form action="{{ routes.cart_url }}" method="post" novalidate class="mt-5">
+              <button type="submit" name="checkout" class="{% render 'btn', size: 'lg', class: 'w-full' %}">
+                {{- 'cart.general.checkout' | t -}}
+              </button>
+            </form>
           </div>
         </aside>
       </div>
     {%- else -%}
-      <p class="hs-body hs-muted">{{ 'cart.general.empty' | t }}</p>
-      {%- assign keep_shopping = 'general.continue_shopping' | t -%}
-      {% render 'hs-button', label: keep_shopping, href: routes.root_url, style: 'primary' %}
+      <div class="mt-8 flex flex-col items-start gap-6 lg:mt-12">
+        <p class="type-body max-w-[42ch] text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.root_url }}" class="{% render 'btn', size: 'lg' %}">{{ 'general.continue_shopping' | t }}</a>
+      </div>
     {%- endif -%}
   </div>
 </section>
 {%- comment -%}
   The steppers work as plain forms without this; with it, each change swaps
-  the server-rendered section in place instead of reloading the page. The
-  drawer normally carries this script, but the drawer is not rendered on the
-  cart template, so the page loads it itself.
+  the server-rendered section in place. The drawer is not rendered on the cart
+  template, so the page loads the script itself.
 {%- endcomment -%}
 <script src="{{ 'hs-cart.js' | asset_url }}" defer></script>
 

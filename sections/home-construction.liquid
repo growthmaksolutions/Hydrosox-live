@@ -1,0 +1,149 @@
+{%- comment -%}
+  Sitemap 1.6 — redesign <Construction/> + <ConstructionSequence/>.
+
+  The section pins and scrubs a 150-frame render of the actual sock separating
+  into its three layers. It is the only scroll-driven animation on the site,
+  and it earns that because it is evidence, not ornament (DESIGN.md §5).
+
+  Rules carried over from the reference, all enforced in assets/hs-scrub.js:
+    · Phase boundaries come from the frames, not even spacing — each layer
+      block's "from"/"to" (fractions of the scrub) say where its copy takes
+      over. Read the frames before changing them.
+    · Frames load on approach (two viewports out), never with first paint.
+    · Scroll progress never touches layout: the canvas and the three rail
+      fills are written directly; only the active layer swaps classes.
+    · Reduced motion gets the full content, not a hidden section: the final
+      frame, still, and all three layers listed at once. That version is
+      chosen in CSS (motion-reduce:), so it needs no script.
+
+  Frames are theme assets named <prefix>001.webp … <prefix>150.webp.
+{%- endcomment -%}
+{%- liquid
+  assign frame_count = section.settings.frame_count | default: 150
+  assign prefix = section.settings.frame_prefix | default: 'construction-'
+  assign first_frame = prefix | append: '001.webp'
+  assign last_number = frame_count | prepend: '00' | slice: -3, 3
+  assign last_frame = prefix | append: last_number | append: '.webp'
+  assign layers = section.blocks | where: 'type', 'layer'
+-%}
+<section id="{{ section.settings.anchor | default: 'construction' }}">
+  <div class="shell pt-[var(--pace-tight)]">
+    <div class="grid gap-x-16 gap-y-5 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <h2 class="type-h2 max-w-[18ch] text-balance">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="type-body max-w-[46ch] text-pretty text-grey lg:col-span-5 lg:col-start-8">{{ section.settings.standfirst }}</p>
+    </div>
+  </div>
+
+  <div class="shell">
+    {%- comment -%} Reduced motion: no pin, no scrub, no runway. {%- endcomment -%}
+    <div class="hidden items-start gap-x-16 gap-y-10 py-10 motion-reduce:grid lg:grid-cols-12 lg:py-14">
+      <div class="lg:col-span-7">
+        <img src="{{ last_frame | asset_url }}" alt="{{ section.settings.still_alt | escape }}" width="1100" height="619" loading="lazy" class="w-full rounded-panel bg-plate">
+      </div>
+      <ol class="grid gap-3 lg:col-span-5">
+        {%- for layer in layers -%}
+          <li class="tile bg-wash p-6 lg:p-7">
+            <p class="tabular type-label text-blue-deep">{{ layer.settings.index }}</p>
+            <h3 class="type-h4 mt-3">{{ layer.settings.name }}</h3>
+            <p class="eyebrow mt-1 text-blue-deep">{{ layer.settings.role }}</p>
+            <p class="type-small-body mt-4 max-w-[46ch] text-pretty text-grey">{{ layer.settings.detail }}</p>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+
+    {%- comment -%}
+      The runway is the scroll distance; the sticky child is what the reader
+      sees. 320svh gives about 220svh of travel across 150 frames.
+    {%- endcomment -%}
+    <hs-scrub class="relative block h-[320svh] motion-reduce:hidden" data-frame-url="{{ first_frame | asset_url }}" data-frame-name="{{ first_frame }}" data-frame-prefix="{{ prefix }}" data-frame-count="{{ frame_count }}">
+      <div class="sticky top-[var(--chrome)] flex min-h-[calc(100svh-var(--chrome))] flex-col justify-center py-6 lg:py-0">
+        <div class="grid items-center gap-x-14 gap-y-6 lg:grid-cols-12 lg:gap-y-8">
+          <div class="lg:col-span-7">
+            <div class="relative aspect-video w-full overflow-hidden rounded-panel bg-plate">
+              <canvas class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 ease-out" role="img" aria-label="{{ section.settings.canvas_label | escape }}" data-scrub-canvas></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            {%- comment -%}
+              All three are rendered and stacked; only the active one is visible,
+              so the block never changes height as the text swaps.
+            {%- endcomment -%}
+            <div class="relative">
+              {%- for layer in layers -%}
+                <div class="transition-[opacity,filter,transform] duration-250 ease-out {% if forloop.first %}blur-0 relative opacity-100{% else %}pointer-events-none absolute inset-0 translate-y-2 opacity-0 blur-[3px]{% endif %}" {% unless forloop.first %}aria-hidden="true"{% endunless %} data-scrub-layer data-from="{{ layer.settings.from }}" data-to="{{ layer.settings.to }}" {{ layer.shopify_attributes }}>
+                  <p class="tabular text-[length:var(--type-h3)] leading-none font-semibold tracking-[-0.04em] text-blue lg:text-[length:var(--type-display-xl)]">{{ layer.settings.index }}</p>
+                  <h3 class="type-h3 mt-3 lg:mt-6">{{ layer.settings.name }}</h3>
+                  <p class="eyebrow mt-2 text-blue-deep lg:mt-3">{{ layer.settings.role }}</p>
+                  <p class="type-body mt-4 max-w-[42ch] text-pretty text-grey lg:mt-6">{{ layer.settings.detail }}</p>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <ol class="mt-8 flex gap-2 lg:mt-12" aria-hidden="true">
+              {%- for layer in layers -%}
+                <li class="flex-1">
+                  <span class="block h-1 w-full overflow-hidden rounded-full bg-wash-deep">
+                    <span class="block h-full origin-left bg-blue" style="transform: scaleX(0)" data-scrub-fill></span>
+                  </span>
+                  <span class="eyebrow mt-3 block transition-colors duration-250 ease-out {% if forloop.first %}text-ink{% else %}text-grey{% endif %}" data-scrub-label>{{ layer.settings.name }}</span>
+                </li>
+              {%- endfor -%}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </hs-scrub>
+  </div>
+
+  {%- comment -%}
+    No buy link here: this is the middle of the mechanism, where the reader is
+    still learning how the thing works. The link carries them forward instead.
+  {%- endcomment -%}
+  {%- if section.settings.link_label != blank -%}
+    <div class="shell flex justify-center pb-[var(--pace-tight)]">
+      <a href="{{ section.settings.link_url }}" class="{% render 'btn', variant: 'secondary' %}">{{ section.settings.link_label }}</a>
+    </div>
+  {%- else -%}
+    <div class="pb-[var(--pace-tight)]"></div>
+  {%- endif -%}
+</section>
+
+<script src="{{ 'hs-scrub.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Construction scrub",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "construction" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How they work" },
+    { "type": "textarea", "id": "standfirst", "label": "Standfirst" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "More on how they’re made" },
+    { "type": "text", "id": "link_url", "label": "Link target", "default": "/pages/technology" },
+    { "type": "header", "content": "Sequence" },
+    { "type": "text", "id": "frame_prefix", "label": "Frame file prefix", "default": "construction-", "info": "Frames are theme assets named prefix + 001.webp, 002.webp …" },
+    { "type": "number", "id": "frame_count", "label": "Frame count", "default": 150 },
+    { "type": "text", "id": "canvas_label", "label": "Sequence description (screen readers)", "default": "A HydroSox sock separating into its three layers as you scroll: inner knit lining, Porelle membrane, and outer knit face." },
+    { "type": "text", "id": "still_alt", "label": "Still description (reduced motion)", "default": "A HydroSox sock separated into its three layers: inner knit lining, Porelle membrane, and outer knit face." }
+  ],
+  "blocks": [
+    {
+      "type": "layer",
+      "name": "Layer",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "index", "label": "Index", "default": "01" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "role", "label": "Role" },
+        { "type": "textarea", "id": "detail", "label": "Detail" },
+        { "type": "text", "id": "from", "label": "Takes over at (0–1)", "default": "0" },
+        { "type": "text", "id": "to", "label": "Hands over at (0–1)", "default": "1" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Construction scrub" }]
+}
+{% endschema %}

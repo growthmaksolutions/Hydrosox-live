@@ -1,66 +1,49 @@
 {%- comment -%}
-  Shop policies — /policies/refund-policy, /shipping-policy, /terms-of-service,
-  /privacy-policy.
+  Shop policies — /policies/refund-policy, /shipping-policy,
+  /terms-of-service, /privacy-policy (and any other Settings → Policies page).
 
-  These four are not theme templates. Their text lives in Settings → Policies
-  and Shopify renders it through this one section, so the theme cannot control
-  what they say — only how they read. Without a policy template at all, which
-  is what this theme had, Shopify falls back to unstyled markup and the legal
-  pages become the only pages on the site that look like they belong to a
-  different shop.
+  The text lives in Settings → Policies; the theme only controls how it reads:
+  a breadcrumb, the redesign's page head, and the body as long-form prose on a
+  readable measure (prose-class). Revealed as one block — a legal page that
+  animates its own clauses in is the wrong register.
 
-  The body arrives as a single blob of merchant HTML, so everything here is
-  typographic: a measure that keeps lines readable, headings on the site's own
-  scale, and rules that match the rest of the site. `hs-rte` is the same class
-  the product description and the guides use, so a policy inherits every
-  correction ever made to long-form prose here.
-{%- endcomment -%}
-
-{%- comment -%}
-  theme-check cannot know which template a section is bound to, so it cannot
-  know that `policy` is defined here. It is: Shopify populates it on the policy
-  template and nowhere else, which is exactly why this section is only ever
-  referenced from templates/policy.json.
+  theme-check cannot know `policy` is defined here: Shopify populates it on
+  the policy template only, which is the only place this section is used.
 {%- endcomment -%}
 {% # theme-check-disable UndefinedObject %}
-<section
-  class="hs-policy hs-scheme-{{ section.settings.color_scheme }} hs-border-b"
-  {{ section.shopify_attributes }}
->
-  <div class="hs-shell hs-pace-base">
+{%- assign scheme = section.settings.color_scheme -%}
+<section class="{% render 'scheme', scheme: scheme, part: 'panel' %}" {{ section.shopify_attributes }}>
+  <div class="shell pace-base">
     {%- if section.settings.show_breadcrumb -%}
-      <nav class="hs-policy__crumb hs-caption hs-muted" aria-label="{{ section.settings.aria_label | escape }}">
-        <a class="hs-tap hs-policy__crumb-link" href="{{ routes.root_url }}">
+      <nav aria-label="{{ section.settings.aria_label | escape }}" class="type-caption mb-8 flex flex-wrap items-center gap-1.5 font-normal text-grey lg:mb-10">
+        <a href="{{ routes.root_url }}" class="tap transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink">
           {{- section.settings.home_label -}}
         </a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{{ policy.title }}</span>
+        {%- render 'icon', name: 'chevron-right', class: 'size-3.5 shrink-0' -%}
+        <span aria-current="page" class="text-ink">{{ policy.title }}</span>
       </nav>
     {%- endif -%}
 
-    <header class="hs-policy__head">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
-      {%- endif -%}
-      <h1 class="hs-h2 hs-policy__title hs-measure-22 hs-balance">{{ policy.title }}</h1>
+    <div class="grid gap-x-16 gap-y-5 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h1 class="type-h2 mt-3 max-w-[22ch] text-balance">{{ policy.title }}</h1>
+      </div>
       {%- if section.settings.standfirst != blank -%}
-        <div class="hs-body hs-policy__standfirst hs-measure-46 hs-pretty hs-muted">
+        <div class="rte type-body max-w-[46ch] text-pretty text-ink-60 lg:col-span-5 lg:col-start-8">
           {{ section.settings.standfirst }}
         </div>
       {%- endif -%}
-    </header>
+    </div>
 
-    {%- comment -%}
-      The policy text itself. Revealed as one block rather than staggered —
-      these are read start to finish when they are read at all, and a legal
-      page that animates its own clauses in is the wrong register.
-    {%- endcomment -%}
-    <div class="hs-small-body hs-policy__body hs-rte hs-measure-62 hs-pretty hs-reveal">
+    <div class="{% render 'prose-class' %} type-small-body mt-10 max-w-[68ch] text-pretty text-ink-60 lg:mt-14">
       {{ policy.body }}
     </div>
 
     {%- if section.settings.footnote != blank -%}
-      <div class="hs-caption hs-policy__foot hs-measure-56 hs-pretty hs-muted">
+      <div class="rte type-caption mt-12 max-w-[56ch] rounded-tile bg-wash px-5 py-4 font-normal text-pretty text-ink-60 sm:px-6">
         {{ section.settings.footnote }}
       </div>
     {%- endif -%}

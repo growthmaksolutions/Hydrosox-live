@@ -1,0 +1,35 @@
+{%- comment -%}
+  Pagination: previous / numbered pages / next as round grey controls, the
+  current page in ink. Renders nothing for a single page.
+
+  paginate  the paginate object (required)
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav aria-label="{{ 'general.pagination.label' | t }}" class="mt-12 flex flex-wrap items-center justify-center gap-2 lg:mt-16">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" rel="prev" class="type-nav inline-flex h-11 items-center gap-1.5 rounded-full bg-wash pr-5 pl-3.5 font-semibold text-ink transition-[background-color,scale] duration-160 ease-out active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep">
+        {%- render 'icon', name: 'chevron-right', class: 'size-4 rotate-180' -%}
+        {{ 'general.pagination.previous' | t }}
+      </a>
+    {%- endif -%}
+    <ol role="list" class="flex flex-wrap items-center gap-1.5">
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}" class="type-nav tabular grid size-11 place-items-center rounded-full font-semibold text-ink transition-[background-color,scale] duration-160 ease-out active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span aria-current="page" class="type-nav tabular grid size-11 place-items-center rounded-full bg-ink font-semibold text-paper">{{ part.title }}</span>
+          {%- else -%}
+            <span class="type-nav grid size-11 place-items-center text-grey">{{ part.title }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" rel="next" class="type-nav inline-flex h-11 items-center gap-1.5 rounded-full bg-wash pr-3.5 pl-5 font-semibold text-ink transition-[background-color,scale] duration-160 ease-out active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep">
+        {{ 'general.pagination.next' | t }}
+        {%- render 'icon', name: 'chevron-right', class: 'size-4' -%}
+      </a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

@@ -1,0 +1,76 @@
+{%- comment -%}
+  Activity page — "Fit", before the order (redesign <ActivityPage/>).
+
+  DELIBERATELY UPSTREAM OF THE BUY BLOCK: its own first line says this is "the
+  question most sellers skip and most returns come from". A reader who learns
+  their boots are already snug BEFORE choosing a size does not send the order
+  back.
+
+  The frame is an INK TILE inside the wash panel — the one section whose job
+  is to stop a return rather than make a sale. The size-guide route is a
+  button inside it, sitting on the tile's bottom edge on desktop (mt-auto
+  pt-10) and directly under the copy on a phone.
+
+  The points are wide paper tiles, title left and detail right from sm, on
+  PROPORTIONAL tracks (1fr / 1.25fr): a fixed title column broke the short
+  titles across a hyphen while a third of the tile sat empty.
+{%- endcomment -%}
+{%- assign points = section.blocks | where: 'type', 'point' -%}
+<section class="panel bg-wash">
+  <div class="shell pace-base">
+    <div class="grid gap-3 sm:gap-4 lg:grid-cols-12 lg:gap-5">
+      <div class="tile relative flex min-w-0 flex-col transition-colors duration-250 ease-out bg-ink text-paper p-6 sm:p-7 lg:p-9 lg:col-span-4">
+        <p class="eyebrow text-blue">{{ section.settings.eyebrow }}</p>
+        <h2 class="type-h3 mt-3 max-w-[14ch] text-balance">{{ section.settings.heading }}</h2>
+        {%- if section.settings.body != blank -%}
+          <p class="type-small-body mt-5 max-w-[38ch] text-pretty text-paper-70">{{ section.settings.body }}</p>
+        {%- endif -%}
+        {%- if section.settings.link_label != blank -%}
+          <div class="mt-auto pt-10">
+            <a
+              href="{{ section.settings.link_url | default: '/pages/size-guide' }}"
+              class="inline-flex max-w-full items-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-blue text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6] type-small-body min-h-13 min-w-48 px-6 py-3 font-semibold sm:h-14 sm:px-8 sm:py-0 w-full justify-center sm:w-auto"
+            >
+              {{- section.settings.link_label -}}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if points.size > 0 -%}
+        <ol class="stagger flex flex-col gap-3 sm:gap-4 lg:col-span-8 lg:gap-5">
+          {%- for block in points -%}
+            <li class="tile relative flex min-w-0 flex-col transition-colors duration-250 ease-out bg-paper p-6 sm:p-7 lg:p-9 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] sm:items-baseline sm:gap-x-10" {{ block.shopify_attributes }}>
+              <h3 class="type-h4 text-balance">{{ block.settings.title }}</h3>
+              <p class="type-small-body mt-3 max-w-[54ch] text-pretty text-grey sm:mt-0">{{ block.settings.detail }}</p>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Activity fit",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Fit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Before you order, check the boot." },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "text", "id": "link_label", "label": "Button", "default": "The size bands in centimetres" },
+    { "type": "text", "id": "link_url", "label": "Button link", "default": "/pages/size-guide" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Roughly a mid-weight sock" },
+        { "type": "textarea", "id": "detail", "label": "Detail" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Activity fit", "blocks": [{ "type": "point" }, { "type": "point" }, { "type": "point" }] }]
+}
+{% endschema %}

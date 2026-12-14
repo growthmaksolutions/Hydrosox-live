@@ -1,18 +1,22 @@
-<section class="hs-scheme-paper">
-  <div class="hs-shell hs-pace-base">
-    <h1 class="hs-h2 hs-balance hs-page__title">{{ 'customer.addresses.title' | t }}</h1>
+<section>
+  <div class="shell pace-base">
+    <a href="{{ routes.account_url }}" class="tap type-small-body inline-flex items-center gap-1 font-medium text-ink-60 hover:text-ink">
+      {%- render 'icon', name: 'chevron-right', class: 'size-4 rotate-180' -%}
+      {{ 'customer.account.title' | t }}
+    </a>
+    <h1 class="type-h2 mt-4 text-balance">{{ 'customer.addresses.title' | t }}</h1>
     {%- paginate customer.addresses by 10 -%}
-      <ul class="hs-orders" role="list">
+      <ul role="list" class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
         {%- for address in customer.addresses -%}
-          <li class="hs-orders__row">
-            <span class="hs-small-body">{{ address | format_address }}</span>
+          <li class="tile bg-wash px-5 py-5 sm:px-6">
+            {%- if address == customer.default_address -%}
+              <p class="eyebrow mb-2 text-blue-deep">{{ 'customer.addresses.default' | t }}</p>
+            {%- endif -%}
+            <div class="type-small-body">{{ address | format_address }}</div>
           </li>
         {%- endfor -%}
       </ul>
-      {% render 'hs-pagination', paginate: paginate %}
+      {% render 'pagination', paginate: paginate %}
     {%- endpaginate -%}
-    <p class="hs-caption">
-      <a class="hs-link" href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a>
-    </p>
   </div>
 </section>

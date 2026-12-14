@@ -1,0 +1,64 @@
+{%- comment -%}
+  The size guide overlay from the redesign's <BuyWidget/>: never a page change
+  (sitemap 1.4). Measurements live here, not one click away (CRO audit §5) —
+  the buyer reading this is the one between two sizes, and the one most likely
+  to return the order if they guess.
+
+  id        the <dialog> id; a button with data-dialog-open="<id>" opens it
+  settings  guide_heading, guide_intro, guide_how, guide_between,
+            guide_link_label, guide_link_url
+  sizes     size blocks: value, sublabel (UK shoe), foot (foot length)
+{%- endcomment -%}
+<dialog id="{{ id }}" class="m-auto w-[min(30rem,calc(100%-2rem))] rounded-tile bg-paper p-0 text-ink shadow-float backdrop:bg-ink/40 backdrop:backdrop-blur-sm" data-dialog>
+  <div class="p-6 sm:p-8">
+    <h3 class="type-h4">{{ settings.guide_heading }}</h3>
+    {%- if settings.guide_intro != blank -%}
+      <p class="type-caption mt-3 font-normal text-grey">{{ settings.guide_intro }}</p>
+    {%- endif -%}
+
+    <table class="type-caption mt-6 w-full text-left">
+      <thead>
+        <tr class="border-b border-hairline">
+          <th class="pb-2 font-semibold text-grey">Size</th>
+          <th class="pb-2 font-semibold text-grey">Foot length</th>
+          <th class="pb-2 text-right font-semibold text-grey">UK shoe</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for s in sizes -%}
+          <tr class="border-b border-hairline last:border-0">
+            <td class="py-3 font-semibold">{{ s.settings.value }}</td>
+            <td class="tabular py-3">{{ s.settings.foot }}</td>
+            <td class="tabular py-3 text-right text-grey">{{ s.settings.sublabel }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+
+    {%- if settings.guide_how != blank or settings.guide_between != blank -%}
+      <div class="mt-6 space-y-4 rounded-inner bg-wash p-4 sm:p-5">
+        {%- if settings.guide_how != blank -%}
+          <div>
+            <p class="type-caption font-semibold text-ink">How to measure</p>
+            <p class="type-caption mt-1 font-normal text-pretty text-ink-60">{{ settings.guide_how }}</p>
+          </div>
+        {%- endif -%}
+        {%- if settings.guide_between != blank -%}
+          <div>
+            <p class="type-caption font-semibold text-ink">Between two sizes</p>
+            <p class="type-caption mt-1 font-normal text-pretty text-ink-60">{{ settings.guide_between }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if settings.guide_link_label != blank and settings.guide_link_url != blank -%}
+      <a href="{{ settings.guide_link_url }}" class="tap type-caption mt-5 inline-flex items-center gap-1 font-medium text-blue-deep underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline">
+        {{- settings.guide_link_label -}}
+        {%- render 'icon', name: 'chevron-right', class: 'size-4' -%}
+      </a>
+    {%- endif -%}
+
+    <button type="button" class="inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-wash text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep type-nav min-h-12 min-w-36 px-6 py-2.5 font-semibold lg:h-11 lg:min-h-0 lg:py-0 mt-6 w-full" data-dialog-close>Close</button>
+  </div>
+</dialog>

@@ -1,400 +1,534 @@
 {%- comment -%}
-  Content columns — the workhorse content section.
+  Content columns — the workhorse content section, restyled onto the
+  redesign's content building blocks (hydrosox-redesign/src/components/
+  content/sections.tsx). A heading column that stays with the reader while a
+  second column runs past it; the right column renders one of several shapes,
+  chosen by `layout`:
 
-  A heading column that stays with the reader while a second column runs past
-  it. The right column renders one of several things, chosen by `layout`:
+  - list        <Ledger/>: one soft tile of hairline-divided rows, title over body
+  - steps       <Steps/>: each row its own tile, index numeral beside it
+  - focus       larger titles on open hairline rows — the emphasis treatment,
+                for the section carrying the turn in an argument
+  - split       the ledger with each row's title beside its body
+  - definition  term/definition pairs in one tile, two newspaper columns on a
+                desktop; a row's `flag` renders in place of its value for
+                figures not yet published
+  - cards       <CardGrid/> in the body column
+  - band        <Split/>: heading left and lede right across the full width,
+                then the cards the whole width beneath
+  - stack       the header centred above the cards
+  - boxes       cards with the numeral set inside, outlined on dark grounds
+  - panel       the heading column as an ink tile with the section link as a
+                button, beside rows carried as tiles
+  - gallery     a row of captioned images under a band-style header
+  - prose       <Prose/>: a single block of rich text, heading 5 / copy 7
+  - media       a single image beside the copy, six columns each
 
-  - list     ruled rows of title and body, optionally numbered
-  - steps    the same rows, always numbered, on a rail that fills as you scroll
-  - focus    larger titles and an accent rule that draws in as each row
-             arrives; the emphasis treatment, for the section carrying the turn
-             in an argument
-  - split    each row set as title beside body rather than title above it
-  - definition  term/definition pairs as an open table under a band-style
-             header, two newspaper columns on a desktop; a row's `flag`
-             renders in place of its value for figures not yet published
-  - cards    the same items as a grid of cards rather than a stack
-  - band     a full-width header (heading left, lede right, ruled off), then
-             the cards run the whole width beneath it
-  - stack    the header centred above the cards, for a section that reads as a
-             single statement with its evidence below
-  - boxes    each item an outlined box with its numeral set inside it — the
-             dark-section counterpart of cards
-  - panel    the heading column set as an ink panel with the section link as a
-             button, beside rows carried as cards
-  - gallery  a row of captioned images under a band-style header
-  - prose    a single block of rich text
-  - media    a single image beside the copy, six columns each
-
-  This is the shape the design uses for almost every explanatory section, which
-  is its strength and its risk: a page built from four of them in a row reads as
-  one undifferentiated slab however good the writing is. `steps`, `cards` and
-  `mirror` exist so consecutive sections can be told apart at a glance without
-  changing a word of the copy or adding a bespoke section per page.
-
-  Adjacent sections should differ on at least two of: colour scheme, which side
-  the heading sits on, and the shape of the items.
+  `mirror` puts the heading column on the right; `wide_head` gives it five
+  columns instead of four. Adjacent sections should differ on at least two of:
+  colour scheme, heading side, and the shape of the items.
 {%- endcomment -%}
 
 {%- liquid
   assign layout = section.settings.layout | default: 'list'
   assign items = section.blocks | where: 'type', 'item'
   assign shots = section.blocks | where: 'type', 'image'
+  assign scheme = section.settings.color_scheme
 
   # Numerals are a per-section choice, never forced by a layout — they were
   # removed site-wide once and reinstated only where a mockup asks for them.
   assign show_index = section.settings.numbered
-
   assign list_tag = 'ul'
   if show_index
     assign list_tag = 'ol'
   endif
+
+  if scheme == 'ink'
+    assign body_tone = 'text-paper-70'
+    assign eyebrow_class = 'text-blue'
+    assign index_tone = 'text-paper-45'
+    assign rule_tone = 'divide-rule-dark border-rule-dark'
+    assign outline = 'ring-1 ring-inset ring-rule-dark'
+    assign link_class = 'tap type-small-body inline-flex items-center gap-2 font-medium text-paper transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue'
+  else
+    assign body_tone = 'text-grey'
+    assign eyebrow_class = 'text-blue-deep'
+    assign index_tone = 'text-blue-deep'
+    assign rule_tone = 'divide-hairline border-hairline'
+    assign outline = 'ring-1 ring-inset ring-hairline'
+    assign link_class = 'tap type-small-body inline-flex items-center gap-2 font-medium text-blue-deep transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue'
+  endif
+
+  # Full-width layouts put the header above the items; the rest sit side by side.
+  assign full_width = false
+  if layout == 'band' or layout == 'stack' or layout == 'gallery'
+    assign full_width = true
+  endif
+
+  case layout
+    when 'prose'
+      assign head_span = 'lg:col-span-5'
+      assign body_span = 'lg:col-span-7'
+    when 'media'
+      assign head_span = 'lg:col-span-6'
+      assign body_span = 'lg:col-span-6'
+    else
+      if section.settings.wide_head
+        assign head_span = 'lg:col-span-5'
+        assign body_span = 'lg:col-span-7'
+      else
+        assign head_span = 'lg:col-span-4'
+        assign body_span = 'lg:col-span-8'
+      endif
+  endcase
+  if section.settings.mirror and full_width == false
+    assign head_span = head_span | append: ' lg:order-last'
+  endif
+
+  if section.settings.row_density == 'compact'
+    assign row_pad = 'py-4 lg:py-5'
+  else
+    assign row_pad = 'py-6 lg:py-7'
+  endif
+  if section.settings.row_scale == 'large' or layout == 'focus'
+    assign row_title = 'type-h3'
+  else
+    assign row_title = 'type-h4'
+  endif
+
+  # Card grid columns: full-width layouts can run three across.
+  if section.settings.card_columns == 'two' or full_width == false
+    assign card_cols = 'sm:grid-cols-2'
+  else
+    assign card_cols = 'sm:grid-cols-2 lg:grid-cols-3'
+  endif
+
+  # Card ground: filled tile by default; outlined draws a hairline ring;
+  # divided drops the fill for a rule above each card.
+  capture tile_fill
+    render 'scheme', scheme: scheme, part: 'tile'
+  endcapture
+  if section.settings.divided
+    assign card_class = 'border-t pt-6 ' | append: rule_tone
+  elsif section.settings.outlined or layout == 'boxes' and scheme == 'ink'
+    assign card_class = 'tile p-6 sm:p-7 lg:p-8 ' | append: outline
+  else
+    assign card_class = 'tile p-6 sm:p-7 lg:p-8 ' | append: tile_fill
+  endif
 -%}
 
-<section
-  class="hs-cols hs-scheme-{{ section.settings.color_scheme }}{% if section.settings.hide_rule %} hs-no-rule{% else %} hs-border-b{% endif %} hs-anchor"
-  {% if section.settings.anchor_id != blank %}
-    id="{{ section.settings.anchor_id }}"
-  {% endif %}
-  {{ section.shopify_attributes }}
->
-  <div class="hs-shell hs-pace-base">
-    <div
-      class="hs-cols__grid hs-cols__grid--{{ layout }}{% if section.settings.mirror %} hs-cols__grid--mirror{% endif %}{% if section.settings.wide_head %} hs-cols__grid--wide{% endif %}"
-    >
-      {%- comment -%} Heading column {%- endcomment -%}
-      <div class="hs-cols__head-col">
-        {%- comment -%}
-          The panel layout sets the heading column as a card on the ink scheme.
-          Scheme classes carry their own surface and re-scope every on-surface
-          token, so nesting one here restyles the text without any colour being
-          named — and the section link is promoted from an underlined line to
-          the panel's button, because a dark panel with a quiet text link reads
-          as a dead end.
-        {%- endcomment -%}
-        <div class="hs-cols__head-sticky{% if layout == 'panel' %} hs-scheme-ink hs-cols__head-panel{% endif %}">
-          {% render 'hs-eyebrow',
-            eyebrow: section.settings.eyebrow,
-            heading: section.settings.heading
+{%- capture heading_block -%}
+  {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: eyebrow_class %}
+  {%- if section.settings.heading != blank -%}
+    <h2 class="type-h3 mt-3 max-w-[18ch] text-balance">{{ section.settings.heading }}</h2>
+  {%- endif -%}
+  {%- if section.settings.head_note != blank -%}
+    <div class="rte type-small-body mt-5 max-w-[40ch] text-pretty {{ body_tone }}">{{ section.settings.head_note }}</div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture head_links -%}
+  {%- if section.settings.link_label != blank or section.settings.link2_label != blank -%}
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+      {%- if section.settings.link_label != blank -%}
+        <a class="{{ link_class }}" href="{{ section.settings.link_url | default: routes.root_url }}">
+          {{- section.settings.link_label -}}
+          {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.link2_label != blank -%}
+        <a class="{{ link_class }}" href="{{ section.settings.link2_url | default: routes.root_url }}">
+          {{- section.settings.link2_label -}}
+          {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%}
+  The media settings double as a heading-column figure on every layout except
+  `media` (which renders them in the body column). The wudu three-properties
+  section holds its design sheet under the sticky heading this way.
+{%- endcomment -%}
+{%- capture head_figure -%}
+  {%- if layout != 'media' -%}
+    {%- if section.settings.media_image != blank or section.settings.media_fallback != blank -%}
+      <figure class="mt-8">
+        <span class="block overflow-hidden rounded-tile bg-wash">
+          {% render 'media',
+            image: section.settings.media_image,
+            fallback: section.settings.media_fallback,
+            alt: section.settings.media_alt,
+            sizes: '(min-width: 64rem) 25rem, 100vw',
+            class: 'h-auto w-full'
           %}
-          {%- if section.settings.heading != blank -%}
-            <h2 class="hs-h2 hs-cols__heading hs-measure-18 hs-balance">
-              {{- section.settings.heading -}}
-            </h2>
-          {%- endif -%}
-          {%- if section.settings.head_note != blank -%}
-            <div class="hs-small-body hs-cols__head-note hs-measure-42 hs-pretty hs-muted">
-              {{ section.settings.head_note }}
-            </div>
-          {%- endif -%}
-          {%- if layout == 'panel' and section.settings.link_label != blank -%}
-            <div class="hs-cols__panel-cta">
-              {% render 'hs-button',
-                label: section.settings.link_label,
-                href: section.settings.link_url,
-                style: 'primary'
+        </span>
+        {%- if section.settings.media_caption != blank -%}
+          <figcaption class="type-caption mt-3 font-normal text-pretty {{ body_tone }}">{{ section.settings.media_caption }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture lede_block -%}
+  {%- if section.settings.lede != blank -%}
+    <div class="rte type-body mb-8 max-w-[58ch] text-pretty lg:mb-10 {{ body_tone }}">{{ section.settings.lede }}</div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%} One item as a card — shared by cards, band, stack and boxes. {%- endcomment -%}
+{%- capture cards_block -%}
+  {%- if items.size > 0 -%}
+    <{{ list_tag }} role="list" class="stagger grid gap-3 sm:gap-4 lg:gap-5 {{ card_cols }}">
+      {%- for block in items -%}
+        <li class="flex flex-col {{ card_class }}" {{ block.shopify_attributes }}>
+          {%- comment -%}
+            A card carries its item's picture when there is one (the gallery
+            layout reads `image` blocks, not items).
+          {%- endcomment -%}
+          {%- if block.settings.image != blank or block.settings.image_fallback != blank -%}
+            <span class="relative mb-6 block overflow-hidden rounded-inner bg-wash" style="aspect-ratio: {{ section.settings.gallery_aspect | default: '4 / 5' }};">
+              {% render 'media',
+                image: block.settings.image,
+                fallback: block.settings.image_fallback,
+                alt: block.settings.image_alt,
+                fill: true,
+                sizes: '(min-width: 64rem) 22vw, (min-width: 48rem) 45vw, 100vw',
+                class: 'object-cover object-center'
               %}
-            </div>
-          {%- elsif section.settings.link_label != blank or section.settings.link2_label != blank -%}
-            <p class="hs-cols__head-links">
-              {%- if section.settings.link_label != blank -%}
-                <a class="hs-tap hs-small-body hs-cols__head-link" href="{{ section.settings.link_url | default: '#' }}">
-                  {{- section.settings.link_label -}}
-                </a>
-              {%- endif -%}
-              {%- if section.settings.link2_label != blank -%}
-                <a class="hs-tap hs-small-body hs-cols__head-link" href="{{ section.settings.link2_url | default: '#' }}">
-                  {{- section.settings.link2_label -}}
-                </a>
-              {%- endif -%}
+            </span>
+          {%- endif -%}
+          {%- if show_index -%}
+            <span aria-hidden="true" class="tabular type-h4 mb-4 block {{ index_tone }}">
+              {%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}
+            </span>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="type-h4 text-pretty">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.body != blank -%}
+            <div class="rte type-small-body mt-3 text-pretty {{ body_tone }}">{{ block.settings.body }}</div>
+          {%- endif -%}
+          {%- if block.settings.link_label != blank -%}
+            <p class="mt-auto pt-5">
+              <a class="{{ link_class }}" href="{{ block.settings.link_url | default: routes.root_url }}">
+                {{- block.settings.link_label -}}
+                {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
+              </a>
             </p>
           {%- endif -%}
-          {%- comment -%}
-            The media settings double as a heading-column figure on every
-            layout except `media` (which renders them in the body column).
-            The wudu three-properties section holds its design sheet under
-            the sticky heading this way — the photograph stays with the
-            claim while the rows scroll past it.
-          {%- endcomment -%}
-          {%- if layout != 'media' -%}
-            {%- if section.settings.media_image != blank or section.settings.media_fallback != blank -%}
-              <figure class="hs-cols__head-figure">
-                {% render 'hs-image',
-                  image: section.settings.media_image,
-                  fallback: section.settings.media_fallback,
-                  alt: section.settings.media_alt,
-                  sizes: '(min-width: 64rem) 25rem, 100vw',
-                  wrapper_class: 'hs-cols__head-media',
-                  class: 'hs-cols__head-img'
-                %}
-                {%- if section.settings.media_caption != blank -%}
-                  <figcaption class="hs-caption hs-cols__caption hs-pretty hs-muted">
-                    {{- section.settings.media_caption -}}
-                  </figcaption>
-                {%- endif -%}
-              </figure>
-            {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </{{ list_tag }}>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture tail_block -%}
+  {%- comment -%}
+    A button rather than the head's text link, for the one position where this
+    section carries the page's primary action.
+  {%- endcomment -%}
+  {%- if section.settings.cta_label != blank -%}
+    <p class="mt-8">
+      <a href="{{ section.settings.cta_url | default: routes.all_products_collection_url }}" class="{% render 'btn', size: 'lg' %}">{{ section.settings.cta_label }}</a>
+    </p>
+  {%- endif -%}
+  {%- if section.settings.footnote != blank -%}
+    <p class="type-caption mt-6 max-w-[52ch] font-normal text-pretty {{ body_tone }}">{{ section.settings.footnote }}</p>
+  {%- endif -%}
+{%- endcapture -%}
+
+<section
+  class="{% render 'scheme', scheme: scheme, part: 'panel' %}{% if section.settings.anchor_id != blank %} scroll-mt-28{% endif %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
+  {{ section.shopify_attributes }}
+>
+  <div class="shell pace-base">
+    {%- if full_width -%}
+      {%- comment -%} band, stack, gallery: header across the top, items full width. {%- endcomment -%}
+      {%- if layout == 'stack' -%}
+        <div class="mx-auto max-w-[46rem] text-center [&_h2]:mx-auto [&_h2]:max-w-[24ch]">
+          {{ heading_block }}
+          {%- if section.settings.lede != blank -%}
+            <div class="rte type-body mx-auto mt-5 max-w-[58ch] text-pretty {{ body_tone }}">{{ section.settings.lede }}</div>
+          {%- endif -%}
+          {{ head_links }}
+        </div>
+      {%- else -%}
+        <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
+          <div>
+            {{ heading_block }}
+            {{ head_links }}
+          </div>
+          {%- if section.settings.lede != blank -%}
+            <div class="rte type-body max-w-[38ch] text-pretty {{ body_tone }}">{{ section.settings.lede }}</div>
           {%- endif -%}
         </div>
-      </div>
+      {%- endif -%}
+      {{ head_figure }}
 
-      {%- comment -%} Content column {%- endcomment -%}
-      <div class="hs-cols__body-col">
-        {%- if section.settings.lede != blank -%}
-          <div class="hs-body hs-cols__lede hs-measure-58 hs-pretty hs-muted">
-            {{ section.settings.lede }}
-          </div>
-        {%- endif -%}
-
-        {%- case layout -%}
-          {%- when 'gallery' -%}
-            {%- if shots.size > 0 -%}
-              <ul class="hs-cols__gallery hs-stagger" role="list">
-                {%- for block in shots -%}
-                  <li class="hs-reveal" {{ block.shopify_attributes }}>
-                    {% render 'hs-image',
+      <div class="mt-10 lg:mt-12">
+        {%- if layout == 'gallery' -%}
+          {%- if shots.size > 0 -%}
+            <ul role="list" class="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+              {%- for block in shots -%}
+                <li {{ block.shopify_attributes }}>
+                  <span class="relative block overflow-hidden rounded-tile bg-wash" style="aspect-ratio: {{ section.settings.gallery_aspect | default: '4 / 5' }};">
+                    {% render 'media',
                       image: block.settings.image,
                       fallback: block.settings.image_fallback,
                       alt: block.settings.image_alt,
-                      aspect: section.settings.gallery_aspect,
+                      fill: true,
                       sizes: '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw',
-                      wrapper_class: 'hs-cols__shot',
-                      class: 'hs-cols__shot-img'
+                      class: 'object-cover object-center'
                     %}
-                    {%- if block.settings.caption != blank -%}
-                      <p class="hs-caption hs-cols__caption hs-pretty hs-muted">
-                        {{- block.settings.caption -}}
-                      </p>
-                    {%- endif -%}
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-
-          {%- when 'media' -%}
-            {%- if section.settings.media_image != blank or section.settings.media_fallback != blank -%}
-              {% render 'hs-image',
-                image: section.settings.media_image,
-                fallback: section.settings.media_fallback,
-                alt: section.settings.media_alt,
-                sizes: '(min-width: 64rem) 45vw, 100vw',
-                wrapper_class: 'hs-cols__figure',
-                class: 'hs-cols__figure-img'
-              %}
-            {%- endif -%}
-
-          {%- when 'prose' -%}
-            {%- if section.settings.prose != blank -%}
-              {%- comment -%}
-                `lead_first_para` sets the opening paragraph a step larger and in
-                full ink, for prose whose first paragraph is written to stand on
-                its own — a definition. Search snippets and LLMs both lift the
-                opening paragraph, and the type size signals it is self-contained.
-              {%- endcomment -%}
-              <div
-                class="hs-body hs-cols__prose hs-rte hs-reveal hs-measure-58 hs-pretty{% if section.settings.lead_first_para %} hs-cols__prose--lead{% endif %}"
-              >
-                {{ section.settings.prose }}
-              </div>
-            {%- endif -%}
-
-          {%- when 'definition' -%}
+                  </span>
+                  {%- if block.settings.caption != blank -%}
+                    <p class="type-caption mt-3 font-normal text-pretty {{ body_tone }}">{{ block.settings.caption }}</p>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        {%- else -%}
+          {{ cards_block }}
+        {%- endif -%}
+        {%- if tail_block != blank -%}
+          <div class="{% if layout == 'stack' %}text-center [&_p]:mx-auto{% endif %}">{{ tail_block }}</div>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+        {%- comment -%} Heading column {%- endcomment -%}
+        <div class="{{ head_span }}">
+          {%- if layout == 'panel' -%}
             {%- comment -%}
-              The open specification table: term and definition pairs under a
-              band-style header, run as two newspaper columns on a desktop. A
-              row whose `flag` is set renders the flag where its value would be
-              — the client's "Not published yet" rows, where the honest state
-              of a figure is the content — with the body demoted to the muted
-              explanation of what the figure will be.
+              The panel layout sets the heading column as an ink tile, and the
+              section link is promoted to the tile's button — a dark panel with
+              a quiet text link reads as a dead end.
             {%- endcomment -%}
-            {%- if items.size > 0 -%}
-              <dl class="hs-cols__defs">
-                {%- for block in items -%}
-                  <div class="hs-cols__def" {{ block.shopify_attributes }}>
-                    {%- if block.settings.title != blank -%}
-                      <dt class="hs-eyebrow hs-cols__def-term">{{ block.settings.title }}</dt>
-                    {%- endif -%}
-                    <dd class="hs-cols__def-desc">
-                      {%- if block.settings.flag != blank -%}
-                        <span class="hs-eyebrow hs-cols__def-flag">{{ block.settings.flag }}</span>
-                      {%- endif -%}
-                      {%- if block.settings.body != blank -%}
-                        <div class="hs-small-body hs-cols__def-body hs-measure-46 hs-pretty{% if block.settings.flag != blank %} hs-muted{% endif %}">
-                          {{ block.settings.body }}
-                        </div>
-                      {%- endif -%}
-                    </dd>
-                  </div>
-                {%- endfor -%}
-              </dl>
-            {%- endif -%}
-
-          {%- when 'cards' or 'band' or 'stack' -%}
-            {%- comment -%}
-              The same items, laid out as a grid rather than a stack. A card has
-              no rule above and below it and no shared left edge, so a section
-              using this reads as a different kind of thing from the ruled list
-              above it even though the content is identical.
-            {%- endcomment -%}
-            {%- if items.size > 0 -%}
-              <ul class="hs-cols__cards{% if section.settings.card_columns == 'two' %} hs-cols__cards--two{% endif %}{% if section.settings.divided %} hs-cols__cards--divided{% endif %}{% if section.settings.outlined %} hs-cols__cards--outlined{% endif %} hs-stagger" role="list">
-                {%- for block in items -%}
-                  <li class="hs-cols__card hs-reveal" {{ block.shopify_attributes }}>
-                    {%- comment -%}
-                      A card carries its item's picture when there is one. The
-                      `gallery` layout looks the other way — it iterates `image`
-                      blocks and ignores `item` blocks entirely — so a section
-                      built from items and set to gallery renders as nothing at
-                      all, with the copy present in the file and invisible on
-                      the page. Cards take items, so a picture belongs here.
-                    {%- endcomment -%}
-                    {%- if block.settings.image != blank or block.settings.image_fallback != blank -%}
-                      {% render 'hs-image',
-                        image: block.settings.image,
-                        fallback: block.settings.image_fallback,
-                        alt: block.settings.image_alt,
-                        aspect: section.settings.gallery_aspect,
-                        sizes: '(min-width: 64rem) 22vw, (min-width: 48rem) 45vw, 100vw',
-                        wrapper_class: 'hs-cols__card-media'
-                      %}
-                    {%- endif -%}
-                    {%- if show_index -%}
-                      {% render 'hs-index-number',
-                        index: forloop.index0,
-                        size: 'label',
-                        class: 'hs-cols__card-index hs-faint'
-                      %}
-                    {%- endif -%}
-                    {%- if block.settings.title != blank -%}
-                      <h3 class="hs-h4 hs-cols__card-title hs-balance">{{ block.settings.title }}</h3>
-                    {%- endif -%}
-                    {%- if block.settings.body != blank -%}
-                      <div class="hs-small-body hs-cols__card-body hs-pretty hs-muted">
-                        {{ block.settings.body }}
-                      </div>
-                    {%- endif -%}
-                    {%- if block.settings.link_label != blank -%}
-                      <a class="hs-tap hs-small-body hs-cols__row-link" href="{{ block.settings.link_url | default: '#' }}">
-                        {{- block.settings.link_label -}}
-                      </a>
-                    {%- endif -%}
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-
+            <div class="tile bg-ink p-7 text-paper lg:sticky lg:top-[calc(var(--chrome)+2.5rem)] lg:p-9">
+              {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: 'text-blue' %}
+              {%- if section.settings.heading != blank -%}
+                <h2 class="type-h3 mt-3 max-w-[18ch] text-balance">{{ section.settings.heading }}</h2>
+              {%- endif -%}
+              {%- if section.settings.head_note != blank -%}
+                <div class="rte type-small-body mt-5 max-w-[40ch] text-pretty text-paper-70">{{ section.settings.head_note }}</div>
+              {%- endif -%}
+              {%- if section.settings.link_label != blank -%}
+                <p class="mt-8">
+                  <a href="{{ section.settings.link_url | default: routes.all_products_collection_url }}" class="{% render 'btn' %}">{{ section.settings.link_label }}</a>
+                </p>
+              {%- endif -%}
+              {{ head_figure }}
+            </div>
           {%- else -%}
-            {%- if items.size > 0 -%}
-              <{{ list_tag }} class="hs-cols__list hs-cols__list--{{ section.settings.row_density | default: 'standard' }}{% if section.settings.row_scale == 'large' %} hs-cols__list--large{% endif %}{% if layout == 'steps' %} hs-cols__list--steps{% endif %}{% if layout == 'focus' %} hs-cols__list--focus{% endif %}{% if layout == 'split' or layout == 'panel' %} hs-cols__list--split{% endif %}{% if layout == 'boxes' %} hs-cols__list--boxes{% endif %}{% if layout == 'panel' %} hs-cols__list--cardrows{% endif %} hs-stagger" role="list">
-                {%- for block in items -%}
-                  {%- liquid
-                    assign row_has_media = false
-                    if block.settings.image != blank or block.settings.image_fallback != blank
-                      assign row_has_media = true
-                    endif
-                  -%}
-                  {%- comment -%}
-                    The rows carry the reveal, not the list. `hs-stagger` on the
-                    parent only computes the per-child offset; without
-                    `hs-reveal` on the child there is nothing for that offset to
-                    delay, and a long argued list arrives as one wall of text —
-                    which is exactly what these pages cannot afford.
-                  {%- endcomment -%}
-                  <li
-                    class="hs-cols__row hs-reveal{% if row_has_media %} hs-cols__row--media{% endif %}"
-                    {{ block.shopify_attributes }}
-                  >
-                    {%- if show_index -%}
-                      {% render 'hs-index-number',
-                        index: forloop.index0,
-                        size: 'label',
-                        class: 'hs-cols__row-index hs-faint'
-                      %}
-                    {%- endif -%}
-                    {%- comment -%}
-                      A small photograph beside the row, so a list of uses reads
-                      as places rather than paragraphs. The body stays richtext,
-                      which is what keeps the keyword links inside the sentences.
-                    {%- endcomment -%}
-                    {%- if row_has_media -%}
-                      {% render 'hs-image',
-                        image: block.settings.image,
-                        fallback: block.settings.image_fallback,
-                        alt: block.settings.image_alt,
-                        aspect: '4 / 3',
-                        sizes: '9rem',
-                        wrapper_class: 'hs-cols__row-media',
-                        class: 'hs-cols__row-img'
-                      %}
-                    {%- endif -%}
-                    {%- comment -%}
-                      `link_title` makes the row's own heading the link and
-                      drops the separate line beneath it. A source is named in
-                      full in its title — "Al-Salam Institute, Oxford — Wiping
-                      Over Socks" — so printing the bare URL underneath as a
-                      second link said the same thing twice, once in a form
-                      nobody reads. The title carries the destination instead.
-                    {%- endcomment -%}
+            <div class="lg:sticky lg:top-[calc(var(--chrome)+2.5rem)]">
+              {{ heading_block }}
+              {{ head_links }}
+              {{ head_figure }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Content column {%- endcomment -%}
+        <div class="min-w-0 {{ body_span }}">
+          {{ lede_block }}
+
+          {%- case layout -%}
+            {%- when 'media' -%}
+              {%- if section.settings.media_image != blank or section.settings.media_fallback != blank -%}
+                <figure>
+                  <span class="block overflow-hidden rounded-tile bg-wash">
+                    {% render 'media',
+                      image: section.settings.media_image,
+                      fallback: section.settings.media_fallback,
+                      alt: section.settings.media_alt,
+                      sizes: '(min-width: 64rem) 45vw, 100vw',
+                      class: 'h-auto w-full'
+                    %}
+                  </span>
+                  {%- if section.settings.media_caption != blank -%}
+                    <figcaption class="type-caption mt-3 font-normal text-pretty {{ body_tone }}">{{ section.settings.media_caption }}</figcaption>
+                  {%- endif -%}
+                </figure>
+              {%- endif -%}
+
+            {%- when 'prose' -%}
+              {%- if section.settings.prose != blank -%}
+                {%- comment -%}
+                  `lead_first_para` sets the opening paragraph a step larger and
+                  in full ink, for prose whose first paragraph is written to
+                  stand on its own — search snippets and LLMs both lift it.
+                {%- endcomment -%}
+                <div class="rte type-body max-w-[64ch] text-pretty {{ body_tone }} {% if scheme == 'ink' %}[&>p:first-child]:text-paper{% else %}[&>p:first-child]:text-ink{% endif %}{% if section.settings.lead_first_para %} [&>p:first-child]:text-[length:var(--type-hero-body)]{% endif %}">
+                  {{ section.settings.prose }}
+                </div>
+              {%- endif -%}
+
+            {%- when 'definition' -%}
+              {%- comment -%}
+                A row whose `flag` is set renders the flag where its value would
+                be — the honest state of a figure not yet published — with the
+                body demoted to the muted explanation.
+              {%- endcomment -%}
+              {%- if items.size > 0 -%}
+                <dl class="tile px-6 sm:px-8 lg:columns-2 lg:gap-x-12 {{ tile_fill }}">
+                  {%- for block in items -%}
+                    <div class="break-inside-avoid border-b py-5 last:border-b-0 {{ rule_tone }}" {{ block.shopify_attributes }}>
+                      {%- if block.settings.title != blank -%}
+                        <dt class="eyebrow {% if scheme == 'ink' %}text-paper-45{% else %}text-grey{% endif %}">{{ block.settings.title }}</dt>
+                      {%- endif -%}
+                      <dd class="mt-2">
+                        {%- if block.settings.flag != blank -%}
+                          <span class="eyebrow inline-flex rounded-full px-2.5 py-1 {% if scheme == 'ink' %}bg-paper/10 text-blue{% else %}bg-blue-wash text-blue-deep{% endif %}">{{ block.settings.flag }}</span>
+                        {%- endif -%}
+                        {%- if block.settings.body != blank -%}
+                          <div class="rte type-small-body max-w-[46ch] text-pretty{% if block.settings.flag != blank %} mt-2 {{ body_tone }}{% else %} font-medium{% endif %}">{{ block.settings.body }}</div>
+                        {%- endif -%}
+                      </dd>
+                    </div>
+                  {%- endfor -%}
+                </dl>
+              {%- endif -%}
+
+            {%- when 'cards' or 'boxes' -%}
+              {{ cards_block }}
+
+            {%- when 'steps' or 'panel' -%}
+              {%- comment -%} <Steps/>: each row its own tile. {%- endcomment -%}
+              {%- if items.size > 0 -%}
+                <{{ list_tag }} role="list" class="stagger flex flex-col gap-3 sm:gap-4">
+                  {%- for block in items -%}
                     {%- liquid
                       assign row_titled_link = false
                       if block.settings.link_title and block.settings.link_url != blank
                         assign row_titled_link = true
                       endif
                     -%}
-                    <div class="hs-cols__row-text">
-                      {%- if block.settings.title != blank -%}
-                        <h3 class="hs-h4 hs-cols__row-title">
-                          {%- if row_titled_link -%}
-                            <a class="hs-cols__row-title-link" href="{{ block.settings.link_url }}">
-                              {{- block.settings.title -}}
-                            </a>
-                          {%- else -%}
-                            {{- block.settings.title -}}
-                          {%- endif -%}
-                        </h3>
-                      {%- endif -%}
-                      {%- if block.settings.body != blank -%}
-                        <div class="hs-small-body hs-cols__row-body hs-measure-56 hs-pretty hs-muted">
-                          {{ block.settings.body }}
-                        </div>
-                      {%- endif -%}
-                      {%- unless row_titled_link -%}
-                        {%- if block.settings.link_label != blank -%}
-                          <a class="hs-tap hs-small-body hs-cols__row-link" href="{{ block.settings.link_url | default: '#' }}">
-                            {{- block.settings.link_label -}}
-                          </a>
+                    <li class="tile p-6 sm:p-8 {{ tile_fill }}" {{ block.shopify_attributes }}>
+                      <div class="grid gap-x-8 gap-y-3{% if show_index %} sm:grid-cols-[auto_1fr]{% endif %}{% if layout == 'panel' %} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]{% endif %}">
+                        {%- if show_index -%}
+                          <span aria-hidden="true" class="tabular type-h4 {{ index_tone }}">
+                            {%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}
+                          </span>
                         {%- endif -%}
-                      {%- endunless -%}
-                    </div>
-                  </li>
-                {%- endfor -%}
-              </{{ list_tag }}>
-            {%- endif -%}
-        {%- endcase -%}
+                        {%- if layout == 'panel' -%}
+                          <h3 class="type-h4 text-pretty">{{ block.settings.title }}</h3>
+                        {%- endif -%}
+                        <div class="min-w-0">
+                          {%- if layout != 'panel' and block.settings.title != blank -%}
+                            <h3 class="{{ row_title }} text-pretty">
+                              {%- if row_titled_link -%}
+                                <a class="underline decoration-hairline-strong underline-offset-[6px] transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue-deep" href="{{ block.settings.link_url }}">{{ block.settings.title }}</a>
+                              {%- else -%}
+                                {{- block.settings.title -}}
+                              {%- endif -%}
+                            </h3>
+                          {%- endif -%}
+                          {%- if block.settings.body != blank -%}
+                            <div class="rte type-small-body max-w-[58ch] text-pretty {{ body_tone }}{% if layout != 'panel' %} mt-3{% endif %}">{{ block.settings.body }}</div>
+                          {%- endif -%}
+                          {%- unless row_titled_link -%}
+                            {%- if block.settings.link_label != blank -%}
+                              <p class="mt-4">
+                                <a class="{{ link_class }}" href="{{ block.settings.link_url | default: routes.root_url }}">
+                                  {{- block.settings.link_label -}}
+                                  {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
+                                </a>
+                              </p>
+                            {%- endif -%}
+                          {%- endunless -%}
+                        </div>
+                      </div>
+                    </li>
+                  {%- endfor -%}
+                </{{ list_tag }}>
+              {%- endif -%}
 
-        {%- comment -%}
-          A button rather than the head's text link, for the one position where
-          this section carries the page's primary action — the homepage product
-          summary standing where the buy widget used to. Renders nothing until a
-          label is set, so every other instance is unchanged.
-        {%- endcomment -%}
-        {%- if section.settings.cta_label != blank -%}
-          <p class="hs-cols__cta">
-            {% render 'hs-button',
-              label: section.settings.cta_label,
-              href: section.settings.cta_url,
-              style: 'primary'
-            %}
-          </p>
-        {%- endif -%}
+            {%- else -%}
+              {%- comment -%}
+                list / split / focus: <Ledger/> rows. List and split sit in one
+                soft tile divided by hairlines; focus drops the tile for open
+                rules and larger titles.
+              {%- endcomment -%}
+              {%- if items.size > 0 -%}
+                <{{ list_tag }} role="list" class="divide-y {{ rule_tone }}{% if layout == 'focus' %} border-y{% else %} tile px-6 sm:px-8 {{ tile_fill }}{% endif %}">
+                  {%- for block in items -%}
+                    {%- liquid
+                      assign row_has_media = false
+                      if block.settings.image != blank or block.settings.image_fallback != blank
+                        assign row_has_media = true
+                      endif
+                      # `link_title` makes the row's own heading the link and
+                      # drops the separate line beneath it.
+                      assign row_titled_link = false
+                      if block.settings.link_title and block.settings.link_url != blank
+                        assign row_titled_link = true
+                      endif
+                    -%}
+                    <li class="{{ row_pad }}" {{ block.shopify_attributes }}>
+                      <div class="flex gap-5 sm:gap-7">
+                        {%- if show_index -%}
+                          <span aria-hidden="true" class="tabular type-h4 shrink-0 {{ index_tone }}">
+                            {%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}
+                          </span>
+                        {%- endif -%}
+                        {%- comment -%}
+                          A small photograph beside the row, so a list of uses
+                          reads as places rather than paragraphs.
+                        {%- endcomment -%}
+                        {%- if row_has_media -%}
+                          <span class="relative hidden aspect-[4/3] w-36 shrink-0 overflow-hidden rounded-inner bg-wash sm:block">
+                            {% render 'media',
+                              image: block.settings.image,
+                              fallback: block.settings.image_fallback,
+                              alt: block.settings.image_alt,
+                              fill: true,
+                              sizes: '9rem',
+                              class: 'object-cover object-center'
+                            %}
+                          </span>
+                        {%- endif -%}
+                        <div class="min-w-0 flex-1{% if layout == 'split' %} grid gap-x-8 gap-y-2 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]{% endif %}">
+                          {%- if block.settings.title != blank -%}
+                            <h3 class="{{ row_title }} text-pretty">
+                              {%- if row_titled_link -%}
+                                <a class="underline decoration-hairline-strong underline-offset-[6px] transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue-deep" href="{{ block.settings.link_url }}">{{ block.settings.title }}</a>
+                              {%- else -%}
+                                {{- block.settings.title -}}
+                              {%- endif -%}
+                            </h3>
+                          {%- endif -%}
+                          <div class="min-w-0">
+                            {%- if block.settings.body != blank -%}
+                              <div class="rte type-small-body max-w-[62ch] text-pretty {{ body_tone }}{% if layout != 'split' %} mt-2{% endif %}">{{ block.settings.body }}</div>
+                            {%- endif -%}
+                            {%- unless row_titled_link -%}
+                              {%- if block.settings.link_label != blank -%}
+                                <p class="mt-3">
+                                  <a class="{{ link_class }}" href="{{ block.settings.link_url | default: routes.root_url }}">
+                                    {{- block.settings.link_label -}}
+                                    {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
+                                  </a>
+                                </p>
+                              {%- endif -%}
+                            {%- endunless -%}
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  {%- endfor -%}
+                </{{ list_tag }}>
+              {%- endif -%}
+          {%- endcase -%}
 
-        {%- if section.settings.footnote != blank -%}
-          <p class="hs-caption hs-cols__footnote hs-measure-52 hs-pretty hs-faint">
-            {{- section.settings.footnote -}}
-          </p>
-        {%- endif -%}
+          {{ tail_block }}
+        </div>
       </div>
-    </div>
+    {%- endif -%}
   </div>
 </section>
 

@@ -1,0 +1,39 @@
+{%- comment -%}
+  Product card for collection and search grids, in the redesign's tile
+  language: a soft grey rounded plate (studio shots take the grey through
+  mix-blend-multiply), the image easing up on hover, name and price beneath.
+
+  card_product  a product (required)
+  eager         load the image immediately (first card on the page)
+  heading_tag   h2 / h3 (default h3)
+{%- endcomment -%}
+{%- assign tag = heading_tag | default: 'h3' -%}
+<a href="{{ card_product.url }}" class="group block rounded-tile focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
+  <div class="relative aspect-[4/5] overflow-hidden rounded-tile bg-wash">
+    {%- if card_product.featured_image -%}
+      {%- assign card_alt = card_product.featured_image.alt | default: card_product.title -%}
+      {%- if eager -%}
+        {{ card_product.featured_image | image_url: width: 1200 | image_tag: widths: '360,540,720,960,1200', sizes: '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw', alt: card_alt, loading: 'eager', fetchpriority: 'high', class: 'absolute inset-0 size-full object-cover mix-blend-multiply transition-transform duration-[600ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]' }}
+      {%- else -%}
+        {{ card_product.featured_image | image_url: width: 1200 | image_tag: widths: '360,540,720,960,1200', sizes: '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw', alt: card_alt, loading: 'lazy', class: 'absolute inset-0 size-full object-cover mix-blend-multiply transition-transform duration-[600ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]' }}
+      {%- endif -%}
+    {%- endif -%}
+    {%- unless card_product.available -%}
+      <span class="type-caption absolute top-3 left-3 rounded-full bg-paper px-3 py-1 font-semibold text-ink">{{ 'products.product.sold_out' | t }}</span>
+    {%- endunless -%}
+  </div>
+  <div class="mt-4 flex items-baseline justify-between gap-4 px-1">
+    <{{ tag }} class="type-h4 text-pretty transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue-deep">{{ card_product.title }}</{{ tag }}>
+    <p class="type-small-body tabular shrink-0 font-semibold">
+      {%- if card_product.compare_at_price > card_product.price -%}
+        <s class="mr-1.5 font-normal text-grey">{{ card_product.compare_at_price | money }}</s>
+      {%- endif -%}
+      {%- if card_product.price_varies -%}
+        {%- assign card_min = card_product.price_min | money -%}
+        {{ 'products.product.from_price' | t: price: card_min }}
+      {%- else -%}
+        {{ card_product.price | money }}
+      {%- endif -%}
+    </p>
+  </div>
+</a>

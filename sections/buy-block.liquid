@@ -1,0 +1,348 @@
+{%- comment -%}
+  Sitemap 1.4 — redesign <BuyWidget/> + <BuyProof/>, wired to the real product.
+
+  Header row; below it the product in one large rounded tile and, beside it,
+  the decisions in one grey tile — colour, size, quantity as a list of tiers so
+  every price and saving is readable at once — then the ask as a full-width
+  blue pill, the proof strip, and the details as a quiet tile list.
+
+  COMMERCE. The reference's button only showed a toast. Here it adds the
+  chosen variant (colour + size) at the tier's quantity to the cart.
+    · Prices come from the live variant price, so a price change in Shopify
+      flows through. Each tier's total = price × quantity − its discount.
+    · The tier discount must ALSO exist as an automatic discount in Shopify
+      (quantity break on this product). The theme displays it; Shopify
+      charges it. Keep the two in step.
+    · Packs are a cart-level quantity break, never a variant or a separate SKU
+      (DESIGN.md §8), so every review accrues to one product.
+    · Per-pair is rounded DOWN in whole pence (perPair in site.ts): £36.99 over
+      two pairs is £18.49, which never overstates what is paid.
+
+  Presets: ?size=m&qty=3&colour=white on the URL, or a `hydrosox:buy-preset`
+  event from a link further up the page ("Take three pairs"). Ids are the
+  lowercased option value with " / " → "-" (black-grey), matching site.ts.
+
+  The same block closes the homepage, the wudu page and every activity page;
+  what differs per page is a setting: the photograph, the opening colour, and
+  where "Delivery and sizing" points (each page's own FAQ).
+{%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  if product == blank
+    assign product = all_products['hydrosox-waterproof-socks']
+  endif
+  assign colour_name = section.settings.colour_option_name | default: 'Colour'
+  assign size_name = section.settings.size_option_name | default: 'Size'
+  assign colour_index = 0
+  assign size_index = 0
+  for option in product.options_with_values
+    if option.name == colour_name
+      assign colour_index = forloop.index
+    elsif option.name == size_name
+      assign size_index = forloop.index
+    endif
+  endfor
+
+  assign colours = section.blocks | where: 'type', 'colour'
+  assign size_blocks = section.blocks | where: 'type', 'size'
+  assign tiers = section.blocks | where: 'type', 'tier'
+  assign details = section.blocks | where: 'type', 'detail'
+  assign links = section.blocks | where: 'type', 'link'
+
+  assign default_colour = section.settings.default_colour | default: colours.first.settings.value
+  assign default_qty = section.settings.default_quantity | default: 2
+
+  # The variant shown before a size is chosen: the default colour, first size.
+  assign current = product.selected_or_first_available_variant
+  assign ci = colour_index | minus: 1
+  for v in product.variants
+    assign v_colour = v.options[ci]
+    if v_colour == default_colour
+      assign current = v
+      break
+    endif
+  endfor
+  assign unit = current.price
+
+  assign default_tier = tiers.first
+  for t in tiers
+    if t.settings.quantity == default_qty
+      assign default_tier = t
+    endif
+  endfor
+  assign default_total = unit | times: default_tier.settings.quantity | minus: default_tier.settings.discount_pence
+
+  assign choice_off = 'rounded-inner transition-[scale,background-color,box-shadow] duration-160 ease-out bg-paper ring-1 ring-transparent [@media(hover:hover)_and_(pointer:fine)]:hover:ring-hairline-strong'
+  assign choice_on = 'rounded-inner transition-[scale,background-color,box-shadow] duration-160 ease-out bg-blue-wash ring-2 ring-blue'
+  assign link_class = 'tap group/link type-small-body inline-flex items-center gap-1 font-medium text-blue-deep underline-offset-[6px] [@media(hover:hover)_and_(pointer:fine)]:hover:underline'
+  assign dialog_id = 'size-guide-' | append: section.id
+-%}
+
+<section id="{{ section.settings.anchor | default: 'buy' }}" class="scroll-mt-[var(--chrome)]">
+  <hs-buy
+    class="shell pace-base block"
+    data-money-format="{{ shop.money_format | strip_html | escape }}"
+    data-colour-index="{{ colour_index }}"
+    data-size-index="{{ size_index }}"
+    data-choice-on="{{ choice_on }}"
+    data-choice-off="{{ choice_off }}"
+    data-size-error="{{ section.settings.size_error | escape }}"
+    data-added-suffix="{{ section.settings.added_suffix | escape }}"
+    data-cart-url="{{ routes.cart_url }}"
+  >
+    <script type="application/json" data-variants>
+      [
+        {%- for v in product.variants -%}
+          {"id": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price }}, "options": {{ v.options | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    </script>
+
+    <div class="grid gap-x-16 gap-y-4 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+        <h2 class="type-h3 mt-3 text-balance">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="type-small-body self-end text-pretty text-grey lg:col-span-5">{{ section.settings.standfirst }}</p>
+    </div>
+
+    <div class="mt-8 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-5">
+      {%- comment -%}
+        mix-blend-multiply lets a white studio shot take the tile's grey, so the
+        rounded tile reads as an object.
+      {%- endcomment -%}
+      <div class="lg:col-span-7">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-panel bg-wash sm:aspect-[16/10] lg:sticky lg:top-[calc(var(--chrome)+1.5rem)] lg:aspect-square">
+          {%- render 'media',
+            image: section.settings.image,
+            fallback: section.settings.image_fallback,
+            alt: section.settings.image_alt,
+            sizes: '(min-width: 1024px) 55vw, 100vw',
+            class: 'object-cover object-center mix-blend-multiply',
+            fill: true
+          -%}
+        </div>
+      </div>
+
+      <form action="{{ routes.cart_add_url }}" method="post" class="min-w-0 lg:col-span-5" data-buy-form novalidate>
+        <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+        <input type="hidden" name="quantity" value="{{ default_tier.settings.quantity }}" data-quantity>
+
+        <div class="tile bg-wash p-3 min-[23.5rem]:p-4 sm:p-6 lg:p-7">
+          {%- if colours.size > 0 -%}
+            <fieldset>
+              <legend class="type-small-body font-semibold">
+                {{ section.settings.colour_label }}: <span class="font-normal text-ink-60" data-colour-name>{{ default_colour }}</span>
+              </legend>
+              <div class="mt-3 grid grid-cols-4 gap-1.5 sm:gap-2">
+                {%- for c in colours -%}
+                  {%- assign active = false -%}
+                  {%- if c.settings.value == default_colour -%}{%- assign active = true -%}{%- endif -%}
+                  {%- assign accent = c.settings.accent | default: c.settings.swatch -%}
+                  <button type="button" aria-pressed="{{ active }}" data-colour="{{ c.settings.value | escape }}" data-colour-id="{{ c.settings.value | downcase | replace: ' / ', '-' | handleize }}" class="{% if active %}{{ choice_on }}{% else %}{{ choice_off }}{% endif %} flex min-h-11 min-w-0 flex-col items-center gap-2 px-1 py-3 text-center active:scale-[0.97]" {{ c.shopify_attributes }}>
+                    <span aria-hidden="true" class="size-7 rounded-full" style="background: linear-gradient(90deg, {{ c.settings.swatch }} 0 50%, {{ accent }} 50% 100%); box-shadow: inset 0 0 0 1px rgba(17,17,17,0.12);"></span>
+                    <span class="type-caption leading-tight {% if active %}font-semibold text-ink{% else %}text-grey{% endif %}" data-choice-label>{{ c.settings.value }}</span>
+                  </button>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+
+          <fieldset id="{{ section.settings.anchor | default: 'buy' }}-size" class="mt-7 scroll-mt-32" data-size-fieldset>
+            <div class="flex items-baseline justify-between gap-4">
+              <legend class="type-small-body float-left font-semibold">{{ section.settings.size_label }}</legend>
+              <button type="button" class="tap type-caption font-medium text-blue-deep underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline" data-dialog-open="{{ dialog_id }}">{{ section.settings.guide_label }}</button>
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-1.5 min-[22.5rem]:grid-cols-4 sm:gap-2">
+              {%- for s in size_blocks -%}
+                <button type="button" aria-pressed="false" data-size="{{ s.settings.value | escape }}" data-size-id="{{ s.settings.value | handleize }}" class="{{ choice_off }} flex min-w-0 flex-col justify-center py-3 text-center active:scale-[0.97]" {{ s.shopify_attributes }}>
+                  <span class="type-small-body block font-semibold">{{ s.settings.value }}</span>
+                  <span class="tabular type-caption mt-0.5 block whitespace-nowrap text-ink-60">{{ s.settings.sublabel }}</span>
+                </button>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-7">
+            <legend class="type-small-body font-semibold">{{ section.settings.quantity_label }}</legend>
+            <div class="mt-3 space-y-2">
+              {%- for t in tiers -%}
+                {%- liquid
+                  assign q = t.settings.quantity
+                  assign gross = unit | times: q
+                  assign total = gross | minus: t.settings.discount_pence
+                  assign per = total | divided_by: q
+                  assign pct = 0
+                  if gross > 0
+                    assign pct = t.settings.discount_pence | times: 100.0 | divided_by: gross | round
+                  endif
+                  assign active = false
+                  if t.id == default_tier.id
+                    assign active = true
+                  endif
+                -%}
+                <button type="button" aria-pressed="{{ active }}" data-tier data-qty="{{ q }}" data-discount="{{ t.settings.discount_pence }}" data-label="{{ t.settings.label | escape }}" class="{% if active %}{{ choice_on }}{% else %}{{ choice_off }}{% endif %} flex w-full items-center gap-3 px-3.5 py-3.5 text-left active:scale-[0.99] sm:gap-4 sm:px-5" {{ t.shopify_attributes }}>
+                  <span aria-hidden="true" class="grid size-5 shrink-0 place-items-center rounded-full transition-colors duration-160 ease-out {% if active %}bg-blue text-paper{% else %}bg-paper ring-1 ring-hairline-strong ring-inset{% endif %}" data-tick>
+                    <span class="{% unless active %}hidden{% endunless %}" data-tick-icon>{%- render 'icon', name: 'check', class: 'size-3', stroke: 3 -%}</span>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    {%- if t.settings.badge != blank -%}
+                      <span class="type-caption mb-0.5 block font-semibold text-blue-deep">{{ t.settings.badge }}</span>
+                    {%- endif -%}
+                    <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span class="type-small-body font-semibold whitespace-nowrap">{{ t.settings.label }}</span>
+                      <span class="tabular type-caption rounded-full px-2 py-0.5 leading-tight font-semibold whitespace-nowrap text-blue-deep {% if active %}bg-paper{% else %}bg-blue-wash{% endif %}{% if pct <= 0 %} hidden{% endif %}" data-save>Save {{ pct }}%</span>
+                    </span>
+                  </span>
+                  <span class="shrink-0 text-right">
+                    <span class="tabular type-small-body block font-semibold"><span data-per>{{ per | money }}</span><span class="type-caption font-normal text-ink-60"> a pair</span></span>
+                    {%- if q > 1 -%}
+                      <span class="tabular type-caption mt-0.5 block whitespace-nowrap text-ink-60"><span data-total>{{ total | money }}</span> total</span>
+                    {%- endif -%}
+                  </span>
+                </button>
+              {%- endfor -%}
+            </div>
+            {%- if section.settings.note != blank -%}
+              <p class="type-caption mt-3 max-w-[52ch] font-normal text-pretty text-ink-60">{{ section.settings.note }}</p>
+            {%- endif -%}
+          </fieldset>
+        </div>
+
+        <div aria-live="polite" class="mt-4">
+          <button type="submit" class="inline-flex max-w-full items-center justify-center rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-blue text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6] type-small-body min-h-13 min-w-48 px-6 py-3 font-semibold sm:w-auto sm:px-8 sm:py-0 h-14 w-full gap-4 sm:h-15" data-submit {% unless current.available %}disabled{% endunless %}>
+            <span data-submit-label>{% if current.available %}{{ section.settings.cta_label }}{% else %}{{ section.settings.sold_out_label }}{% endif %}</span>
+            <span aria-hidden="true" class="h-5 w-px bg-paper/40"></span>
+            <span class="tabular" data-submit-total>{{ default_total | money }}</span>
+          </button>
+
+          {%- if section.settings.shipping != blank -%}
+            <p class="type-caption mt-3 flex items-center justify-center gap-2 rounded-full bg-blue-wash px-4 py-2.5 text-center font-medium text-blue-deep">
+              {%- render 'icon', name: 'truck', class: 'size-4 shrink-0', stroke: 1.75 -%}
+              {{ section.settings.shipping }}
+            </p>
+          {%- endif -%}
+
+          {%- render 'buy-proof', settings: section.settings, class: 'mt-4' -%}
+        </div>
+
+        {%- if details.size > 0 -%}
+          <dl class="tile mt-4 bg-wash px-5 sm:px-6">
+            {%- for item in details -%}
+              <div class="flex items-baseline justify-between gap-6 py-4{% unless forloop.first %} border-t border-hairline-strong/70{% endunless %}" {{ item.shopify_attributes }}>
+                <dt class="type-caption shrink-0 text-ink-60">{{ item.settings.label }}</dt>
+                <dd class="type-caption text-right font-medium text-pretty text-ink">{{ item.settings.text }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+
+        {%- if links.size > 0 -%}
+          <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1 px-1 lg:gap-y-3">
+            {%- for l in links -%}
+              <a href="{{ l.settings.url }}" class="{{ link_class }}" {{ l.shopify_attributes }}>
+                {{- l.settings.label -}}
+                {%- render 'icon', name: 'chevron-right', class: 'size-4' -%}
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </form>
+    </div>
+  </hs-buy>
+
+  {%- render 'size-dialog', id: dialog_id, settings: section.settings, sizes: size_blocks -%}
+</section>
+
+<script src="{{ 'hs-buy.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Buy block",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "colour_option_name", "label": "Colour option name", "default": "Colour" },
+    { "type": "text", "id": "size_option_name", "label": "Size option name", "default": "Size" },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "buy", "info": "Links to #buy scroll here. Keep it unique on the page." },
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Order" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your colour and size" },
+    { "type": "text", "id": "standfirst", "label": "Standfirst", "default": "One price, whichever page you came in on." },
+    { "type": "text", "id": "colour_label", "label": "Colour label", "default": "Colour" },
+    { "type": "text", "id": "size_label", "label": "Size label", "default": "Size" },
+    { "type": "text", "id": "quantity_label", "label": "Quantity label", "default": "Quantity" },
+    { "type": "text", "id": "default_colour", "label": "Opening colour", "default": "Black", "info": "Must match a colour block's value exactly." },
+    { "type": "number", "id": "default_quantity", "label": "Opening quantity", "default": 2 },
+    { "type": "text", "id": "note", "label": "Note under the tiers", "default": "Most people buy two: one on, one drying." },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Preorder" },
+    { "type": "text", "id": "sold_out_label", "label": "Button when unavailable", "default": "Sold out" },
+    { "type": "text", "id": "size_error", "label": "Message when no size is chosen", "default": "Choose a size first" },
+    { "type": "text", "id": "added_suffix", "label": "Toast after adding", "default": "added to your cart" },
+    { "type": "text", "id": "shipping", "label": "Shipping line", "default": "Shipping: As soon as possible" },
+    { "type": "header", "content": "Photograph" },
+    { "type": "image_picker", "id": "image", "label": "Photograph" },
+    { "type": "text", "id": "image_fallback", "label": "Bundled image file", "default": "product-black-pair.webp" },
+    { "type": "text", "id": "image_alt", "label": "Photograph description (alt text)" },
+    { "type": "header", "content": "Proof strip" },
+    { "type": "text", "id": "proof_title", "label": "Clip label", "default": "Our own film · Straight through the puddle" },
+    { "type": "textarea", "id": "proof_facts", "label": "Facts", "info": "One per line.", "default": "Porelle® membrane\nFree UK delivery on every order\n14-day returns" },
+    { "type": "text", "id": "proof_video_file", "label": "Bundled clip", "default": "wet-running.mp4" },
+    { "type": "text", "id": "proof_poster_file", "label": "Bundled clip poster", "default": "wet-running.webp" },
+    { "type": "header", "content": "Size guide dialog" },
+    { "type": "text", "id": "guide_label", "label": "Link", "default": "Size guide" },
+    { "type": "text", "id": "guide_heading", "label": "Heading", "default": "Size guide" },
+    { "type": "textarea", "id": "guide_intro", "label": "Introduction" },
+    { "type": "textarea", "id": "guide_how", "label": "How to measure" },
+    { "type": "textarea", "id": "guide_between", "label": "Between two sizes" },
+    { "type": "text", "id": "guide_link_label", "label": "Link to the full guide", "default": "The full sizing and fit guide" },
+    { "type": "url", "id": "guide_link_url", "label": "Full guide page" }
+  ],
+  "blocks": [
+    {
+      "type": "colour",
+      "name": "Colour",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Option value", "info": "Exactly as on the product's variants." },
+        { "type": "color", "id": "swatch", "label": "Swatch, left half", "default": "#111111" },
+        { "type": "color", "id": "accent", "label": "Swatch, right half", "default": "#111111" }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Size",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Option value", "info": "Exactly as on the product's variants." },
+        { "type": "text", "id": "sublabel", "label": "Shoe sizes", "default": "UK 3-5" },
+        { "type": "text", "id": "foot", "label": "Foot length", "default": "22.0 - 24.0 cm" }
+      ]
+    },
+    {
+      "type": "tier",
+      "name": "Quantity tier",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Two pairs" },
+        { "type": "number", "id": "quantity", "label": "Pairs", "default": 2 },
+        { "type": "number", "id": "discount_pence", "label": "Saving in pence", "default": 0, "info": "Must match the store's automatic discount for this quantity." },
+        { "type": "text", "id": "badge", "label": "Badge" }
+      ]
+    },
+    {
+      "type": "detail",
+      "name": "Detail row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "url", "label": "Link", "info": "A page, or #anchor on this page." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Buy block" }]
+}
+{% endschema %}

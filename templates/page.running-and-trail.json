@@ -1,65 +1,54 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
-/* Composed by scripts/build-sitemap-templates.py from the sitemap.
-   Re-run that script rather than hand-editing this file; section
-   content itself is editable in the Shopify theme editor. */
 {
   "sections": {
-    "hero": {
-      "type": "page-hero",
+    "breadcrumb": {
+      "type": "breadcrumb",
       "settings": {
-        "color_scheme": "ink",
-        "min_height": 36,
-        "eyebrow": "Running & trail",
-        "heading": "Waterproof socks for running and trail",
-        "lede": "<p>Runners ask about weight and bulk before anything else, and they’re right to. Here’s the honest answer, and the runs these are actually for.</p>",
-        "image_fallback": "activity-running-and-trail.webp",
-        "image_alt": "Running & Trail in HydroSox waterproof socks",
-        "focal_point": "50% 60%",
-        "scrim_vertical": 70,
-        "scrim_horizontal": 55,
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "link_label": "How they work",
-        "link_url": "/pages/technology"
+        "color_scheme": "paper",
+        "home_label": "Home",
+        "parent_label": "HydroSox Waterproof Socks",
+        "parent_url": "/products/hydrosox-waterproof-socks",
+        "current_label": "Running & Trail",
+        "aria_label": "Breadcrumb"
       }
     },
-    "specs": {
-      "type": "spec-strip",
+    "hero": {
+      "type": "activity-hero",
       "settings": {
-        "color_scheme": "ink",
-        "hidden_heading": "Product facts"
+        "index": "05",
+        "eyebrow": "Shop by use",
+        "heading": "The two objections come before the miles do.",
+        "lede": "Runners ask about thickness before anything else, and they are right to. Here is what a membrane sock changes in the shoe, and the runs it is actually for.",
+        "image_fallback": "activity-running-and-trail.webp",
+        "image_alt": "A runner mid-stride on a stony mountain trail in white HydroSox crew socks and black trail shoes, pines and a ridgeline behind.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "See how it is built",
+        "secondary_link": "/#construction",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns"
       },
       "blocks": {
-        "f1": {
+        "spec_01": {
           "type": "spec",
           "settings": {
             "label": "Waterproof layer",
             "value": "Porelle® membrane"
           }
         },
-        "f2": {
+        "spec_02": {
           "type": "spec",
           "settings": {
             "label": "Build",
             "value": "Three layers"
           }
         },
-        "f3": {
+        "spec_03": {
           "type": "spec",
           "settings": {
             "label": "Sizes",
             "value": "UK 3 to 14"
           }
         },
-        "f4": {
+        "spec_04": {
           "type": "spec",
           "settings": {
             "label": "Price",
@@ -68,577 +57,453 @@
         }
       },
       "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
+        "spec_01",
+        "spec_02",
+        "spec_03",
+        "spec_04"
       ]
     },
-    "siblings": {
-      "type": "link-cards",
+    "problem": {
+      "type": "activity-cards",
       "settings": {
-        "color_scheme": "paper",
-        "columns": 2,
-        "eyebrow": "Not your problem?",
-        "heading": "Same sock, different day."
+        "layout": "problem",
+        "eyebrow": "The problem",
+        "heading": "Wet feet are a blister problem, not a comfort problem.",
+        "body": "On a long winter run the cost of soaked feet is not that they feel unpleasant. It is that wet skin blisters, and a blister at eight miles decides the rest of the run."
       },
       "blocks": {
-        "s3": {
-          "type": "card",
+        "point_01": {
+          "type": "point",
           "settings": {
-            "title": "All Day in Boots",
-            "body": "Boots that keep the rain out and then seal the sweat in.",
-            "link": "/pages/all-day-in-boots"
+            "title": "Softened skin gives up early",
+            "detail": "Wet skin under repeated rub is the blister mechanism. Dry skin takes considerably more of it before it breaks down."
           }
         },
-        "sib-hiking-and-walking": {
-          "type": "card",
+        "point_02": {
+          "type": "point",
           "settings": {
-            "title": "Hiking & Walking",
-            "link": "/pages/hiking-and-walking",
-            "body": "Boots that wet out four hours into a long day in the hills."
+            "title": "Trail shoes are built to drain",
+            "detail": "A mesh upper is designed to let water out, which necessarily means letting it in. That is the right design for the shoe. It still leaves the foot wet."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "Cold arrives with the wet",
+            "detail": "A soaked foot at winter temperatures gets cold quickly and stays cold, however hard the rest of you is working."
           }
         }
       },
       "block_order": [
-        "s3",
-        "sib-hiking-and-walking"
+        "point_01",
+        "point_02",
+        "point_03"
       ]
     },
-    "close": {
-      "type": "closing-cta",
+    "answer": {
+      "type": "activity-answer",
       "settings": {
-        "color_scheme": "ink",
-        "show_rule": false,
-        "heading": "One sock. Weight and bulk, stated honestly.",
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "alt_label": "How it compares",
-        "alt_url": "/#comparison"
-      }
+        "eyebrow": "What answers it",
+        "heading": "What it is, without the marketing.",
+        "body": "It is a three-layer sock with a membrane in it, so it is thicker than a racing sock. It is not a compression sock and it is not a lightweight. Knowing that is what lets you decide correctly.",
+        "link_label": "The three layers, in section",
+        "link_url": "/#construction",
+        "video_file": "wet-running.mp4",
+        "poster_file": "wet-running.webp",
+        "caption": "Our own film · Straight through the puddle"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "index": "01",
+            "title": "The membrane is the point",
+            "detail": "A licensed Porelle® waterproof-breathable laminate between two knits. Water stops at the sock; vapour still moves outward."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "index": "02",
+            "title": "Thicker than a race sock, and when that matters",
+            "detail": "Three bonded layers are not as thin as a single-layer technical sock. On wet winter miles that trade is usually worth taking. In a dry summer 10k it is not."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "index": "03",
+            "title": "Crew height, above the shoe",
+            "detail": "The cuff clears a trail shoe collar, which is also where most of the spray and grit arrives."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
     },
-    "breadcrumb": {
-      "type": "breadcrumb",
+    "in_use": {
+      "type": "activity-gallery",
       "settings": {
-        "color_scheme": "paper",
-        "home_label": "Home",
-        "current_label": "Running and trail",
-        "parent_label": "Waterproof socks",
-        "parent_url": "/pages/waterproof-socks"
-      }
+        "eyebrow": "In use",
+        "heading": "The same pair, in the conditions this page is about.",
+        "shot_brief": "Winter trail, dusk, runner through a puddle. Motion, not a portrait."
+      },
+      "blocks": {
+        "shot_01": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-running-and-trail-01.webp",
+            "alt": "A runner on a dry forest trail in black HydroSox crew socks and trail shoes, dust thrown up behind the foot.",
+            "caption": "Off-road, dust coming up"
+          }
+        },
+        "shot_02": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-running-and-trail-02.webp",
+            "alt": "A runner on a city pavement at sunrise in black HydroSox crew socks and black running shoes.",
+            "caption": "Pavement miles, first light"
+          }
+        }
+      },
+      "block_order": [
+        "shot_01",
+        "shot_02"
+      ]
     },
     "buy": {
-      "type": "buy-widget",
+      "type": "buy-block",
+      "settings": {
+        "anchor": "buy",
+        "eyebrow": "Order",
+        "heading": "Choose your colour and size",
+        "standfirst": "One price, whichever page you came in on.",
+        "default_colour": "White",
+        "default_quantity": 2,
+        "note": "Most people buy two: one on, one drying.",
+        "cta_label": "Preorder",
+        "shipping": "Shipping: As soon as possible",
+        "image_fallback": "activity-running-and-trail.webp",
+        "image_alt": "A runner mid-stride on a stony mountain trail in white HydroSox crew socks and black trail shoes, pines and a ridgeline behind.",
+        "proof_title": "Our own film · Straight through the puddle",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns",
+        "proof_video_file": "wet-running.mp4",
+        "proof_poster_file": "wet-running.webp",
+        "guide_label": "Size guide",
+        "guide_heading": "Size guide",
+        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
+        "guide_how": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark.",
+        "guide_between": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane.",
+        "guide_link_label": "The full sizing and fit guide",
+        "guide_link_url": "/pages/size-guide"
+      },
       "blocks": {
-        "c1": {
+        "colour_01": {
           "type": "colour",
           "settings": {
             "value": "Black",
-            "colour_one": "#111111"
+            "swatch": "#111111",
+            "accent": "#111111"
           }
         },
-        "c2": {
+        "colour_02": {
           "type": "colour",
           "settings": {
             "value": "Black / Grey",
-            "colour_one": "#111111",
-            "colour_two": "#8b9096"
+            "swatch": "#111111",
+            "accent": "#9aa1a8"
           }
         },
-        "c3": {
+        "colour_03": {
           "type": "colour",
           "settings": {
             "value": "Black / Navy",
-            "colour_one": "#111111",
-            "colour_two": "#1f3160"
+            "swatch": "#111111",
+            "accent": "#1e3a72"
           }
         },
-        "c4": {
+        "colour_04": {
           "type": "colour",
           "settings": {
             "value": "White",
-            "colour_one": "#f4f6f8"
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea"
           }
         },
-        "z1": {
+        "size_05": {
           "type": "size",
           "settings": {
             "value": "S",
-            "sublabel": "UK 3-5"
+            "sublabel": "UK 3-5",
+            "foot": "22.0 - 24.0 cm"
           }
         },
-        "z2": {
+        "size_06": {
           "type": "size",
           "settings": {
             "value": "M",
-            "sublabel": "UK 6-8"
+            "sublabel": "UK 6-8",
+            "foot": "24.5 - 26.5 cm"
           }
         },
-        "z3": {
+        "size_07": {
           "type": "size",
           "settings": {
             "value": "L",
-            "sublabel": "UK 9-11"
+            "sublabel": "UK 9-11",
+            "foot": "27.0 - 29.0 cm"
           }
         },
-        "z4": {
+        "size_08": {
           "type": "size",
           "settings": {
             "value": "XL",
-            "sublabel": "UK 12-14"
+            "sublabel": "UK 12-14",
+            "foot": "29.5 - 32.0 cm"
           }
         },
-        "t1": {
+        "tier_09": {
           "type": "tier",
           "settings": {
             "label": "Single pair",
             "quantity": 1,
-            "discount_pence": 0
+            "discount_pence": 0,
+            "badge": ""
           }
         },
-        "t2": {
+        "tier_10": {
           "type": "tier",
           "settings": {
             "label": "Two pairs",
             "quantity": 2,
-            "discount_pence": 301
+            "discount_pence": 301,
+            "badge": "Most popular"
           }
         },
-        "t3": {
+        "tier_11": {
           "type": "tier",
           "settings": {
             "label": "Three pairs",
             "quantity": 3,
-            "discount_pence": 701
+            "discount_pence": 701,
+            "badge": ""
           }
         },
-        "t4": {
+        "tier_12": {
           "type": "tier",
           "settings": {
             "label": "Four pairs",
             "quantity": 4,
-            "discount_pence": 1201
+            "discount_pence": 1201,
+            "badge": ""
           }
         },
-        "t5": {
+        "tier_13": {
           "type": "tier",
           "settings": {
             "label": "Five pairs",
             "quantity": 5,
-            "discount_pence": 2001
+            "discount_pence": 2001,
+            "badge": "Best value"
           }
         },
-        "r1": {
-          "type": "trust",
+        "detail_14": {
+          "type": "detail",
           "settings": {
             "label": "Delivery",
-            "value": "Free UK delivery on every order — single pairs included, as an exclusive offer"
+            "text": "Free UK delivery on every order"
           }
         },
-        "r2": {
-          "type": "trust",
+        "detail_15": {
+          "type": "detail",
           "settings": {
-            "label": "Dispatch",
-            "value": "UK company, UK warehouse"
+            "label": "Sent from",
+            "text": "Our UK warehouse"
           }
         },
-        "r3": {
-          "type": "trust",
+        "detail_16": {
+          "type": "detail",
           "settings": {
-            "label": "Checkout",
-            "value": "Guest — no account required"
+            "label": "Returns",
+            "text": "14 days · free if faulty"
           }
         },
-        "r4": {
-          "type": "trust",
+        "detail_17": {
+          "type": "detail",
           "settings": {
-            "label": "Payment",
-            "value": "Visa · Mastercard · American Express · Apple Pay · Google Pay · Shop Pay"
+            "label": "Pay with",
+            "text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
           }
         },
-        "l1": {
+        "link_18": {
           "type": "link",
           "settings": {
             "label": "Full product details",
-            "use_product_url": true
+            "url": "/products/hydrosox-waterproof-socks"
           }
         },
-        "l2": {
+        "link_19": {
           "type": "link",
           "settings": {
             "label": "How it is built",
-            "link": "/#construction"
+            "url": "/#construction"
           }
         },
-        "l3": {
+        "link_20": {
           "type": "link",
           "settings": {
             "label": "Delivery and sizing",
-            "link": "/#faq"
-          }
-        },
-        "g1": {
-          "type": "guide_row",
-          "settings": {
-            "size": "S",
-            "foot_length": "22.0 - 24.0 cm",
-            "uk_shoe": "UK 3-5"
-          }
-        },
-        "g2": {
-          "type": "guide_row",
-          "settings": {
-            "size": "M",
-            "foot_length": "24.5 - 26.5 cm",
-            "uk_shoe": "UK 6-8"
-          }
-        },
-        "g3": {
-          "type": "guide_row",
-          "settings": {
-            "size": "L",
-            "foot_length": "27.0 - 29.0 cm",
-            "uk_shoe": "UK 9-11"
-          }
-        },
-        "g4": {
-          "type": "guide_row",
-          "settings": {
-            "size": "XL",
-            "foot_length": "29.5 - 32.0 cm",
-            "uk_shoe": "UK 12-14"
-          }
-        },
-        "n1": {
-          "type": "guide_note",
-          "settings": {
-            "label": "How to measure",
-            "body": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark."
-          }
-        },
-        "n2": {
-          "type": "guide_note",
-          "settings": {
-            "label": "Between two sizes",
-            "body": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
+            "url": "/#faq"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "z1",
-        "z2",
-        "z3",
-        "z4",
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "l1",
-        "l2",
-        "l3",
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "n1",
-        "n2"
-      ],
+        "colour_01",
+        "colour_02",
+        "colour_03",
+        "colour_04",
+        "size_05",
+        "size_06",
+        "size_07",
+        "size_08",
+        "tier_09",
+        "tier_10",
+        "tier_11",
+        "tier_12",
+        "tier_13",
+        "detail_14",
+        "detail_15",
+        "detail_16",
+        "detail_17",
+        "link_18",
+        "link_19",
+        "link_20"
+      ]
+    },
+    "notes": {
+      "type": "activity-cards",
       "settings": {
-        "product": "hydrosox-waterproof-socks",
-        "color_scheme": "paper",
-        "anchor_id": "buy",
-        "eyebrow": "Order",
-        "heading": "Choose your colour and size",
-        "lede": "<p>Two pairs is the usual choice for anyone running through winter — one on, one drying.</p>",
-        "image_alt": "The four HydroSox colourways side by side: black with grey, white, black with navy and black.",
-        "colour_option_name": "Colour",
-        "size_option_name": "Size",
-        "quantity_label": "Quantity",
-        "default_quantity": 3,
-        "add_label": "Add to cart",
-        "save_label": "Save",
-        "per_unit_label": "per pair",
-        "guide_label": "Size guide",
-        "guide_heading": "Size guide",
-        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
-        "guide_col_size": "Size",
-        "guide_col_length": "Foot length",
-        "guide_col_shoe": "UK shoe",
-        "guide_link_label": "The full sizing and fit guide",
-        "guide_close_label": "Close",
-        "guide_link_url": "/pages/size-guide",
-        "offer_label": "Exclusive offer — free UK delivery on a single pair"
+        "layout": "notes",
+        "eyebrow": "In practice",
+        "heading": "Choosing honestly.",
+        "button_1_label": "Size guide",
+        "button_1_link": "/pages/size-guide",
+        "button_2_label": "Care & washing",
+        "button_2_link": "/pages/care-and-washing"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "title": "Try them on a training run first",
+            "detail": "Never on race day. Any change in sock thickness changes how a shoe fits, and a race is the wrong place to find that out."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "title": "Wet-weather kit, not everyday kit",
+            "detail": "Plenty of runners keep a pair for winter and wet trail runs and run in their usual socks the rest of the year. That is a reasonable way to use them."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "Cool wash, no conditioner or dryer",
+            "detail": "Standard care for anything with a membrane in it."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "limit": {
+      "type": "activity-limit",
+      "settings": {
+        "eyebrow": "What it will not do",
+        "heading": "When to wear a normal sock.",
+        "body": "Breathable does not mean dry inside. Run hard enough and you will sweat faster than any membrane can move vapour — so on a hard effort your feet will be damp from the inside, at body temperature, rather than cold from a puddle. That is a real difference. It is also not the same as dry.",
+        "note": "Every limit we know about is published, not only this one.",
+        "link_label": "Read the rest",
+        "link_url": "/#limits"
       }
     },
-    "reviews": {
-      "type": "review-module",
+    "siblings": {
+      "type": "activity-siblings",
       "settings": {
-        "layout": "strip",
-        "color_scheme": "wash",
-        "pace": "tight",
-        "show_aggregate": true,
-        "eyebrow": "Reviews",
-        "aggregate_link_label": "Read every review",
-        "aggregate_link_url": "/pages/reviews"
+        "eyebrow": "Other ways people wear them",
+        "heading": "Same sock, different day."
+      },
+      "blocks": {
+        "activity_01": {
+          "type": "activity",
+          "settings": {
+            "title": "Hiking",
+            "condition": "Boots that wet out four hours into a long day in the hills.",
+            "url": "/pages/hiking"
+          }
+        },
+        "activity_02": {
+          "type": "activity",
+          "settings": {
+            "title": "Walking",
+            "condition": "Wet grass at eight in the morning, in shoes that were never waterproof.",
+            "url": "/pages/walking"
+          }
+        },
+        "activity_03": {
+          "type": "activity",
+          "settings": {
+            "title": "All Day in Boots",
+            "condition": "Boots that keep the rain out and then seal the sweat in.",
+            "url": "/pages/all-day-in-boots"
+          }
+        },
+        "activity_04": {
+          "type": "activity",
+          "settings": {
+            "title": "Cycling & Commuting",
+            "condition": "Overshoes that leak at the ankle, and shoes still wet at home time.",
+            "url": "/pages/cycling-and-commuting"
+          }
+        }
+      },
+      "block_order": [
+        "activity_01",
+        "activity_02",
+        "activity_03",
+        "activity_04"
+      ]
+    },
+    "close": {
+      "type": "activity-close",
+      "settings": {
+        "heading": "One sock. Winter miles and wet trails.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "How it compares",
+        "secondary_link": "/#comparison",
+        "trade_prefix": "Buying for a team?",
+        "trade_label": "",
+        "trade_link": "/pages/partner-with-us"
       }
-    },
-    "faq": {
-      "type": "faq-accordion",
-      "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "faq",
-        "one_at_a_time": false,
-        "emit_schema": true,
-        "eyebrow": "Questions",
-        "heading": "Common questions",
-        "help_prefix": "Something not here?",
-        "help_label": "Phone or email us",
-        "help_link": "/pages/contact",
-        "cta_link": "/products/hydrosox-waterproof-socks",
-        "cta_label": "Buy a pair"
-      },
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "Are waterproof socks good for running?",
-            "answer": "<p>In cold, wet conditions, yes — they keep your feet dry and therefore warm on winter miles and wet trails. In warm rain, or on hard efforts in mild weather, they’re the wrong choice, and this page says which runs those are.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "Are waterproof socks too hot for running?",
-            "answer": "<p>In summer, generally yes. The waterproof layer moves sweat out as vapour but it can’t keep up with a running foot in warm, humid air. In British winter conditions the balance goes the other way and they’re comfortable for hours.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Do waterproof socks feel bulky when running?",
-            "answer": "<p>They’re about the volume of a cushioned training sock. In a normal training shoe that’s unremarkable. In a snug race-fit shoe it’s noticeable, and we wouldn’t recommend them for that.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "What socks should I wear for trail running in the rain?",
-            "answer": "<p>If it’s cold, a waterproof sock — wet feet lose heat quickly and that’s what ends winter runs. If it’s mild, a thin quick-draining sock and dry socks in the car. The temperature decides, not the rain.</p>"
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "Will waterproof socks stop blisters when running?",
-            "answer": "<p>They remove one of the three causes, and at running pace wet skin is the one that changes fastest. Fit and shoe friction still matter, and we don’t offer a blister-free guarantee because neither of those is ours to control.</p>"
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "How many pairs do runners need?",
-            "answer": "<p>Two or three if you run through winter. They air dry rather than tumble dry, so a single pair won’t be ready for tomorrow morning after a wet run today.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6"
-      ]
-    },
-    "guides": {
-      "type": "related-guides",
-      "settings": {
-        "blog": "guides",
-        "tag": "running",
-        "count": 2,
-        "color_scheme": "paper",
-        "pace": "base",
-        "eyebrow": "Guides",
-        "heading": "Worth reading first.",
-        "link_label": "All guides",
-        "link_url": "/blogs/guides"
-      }
-    },
-    "trade": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "ink",
-        "layout": "boxes",
-        "numbered": true,
-        "eyebrow": "The trade",
-        "heading": "Weight and bulk, honestly",
-        "lede": "<p>A waterproof sock has three layers where a racing sock has one. There’s no version of this where the weight is the same, so here’s what the difference actually is.</p>",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "Bulk is the more real objection",
-            "body": "<p>They’re about the volume of a cushioned training sock. In a race-fit shoe with no room, that matters. In a normal training shoe it doesn’t.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "What you’re trading it for",
-            "body": "<p>Dry feet at mile ten in December instead of soaked feet at mile two. Whether that’s worth three layers is a question only your local weather can answer.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2"
-      ]
-    },
-    "whennot": {
-      "type": "honest-limits",
-      "settings": {
-        "color_scheme": "ink",
-        "anchor_id": "when-not",
-        "eyebrow": "When not to",
-        "heading": "When these are the wrong sock",
-        "lede": "<p>Every brand tells you when to wear their product. On a running page that’s close to useless, because the conditions these suit are narrower than the conditions people run in.</p>",
-        "footnote": "Cold and wet is where these earn their place. That’s most of a British winter. It isn’t July.",
-        "cta_link": "/products/hydrosox-waterproof-socks",
-        "link_url": "/pages/technology"
-      },
-      "blocks": {
-        "m1": {
-          "type": "limit",
-          "settings": {
-            "heading": "Warm and wet",
-            "body": "<p>Summer rain is the worst case. The air is already saturated, you’re producing heat, and the sweat has nowhere to go. Wear a thin sock and accept wet feet.</p>"
-          }
-        },
-        "m2": {
-          "type": "limit",
-          "settings": {
-            "heading": "Hard efforts in mild weather",
-            "body": "<p>Intervals, tempo, anything above steady in double figures. You’ll out-produce the waterproof layer within twenty minutes and finish damp from the inside.</p>"
-          }
-        },
-        "m3": {
-          "type": "limit",
-          "settings": {
-            "heading": "A race-fit shoe with no room",
-            "body": "<p>If your racing shoe is already snug in a thin sock, don’t put a three-layer sock in it. This is a training and long-run product first.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "m1",
-        "m2",
-        "m3"
-      ]
-    },
-    "winter": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "cards",
-        "numbered": false,
-        "eyebrow": "Winter",
-        "heading": "The runs these are for",
-        "lede": "<p>Not performance. Consistency — the training block surviving the months when it usually doesn’t.</p>",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "Wet feet get cold fast",
-            "body": "<p>A soaked foot at five degrees loses heat quickly, and cold toes are why a lot of winter long runs get cut short. Dry feet stay warm at temperatures where wet ones don’t.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "Trail, crossings and standing water",
-            "body": "<p>On a wet trail you stop picking your line around the puddles, which is faster and a good deal more enjoyable.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "The pair waiting for tomorrow",
-            "body": "<p>They air dry rather than tumble dry, which takes longer. If you run four mornings a week in winter you need more than one pair — that’s the honest reason the two-pair price exists.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
-    },
-    "blisters": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "wash",
-        "layout": "split",
-        "numbered": false,
-        "eyebrow": "Blisters",
-        "heading": "Blisters at running pace",
-        "lede": "<p>Running compresses the same problem walkers have into a much shorter time, which is why runners feel it more sharply.</p>",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "Wet skin is weaker skin",
-            "body": "<p>Soft, wet skin gives up under friction far faster. Keeping your foot dry removes one of the three things a blister needs, and at running cadence that’s the one that changes quickest.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "Fit does the rest",
-            "body": "<p>A sock that bunches at the toe will blister you at any moisture level. Take the bigger size if you’re between two, and check for rucking before you set off.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "We don’t guarantee this",
-            "body": "<p>Some brands offer a blister-free guarantee. We don’t, because blistering depends on your shoe, your gait and your distance far more than on your sock.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
     }
   },
   "order": [
     "breadcrumb",
     "hero",
-    "specs",
-    "trade",
-    "whennot",
-    "winter",
-    "blisters",
-    "reviews",
+    "problem",
+    "answer",
+    "in_use",
     "buy",
-    "faq",
-    "guides",
+    "notes",
+    "limit",
     "siblings",
     "close"
   ]

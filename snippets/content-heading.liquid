@@ -1,0 +1,18 @@
+{%- comment -%}
+  The section heading of the content-page vocabulary — redesign <Heading/> in
+  src/components/content/sections.tsx: eyebrow, an h3-step h2, optional
+  standfirst.
+
+    {% render 'content-heading', eyebrow: …, heading: …, standfirst: …, ground: …, class: 'lg:col-span-4' %}
+{%- endcomment -%}
+<div{% if class != blank %} class="{{ class }}"{% endif %}>
+  {%- if eyebrow != blank -%}
+    <p class="eyebrow {% render 'content-tone', ground: ground, part: 'eyebrow' %}">{{ eyebrow }}</p>
+  {%- endif -%}
+  {%- if heading != blank -%}
+    <h2 class="type-h3 mt-3 max-w-[18ch] text-balance">{{ heading }}</h2>
+  {%- endif -%}
+  {%- if standfirst != blank -%}
+    <p class="type-small-body mt-5 max-w-[40ch] text-pretty {% render 'content-tone', ground: ground, part: 'body' %}">{{ standfirst }}</p>
+  {%- endif -%}
+</div>

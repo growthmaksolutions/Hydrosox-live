@@ -9,29 +9,57 @@
   Everything routes through {% form 'contact' %}, which means Shopify's own
   spam handling and delivery — no third-party endpoint, and no customer data
   posted anywhere the merchant does not already control.
+
+  Look: the redesign's <TradeEnquiryForm/> — the form is a tile, fields are
+  rounded-inner boxes with a hairline that turns blue on focus, labels in
+  caption weight with "(optional)" in grey, and the submit sits over a hairline
+  beside the consent note. "Centre" stacks the heading over the form as the
+  redesign does; otherwise the heading sits in a column beside it.
 {%- endcomment -%}
 
 {%- liquid
   assign fields = section.blocks | where: 'type', 'field'
   assign choices = section.blocks | where: 'type', 'choice'
+  assign scheme = section.settings.color_scheme
+  if scheme == 'ink'
+    assign body_tone = 'text-paper-70'
+    assign eyebrow_class = 'text-blue'
+    assign direct_link = 'tap underline decoration-paper-45 underline-offset-[6px] transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-paper'
+  else
+    assign body_tone = 'text-grey'
+    assign eyebrow_class = 'text-blue-deep'
+    assign direct_link = 'tap underline decoration-hairline-strong underline-offset-[6px] transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue-deep [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-blue-deep'
+  endif
+  # The form is always a light tile so the fields read the same on every ground.
+  if scheme == 'paper'
+    assign form_ground = 'bg-wash'
+  else
+    assign form_ground = 'bg-paper text-ink'
+  endif
+  assign form_class = 'tile block p-5 sm:p-8 lg:p-10 ' | append: form_ground
+  assign field_class = 'type-small-body rounded-inner min-h-12 w-full border border-hairline-strong bg-paper px-4 py-2.5 text-ink transition-[border-color,box-shadow] duration-160 ease-out placeholder:text-grey/70 focus:border-blue focus:ring-2 focus:ring-blue/30 focus:outline-none'
+  assign label_class = 'type-caption mb-1.5 block font-medium text-ink'
+  assign phone_tel = settings.phone | remove: ' '
+  assign phone_first = phone_tel | slice: 0
+  if phone_first == '0'
+    assign phone_tel = phone_tel | remove_first: '0' | prepend: '+44'
+  endif
 -%}
 
 <section
-  class="hs-scheme-{{ section.settings.color_scheme }} hs-enquiry"
+  class="{% render 'scheme', scheme: scheme, part: 'panel' %}{% if section.settings.anchor_id != blank %} scroll-mt-28{% endif %}"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
   {{ section.shopify_attributes }}
 >
-  <div class="hs-shell hs-pace-{{ section.settings.pace }}">
-    <div class="hs-enquiry__grid{% if section.settings.centre %} hs-enquiry__grid--centre{% endif %}">
-      <header class="hs-enquiry__head">
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
+  <div class="shell {% case section.settings.pace %}{% when 'tight' %}pace-tight{% when 'loose' %}pace-loose{% else %}pace-base{% endcase %}">
+    <div class="{% if section.settings.centre %}mx-auto max-w-[52rem]{% else %}grid gap-x-16 gap-y-10 lg:grid-cols-12{% endif %}">
+      <header class="{% if section.settings.centre %}text-center{% else %}lg:sticky lg:top-[calc(var(--chrome)+2.5rem)] lg:col-span-5 lg:self-start{% endif %}">
+        {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: eyebrow_class %}
         {%- if section.settings.heading != blank -%}
-          <h2 class="hs-h3 hs-measure-18 hs-balance hs-enquiry__heading">{{ section.settings.heading }}</h2>
+          <h2 class="type-h3 mt-3 text-balance{% unless section.settings.centre %} max-w-[18ch]{% endunless %}">{{ section.settings.heading }}</h2>
         {%- endif -%}
         {%- if section.settings.lede != blank -%}
-          <div class="hs-small-body hs-measure-46 hs-pretty hs-muted hs-enquiry__lede">
+          <div class="rte type-small-body mt-5 max-w-[52ch] text-pretty {{ body_tone }}{% if section.settings.centre %} mx-auto{% endif %}">
             {{ section.settings.lede }}
           </div>
         {%- endif -%}
@@ -39,52 +67,36 @@
         {%- comment -%}
           A direct route out, for anyone who would rather not fill a form in.
         {%- endcomment -%}
-        {%- if settings.email != blank or settings.phone != blank -%}
-          <ul class="hs-enquiry__direct" role="list">
+        {%- if settings.email != blank or settings.phone != blank or section.settings.whatsapp != blank -%}
+          <ul role="list" class="type-small-body mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium{% if section.settings.centre %} justify-center{% else %} lg:flex-col{% endif %}">
             {%- if settings.email != blank -%}
-              <li>
-                <a class="hs-enquiry__direct-link hs-small-body" href="mailto:{{ settings.email }}">
-                  {% render 'hs-icon', icon: 'mail', size: 16 %}
-                  {{ settings.email }}
-                </a>
-              </li>
+              <li><a class="{{ direct_link }}" href="mailto:{{ settings.email }}">{{ settings.email }}</a></li>
             {%- endif -%}
             {%- if settings.phone != blank -%}
-              <li>
-                <a
-                  class="hs-enquiry__direct-link hs-small-body"
-                  href="tel:{{ settings.phone | replace: ' ', '' }}"
-                >
-                  {% render 'hs-icon', icon: 'phone', size: 16 %}
-                  {{ settings.phone }}
-                </a>
-              </li>
+              <li><a class="tabular {{ direct_link }}" href="tel:{{ phone_tel }}">{{ settings.phone }}</a></li>
             {%- endif -%}
             {%- if section.settings.whatsapp != blank -%}
               <li>
                 <a
-                  class="hs-enquiry__direct-link hs-small-body"
-                  href="https://wa.me/{{ section.settings.whatsapp | replace: ' ', '' | replace: '+', '' }}"
+                  class="tabular {{ direct_link }}"
+                  href="https://wa.me/{{ section.settings.whatsapp | remove: ' ' | remove: '+' }}"
                   rel="noopener"
-                >
-                  {% render 'hs-icon', icon: 'phone', size: 16 %}
-                  WhatsApp {{ section.settings.whatsapp }}
-                </a>
+                >WhatsApp {{ section.settings.whatsapp }}</a>
               </li>
             {%- endif -%}
           </ul>
         {%- endif -%}
       </header>
 
-      <div class="hs-enquiry__body">
-        {%- form 'contact', class: 'hs-form', id: section.id -%}
+      <div class="{% if section.settings.centre %}mt-10 lg:mt-12{% else %}lg:col-span-7{% endif %}">
+        {%- form 'contact', id: section.id, class: form_class -%}
           {%- comment -%}
             Success and failure are both rendered above the fields, where a
             reader is already looking, rather than at the foot of a long form.
           {%- endcomment -%}
           {%- if form.posted_successfully? -%}
-            <p class="hs-form-success hs-small-body" role="status">
-              {% render 'hs-icon', icon: 'check', size: 16 %}
+            <p role="status" class="type-small-body mb-6 flex items-center gap-2 font-medium">
+              {% render 'icon', name: 'check', class: 'size-4 shrink-0 text-blue', stroke: 2.5 %}
               {%- comment -%}
                 Printed, not translated — `default` then `t` would look the
                 merchant's own sentence up as a translation key.
@@ -96,9 +108,9 @@
               {%- endif -%}
             </p>
           {%- elsif form.errors -%}
-            <div class="hs-form-error hs-small-body" role="alert">
-              <p>{{ 'general.form.error_heading' | t }}</p>
-              <ul role="list">
+            <div role="alert" class="type-small-body mb-6 rounded-inner bg-blue-wash px-4 py-3 text-ink">
+              <p class="font-semibold text-blue-deep">{{ 'general.form.error_heading' | t }}</p>
+              <ul role="list" class="mt-1">
                 {%- for field in form.errors -%}
                   <li>
                     {%- if field == 'form' -%}
@@ -112,23 +124,17 @@
             </div>
           {%- endif -%}
 
-          {%- comment -%}
-            Name and email are not blocks: Shopify needs these exact field names
-            to attribute the message, so they cannot be left to configuration.
-          {%- endcomment -%}
-          <div class="hs-form__row">
-            <div class="hs-form__field">
-              <label class="hs-caption hs-form__label" for="hs-contact-name-{{ section.id }}">
-                {{ section.settings.name_label }}
-              </label>
-              {%- comment -%}
-                `required` alone accepts a single space, so the pattern makes
-                a name with no actual characters in it fail too. Both are
-                native constraints: the browser blocks the submit itself, no
-                script involved.
-              {%- endcomment -%}
+          <div class="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+            {%- comment -%}
+              Name and email are not blocks: Shopify needs these exact field
+              names to attribute the message. `required` alone accepts a single
+              space, so the pattern makes a blank name fail too — native
+              constraints, no script.
+            {%- endcomment -%}
+            <div>
+              <label class="{{ label_class }}" for="hs-contact-name-{{ section.id }}">{{ section.settings.name_label }}</label>
               <input
-                class="hs-field"
+                class="{{ field_class }}"
                 id="hs-contact-name-{{ section.id }}"
                 type="text"
                 name="contact[name]"
@@ -139,13 +145,10 @@
                 required
               >
             </div>
-
-            <div class="hs-form__field">
-              <label class="hs-caption hs-form__label" for="hs-contact-email-{{ section.id }}">
-                {{ section.settings.email_label }}
-              </label>
+            <div>
+              <label class="{{ label_class }}" for="hs-contact-email-{{ section.id }}">{{ section.settings.email_label }}</label>
               <input
-                class="hs-field"
+                class="{{ field_class }}"
                 id="hs-contact-email-{{ section.id }}"
                 type="email"
                 name="contact[email]"
@@ -156,81 +159,82 @@
                 required
               >
             </div>
+
+            {%- comment -%}
+              A single-select routing question — "what is this about" — so an
+              enquiry lands with the right person without a second email.
+            {%- endcomment -%}
+            {%- if choices.size > 0 -%}
+              <div class="sm:col-span-2">
+                <label class="{{ label_class }}" for="hs-contact-topic-{{ section.id }}">{{ section.settings.topic_label }}</label>
+                <span class="relative block">
+                  <select
+                    class="{{ field_class }} appearance-none pr-11"
+                    id="hs-contact-topic-{{ section.id }}"
+                    name="contact[{{ section.settings.topic_label | handleize }}]"
+                  >
+                    {%- for block in choices -%}
+                      <option value="{{ block.settings.label | escape }}" {{ block.shopify_attributes }}>
+                        {{- block.settings.label -}}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                  {% render 'icon', name: 'chevron-down', class: 'pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-grey' %}
+                </span>
+              </div>
+            {%- endif -%}
+
+            {%- comment -%}
+              Configurable fields. The field name is derived from the label so
+              the merchant sees a readable key in the email they receive rather
+              than "contact[field-3]". A multi-line field takes the full row.
+            {%- endcomment -%}
+            {%- for block in fields -%}
+              {%- assign key = block.settings.label | handleize -%}
+              <div class="{% if block.settings.multiline %}sm:col-span-2{% endif %}" {{ block.shopify_attributes }}>
+                <label class="{{ label_class }}" for="hs-contact-{{ key }}-{{ section.id }}">
+                  {{- block.settings.label -}}
+                  {%- unless block.settings.required -%}
+                    <span class="ml-1.5 font-normal text-grey">{{ 'general.form.optional' | t }}</span>
+                  {%- endunless -%}
+                </label>
+                {%- if block.settings.multiline -%}
+                  <textarea
+                    class="{{ field_class }}"
+                    id="hs-contact-{{ key }}-{{ section.id }}"
+                    name="contact[{{ key }}]"
+                    rows="{{ block.settings.rows }}"
+                    placeholder="{{ block.settings.placeholder | escape }}"
+                    {% if block.settings.required %}required minlength="10"{% endif %}
+                  ></textarea>
+                {%- else -%}
+                  <input
+                    class="{{ field_class }}"
+                    id="hs-contact-{{ key }}-{{ section.id }}"
+                    type="{{ block.settings.input_type }}"
+                    name="contact[{{ key }}]"
+                    placeholder="{{ block.settings.placeholder | escape }}"
+                    {% if block.settings.input_type == 'tel' %}autocomplete="tel"{% endif %}
+                    {% if block.settings.required %}required pattern=".*\S.*"{% endif %}
+                  >
+                {%- endif -%}
+                {%- if block.settings.help != blank -%}
+                  <p class="type-caption mt-1.5 font-normal text-pretty text-grey">{{ block.settings.help }}</p>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
           </div>
 
-          {%- comment -%}
-            A single-select routing question — "what is this about" — so an
-            enquiry lands with the right person without a second email.
-          {%- endcomment -%}
-          {%- if choices.size > 0 -%}
-            <div class="hs-form__field">
-              <label class="hs-caption hs-form__label" for="hs-contact-topic-{{ section.id }}">
-                {{ section.settings.topic_label }}
-              </label>
-              <select
-                class="hs-field hs-form__select"
-                id="hs-contact-topic-{{ section.id }}"
-                name="contact[{{ section.settings.topic_label | handleize }}]"
-              >
-                {%- for block in choices -%}
-                  <option value="{{ block.settings.label | escape }}" {{ block.shopify_attributes }}>
-                    {{- block.settings.label -}}
-                  </option>
-                {%- endfor -%}
-              </select>
-            </div>
-          {%- endif -%}
-
-          {%- comment -%}
-            Configurable fields. The field name is derived from the label so the
-            merchant sees a readable key in the email they receive rather than
-            "contact[field-3]".
-          {%- endcomment -%}
-          {%- for block in fields -%}
-            {%- assign key = block.settings.label | handleize -%}
-            <div class="hs-form__field" {{ block.shopify_attributes }}>
-              <label class="hs-caption hs-form__label" for="hs-contact-{{ key }}-{{ section.id }}">
-                {{ block.settings.label }}
-                {%- unless block.settings.required -%}
-                  <span class="hs-faint">{{ 'general.form.optional' | t }}</span>
-                {%- endunless -%}
-              </label>
-              {%- if block.settings.multiline -%}
-                <textarea
-                  class="hs-field"
-                  id="hs-contact-{{ key }}-{{ section.id }}"
-                  name="contact[{{ key }}]"
-                  rows="{{ block.settings.rows }}"
-                  placeholder="{{ block.settings.placeholder | escape }}"
-                  {% if block.settings.required %}required minlength="10"{% endif %}
-                ></textarea>
-              {%- else -%}
-                <input
-                  class="hs-field"
-                  id="hs-contact-{{ key }}-{{ section.id }}"
-                  type="{{ block.settings.input_type }}"
-                  name="contact[{{ key }}]"
-                  placeholder="{{ block.settings.placeholder | escape }}"
-                  {% if block.settings.input_type == 'tel' %}autocomplete="tel"{% endif %}
-                  {% if block.settings.required %}required pattern=".*\S.*"{% endif %}
-                >
-              {%- endif -%}
-              {%- if block.settings.help != blank -%}
-                <p class="hs-caption hs-muted hs-form__help">{{ block.settings.help }}</p>
-              {%- endif -%}
-            </div>
-          {%- endfor -%}
-
-          {%- if section.settings.consent_note != blank -%}
-            <div class="hs-caption hs-muted hs-form__consent">{{ section.settings.consent_note }}</div>
-          {%- endif -%}
-
-          <div class="hs-form__actions">
-            {% render 'hs-button',
-              label: section.settings.submit_label,
-              style: 'primary',
-              type: 'submit'
-            %}
+          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-hairline pt-6">
+            <button
+              type="submit"
+              class="inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-blue text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6] type-nav min-h-12 min-w-36 px-6 py-2.5 font-semibold lg:h-11 lg:min-h-0 lg:py-0 w-full sm:w-auto"
+            >
+              {{- section.settings.submit_label -}}
+            </button>
+            {%- if section.settings.consent_note != blank -%}
+              <div class="rte type-caption max-w-[44ch] font-normal text-pretty text-grey">{{ section.settings.consent_note }}</div>
+            {%- endif -%}
           </div>
         {%- endform -%}
       </div>

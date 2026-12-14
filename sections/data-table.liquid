@@ -1,17 +1,16 @@
 {%- comment -%}
-  Data table — a heading column beside a real table.
+  Data table — a heading column beside a real <table>. Modelled on the
+  redesign's size-guide bands table: a soft tile, eyebrow column labels over a
+  strong hairline, row headers in type-h4, tabular figures in grey.
 
-  Built for the size guide's four bands, where the mockup sets the band, foot
-  length and the UK/EU/US conversions as columns rather than sentences. Up to
-  five columns: a header row from the section's column labels, one block per
-  row, the first cell set as the row's header. Columns whose label is blank
-  are skipped entirely, so a three-column table is just two labels left empty.
-
-  The table scrolls inside its own wrapper on a narrow screen — the page must
-  never scroll sideways because a table is wider than a phone.
+  Up to five columns: a header row from the section's column labels, one block
+  per row, the first cell set as the row's header. Columns whose label is blank
+  are skipped entirely. The table scrolls inside its own tile on a narrow
+  screen — the page must never scroll sideways because a table is wider than a
+  phone.
 {%- endcomment -%}
-
 {%- liquid
+  assign scheme = section.settings.color_scheme
   assign rows = section.blocks | where: 'type', 'row'
   assign labels = ''
   for n in (1..5)
@@ -21,62 +20,70 @@
       assign labels = labels | append: n
     endif
   endfor
+  if scheme == 'ink'
+    assign body_tone = 'text-paper-70'
+    assign eyebrow_class = 'text-blue'
+    assign head_rule = 'border-rule-dark'
+    assign row_rule = 'border-rule-dark'
+  else
+    assign body_tone = 'text-grey'
+    assign eyebrow_class = 'text-blue-deep'
+    assign head_rule = 'border-hairline-strong'
+    assign row_rule = 'border-hairline'
+  endif
 -%}
-
 <section
-  class="hs-table hs-scheme-{{ section.settings.color_scheme }}{% if section.settings.hide_rule %} hs-no-rule{% else %} hs-border-b{% endif %} hs-anchor"
-  {% if section.settings.anchor_id != blank %}
-    id="{{ section.settings.anchor_id }}"
-  {% endif %}
+  class="{% render 'scheme', scheme: scheme, part: 'panel' %}{% if section.settings.anchor_id != blank %} scroll-mt-28{% endif %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
   {{ section.shopify_attributes }}
 >
-  <div class="hs-shell hs-pace-base">
-    <div class="hs-table__grid">
-      <div class="hs-table__head-col">
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
+  <div class="shell pace-base">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: eyebrow_class %}
         {%- if section.settings.heading != blank -%}
-          <h2 class="hs-h2 hs-table__heading hs-measure-14 hs-balance">{{ section.settings.heading }}</h2>
+          <h2 class="type-h3 mt-3 max-w-[14ch] text-balance">{{ section.settings.heading }}</h2>
         {%- endif -%}
         {%- if section.settings.head_note != blank -%}
-          <div class="hs-small-body hs-table__note hs-measure-38 hs-pretty hs-muted">
+          <div class="rte type-small-body mt-5 max-w-[38ch] text-pretty {{ body_tone }}">
             {{ section.settings.head_note }}
           </div>
         {%- endif -%}
       </div>
 
       {%- if rows.size > 0 and labels != blank -%}
-        <div class="hs-table__scroll">
-          <table class="hs-table__table">
-            <thead>
-              <tr>
-                {%- for n in (1..5) -%}
-                  {%- assign key = 'col' | append: n -%}
-                  {%- if section.settings[key] != blank -%}
-                    <th scope="col" class="hs-eyebrow hs-table__col hs-muted">{{ section.settings[key] }}</th>
-                  {%- endif -%}
-                {%- endfor -%}
-              </tr>
-            </thead>
-            <tbody>
-              {%- for block in rows -%}
-                <tr {{ block.shopify_attributes }}>
+        <div class="lg:col-span-8">
+          <div class="tile overflow-x-auto px-6 pt-5 pb-1 sm:px-8 sm:pt-6 {% render 'scheme', scheme: scheme, part: 'tile' %}">
+            <table class="w-full min-w-[30rem] border-collapse text-left">
+              <thead>
+                <tr class="border-b {{ head_rule }}">
                   {%- for n in (1..5) -%}
-                    {%- assign col_key = 'col' | append: n -%}
-                    {%- if section.settings[col_key] != blank -%}
-                      {%- assign cell_key = 'cell' | append: n -%}
-                      {%- if forloop.first -%}
-                        <th scope="row" class="hs-h4 hs-table__lead">{{ block.settings[cell_key] }}</th>
-                      {%- else -%}
-                        <td class="hs-small-body hs-table__cell hs-tnum hs-muted">{{ block.settings[cell_key] }}</td>
-                      {%- endif -%}
+                    {%- assign key = 'col' | append: n -%}
+                    {%- if section.settings[key] != blank -%}
+                      <th scope="col" class="eyebrow pr-6 pb-3 last:pr-0 {% if scheme == 'ink' %}text-paper-70{% else %}text-grey{% endif %}">{{ section.settings[key] }}</th>
                     {%- endif -%}
                   {%- endfor -%}
                 </tr>
-              {%- endfor -%}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {%- for block in rows -%}
+                  <tr class="border-b {{ row_rule }} last:border-b-0" {{ block.shopify_attributes }}>
+                    {%- for n in (1..5) -%}
+                      {%- assign col_key = 'col' | append: n -%}
+                      {%- if section.settings[col_key] != blank -%}
+                        {%- assign cell_key = 'cell' | append: n -%}
+                        {%- if forloop.first -%}
+                          <th scope="row" class="type-h4 py-5 pr-6 font-semibold">{{ block.settings[cell_key] }}</th>
+                        {%- else -%}
+                          <td class="tabular type-small-body py-5 pr-6 last:pr-0 {{ body_tone }}">{{ block.settings[cell_key] }}</td>
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
         </div>
       {%- endif -%}
     </div>

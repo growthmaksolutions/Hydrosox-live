@@ -1,0 +1,107 @@
+{%- comment -%}
+  Wudu page §9 — scholarly questions, and who is answering (redesign
+  wudu-socks/page.tsx).
+
+  ONE SECTION, NOT TWO: "ask us, and here is exactly who us is". The register
+  argues harder directly beneath the offer to talk to a person than as a
+  free-floating strip, and it drops to type-caption in small white tiles so it
+  reads as the credential under the offer rather than a second block.
+
+  Sitemap 7.11 names this as one of the surfaces where the email must be
+  visible. A form would be the conventional answer and the wrong one: the
+  offer is to talk to a person. WhatsApp is the quicker channel, with the
+  question pre-typed (CRO audit §3.3).
+
+  Email, WhatsApp, phone and address read Theme settings → Brand.
+{%- endcomment -%}
+{%- liquid
+  assign wa_digits = settings.whatsapp_number | remove: ' ' | remove: '+' | remove: '-'
+  assign wa_href = 'https://wa.me/' | append: wa_digits
+  if section.settings.whatsapp_text != blank
+    assign wa_text = section.settings.whatsapp_text | url_encode
+    assign wa_href = wa_href | append: '?text=' | append: wa_text
+  endif
+-%}
+<section {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}" {% endif %}class="panel bg-blue-wash{% if section.settings.anchor != blank %} scroll-mt-28{% endif %}" {{ section.shopify_attributes }}>
+  <div class="shell pace-base">
+    <div class="mx-auto max-w-[46rem] text-center">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="type-h3 mt-3 text-balance">{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="type-body mx-auto mt-5 max-w-[56ch] text-pretty text-grey">{{ section.settings.body }}</p>
+      {%- endif -%}
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+        {%- if settings.email != blank -%}
+          <a
+            href="mailto:{{ settings.email }}"
+            class="tap type-h4 inline-block font-semibold text-blue-deep underline decoration-blue-deep/30 underline-offset-[6px] transition-colors duration-160 ease-out hover:decoration-blue-deep"
+          >
+            {{- settings.email -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.whatsapp_label != blank and wa_digits != blank -%}
+          <a href="{{ wa_href }}" target="_blank" rel="noopener noreferrer" class="{% render 'btn', variant: 'outline' %}">
+            {{- section.settings.whatsapp_label -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <dl class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-12 lg:grid-cols-4">
+        {%- for block in section.blocks -%}
+          <div class="tile bg-paper px-6 py-5" {{ block.shopify_attributes }}>
+            <dt class="eyebrow text-grey">{{ block.settings.label }}</dt>
+            <dd class="type-caption mt-2 font-normal text-pretty">
+              {%- render 'content-register-value',
+                kind: block.settings.kind,
+                value: block.settings.value,
+                link_class: 'tap transition-colors duration-160 ease-out hover:text-blue'
+              -%}
+            </dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ask us, and who we are",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Scholarly questions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ask about the construction, and we will answer factually." },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button", "default": "Ask on WhatsApp" },
+    { "type": "text", "id": "whatsapp_text", "label": "WhatsApp prefilled message", "default": "I have a question about wudu socks" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Company detail",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Company" },
+        {
+          "type": "select", "id": "kind", "label": "Kind",
+          "options": [
+            { "value": "text", "label": "Text" },
+            { "value": "address", "label": "Address (Theme settings)" },
+            { "value": "tel", "label": "Phone (Theme settings)" },
+            { "value": "email", "label": "Email (Theme settings)" },
+            { "value": "whatsapp", "label": "WhatsApp (Theme settings)" }
+          ],
+          "default": "text"
+        },
+        { "type": "textarea", "id": "value", "label": "Value", "info": "Leave empty for address, phone, email and WhatsApp to use Theme settings → Brand." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ask us, and who we are" }]
+}
+{% endschema %}

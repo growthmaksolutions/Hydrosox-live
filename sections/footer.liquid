@@ -1,321 +1,154 @@
 {%- comment -%}
-  Footer.
+  Sitemap 1.12 — redesign <SiteFooter/>. Four link columns plus the company in
+  full: R2 Archetype A checks whether the company is real (address, phone,
+  named basis) before spending £20 with a brand they have never heard of.
 
-  A company block down the left — brand mark, address and the two contact
-  numbers — with the link columns in a row beside it, then the legal strip.
-  A "column" block takes its links either from a navigation menu — managed
-  once under Navigation — or from the "column link" blocks that follow it in
-  the editor; the menu wins when both are set. The closing row carries the
-  brand mark, the legal links and the fine print.
+  The address, phone, WhatsApp and email come from Theme settings › Brand, so
+  they are written once and every surface (footer, schema, contact blocks)
+  reads the same values.
+
+  Blocks:
+    column       a heading; the column_link blocks after it are its links
+    column_link  one link in the column above it
+    legal_link   one link in the bottom row
 {%- endcomment -%}
-
-<footer class="hs-footer hs-scheme-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
-  <div class="hs-shell hs-footer__pad">
-    <div class="hs-footer__top">
-      {%- comment -%} Company block — leads the footer at every width {%- endcomment -%}
-      <div class="hs-footer__company">
-        {%- comment -%}
-          The mark opens the footer and is a link home. It was a bare <img> in
-          the legal row, so the one thing every visitor tries in a footer did
-          nothing. `routes.root_url` rather than "/" so a shop on a subpath
-          still lands in the right place, and the hash sends a reader already
-          on the homepage back to the top of it.
-        {%- endcomment -%}
-        <a class="hs-footer__mark-link" href="{{ routes.root_url }}#top" aria-label="{{ shop.name | escape }} — home">
-          {% render 'hs-logo', inverse: true, class: 'hs-footer__mark' %}
-        </a>
-
-        {%- comment -%}
-          Heading and address travel together: on wide screens the band lays
-          out as mark | detail | social, and the heading has to stay attached
-          to the detail rather than becoming a third column of its own.
-        {%- endcomment -%}
-        <div class="hs-footer__company-detail">
-          {%- if section.settings.company_heading != blank -%}
-            <h3 class="hs-eyebrow hs-footer__col-heading hs-faint">{{ section.settings.company_heading }}</h3>
+{%- liquid
+  assign contact_link = 'tap decoration-hairline-strong underline-offset-4 transition-colors duration-160 ease-out hover:text-ink [@media(hover:hover)_and_(pointer:fine)]:underline'
+  assign phone_href = settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
+  assign lead = phone_href | slice: 0
+  if lead == '0'
+    assign phone_href = phone_href | remove_first: '0' | prepend: '+44'
+  endif
+  assign wa_digits = settings.whatsapp_number | remove: ' ' | remove: '+' | remove: '(' | remove: ')' | remove: '-'
+  assign address_lines = settings.address | newline_to_br | split: '<br />'
+-%}
+<footer class="panel mb-[var(--panel-gap)] bg-wash text-ink">
+  <div class="shell pt-16 pb-10 lg:pt-20">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-y-12 md:grid-cols-4 lg:grid-cols-[1.3fr_repeat(4,1fr)] lg:gap-10">
+      {%- comment -%} Brand and the company, in full {%- endcomment -%}
+      <div class="col-span-2 md:col-span-4 lg:col-span-1">
+        <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home" class="-my-3 inline-flex min-h-11 items-center">
+          {%- if section.settings.logo != blank -%}
+            {{ section.settings.logo | image_url: width: 400 | image_tag: alt: '', class: 'h-5 w-auto', loading: 'lazy', widths: '200,300,400' }}
+          {%- else -%}
+            <img src="{{ 'HydroSox.png' | asset_url }}" alt="" width="1000" height="265" loading="lazy" class="h-5 w-auto">
           {%- endif -%}
-
-          <address class="hs-caption hs-footer__address">
-            {%- if settings.address != blank -%}
-              <p class="hs-footer__address-lines hs-leading-relaxed hs-muted">
-                {{ settings.address | newline_to_br }}
-              </p>
-            {%- endif -%}
-            <p class="hs-footer__contact">
-              {%- if settings.phone != blank -%}
-                <a class="hs-tap hs-tnum hs-footer__contact-link" href="tel:{{ settings.phone | replace: ' ', '' }}">
-                  {{- settings.phone -}}
-                </a>
-              {%- endif -%}
-              {%- comment -%}
-                Calls and WhatsApp are different numbers by the client's rule:
-                settings.phone is the dialler, this one opens the chat. A
-                section setting rather than a theme setting, because the
-                settings schema is never re-imported after theme creation.
-              {%- endcomment -%}
-              {%- if section.settings.whatsapp != blank -%}
-                <a class="hs-tap hs-tnum hs-footer__contact-link" href="https://wa.me/{{ section.settings.whatsapp | replace: ' ', '' | replace: '+', '' }}" rel="noopener">
-                  WhatsApp {{ section.settings.whatsapp }}
-                </a>
-              {%- endif -%}
-              {%- if settings.email != blank -%}
-                <a class="hs-tap hs-footer__contact-link" href="mailto:{{ settings.email }}">
-                  {{- settings.email -}}
-                </a>
-              {%- endif -%}
+        </a>
+        <address class="type-caption mt-6 space-y-4 not-italic">
+          {%- if settings.address != blank -%}
+            <p class="leading-relaxed text-ink-60">
+              {%- for line in address_lines -%}
+                {%- assign line = line | strip -%}
+                {%- comment -%} The postcode is the one line with figures in it. {%- endcomment -%}
+                {%- assign has_digit = false -%}
+                {%- if line.size <= 9 -%}
+                  {%- for d in (0..9) -%}
+                    {%- assign ds = d | append: '' -%}
+                    {%- if line contains ds -%}{%- assign has_digit = true -%}{%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+                {%- if has_digit -%}<span class="tabular">{{ line }}</span>{%- else -%}{{ line }}{%- endif -%}
+                {%- unless forloop.last -%}<br>{%- endunless -%}
+              {%- endfor -%}
             </p>
-          </address>
-        </div>
-
-        {% render 'hs-social' %}
+          {%- endif -%}
+          <p class="flex flex-col gap-1.5 text-ink-60">
+            {%- if settings.phone != blank -%}
+              <a href="tel:{{ phone_href }}" class="tabular {{ contact_link }}">{{ settings.phone }}</a>
+            {%- endif -%}
+            {%- if settings.whatsapp_number != blank -%}
+              <a href="https://wa.me/{{ wa_digits }}" class="tabular {{ contact_link }}">WhatsApp {{ settings.whatsapp_number }}</a>
+            {%- endif -%}
+            {%- if settings.email != blank -%}
+              <a href="mailto:{{ settings.email }}" class="{{ contact_link }}">{{ settings.email }}</a>
+            {%- endif -%}
+          </p>
+        </address>
       </div>
 
-      {%- comment -%}
-        Link columns. Wrapped in their own grid so the whole set sits beside
-        the company block rather than under it, which is what puts four short
-        columns in the space one wide one used to take.
-      {%- endcomment -%}
-      <div class="hs-footer__cols">
       {%- for block in section.blocks -%}
-        {%- if block.type == 'column' -%}
-          {%- comment -%}
-            A <details> so four columns of links do not make a very long
-            scroll on a handset. It ships open: a closed <details> hides its
-            content no matter what the CSS says, so folding is done by
-            hs-footer.js and only below the breakpoint. Without the script the
-            footer is simply long rather than unreadable.
-          {%- endcomment -%}
-          <details class="hs-footer__col" open {{ block.shopify_attributes }}>
-            <summary class="hs-footer__col-summary">
-              {%- if block.settings.heading != blank -%}
-                <h3 class="hs-eyebrow hs-footer__col-heading hs-faint">{{ block.settings.heading }}</h3>
-              {%- endif -%}
-              {% render 'hs-icon', icon: 'chevron-down', size: 18, class: 'hs-footer__col-chevron' %}
-            </summary>
-            <ul class="hs-footer__list" role="list">
-              {%- if block.settings.menu != blank -%}
-                {%- for link in block.settings.menu.links -%}
-                  <li>
-                    <a class="hs-caption hs-footer__link" href="{{ link.url }}">{{ link.title }}</a>
-                  </li>
-                {%- endfor -%}
-              {%- else -%}
-                {%- for item in section.blocks offset: forloop.index -%}
-                  {%- unless item.type == 'column_link' -%}
-                    {%- break -%}
-                  {%- endunless -%}
-                  <li {{ item.shopify_attributes }}>
-                    <a class="hs-caption hs-footer__link" href="{{ item.settings.link | default: '#' }}">
-                      {{- item.settings.label -}}
-                    </a>
-                  </li>
-                {%- endfor -%}
-              {%- endif -%}
-            </ul>
-          </details>
-        {%- endif -%}
+        {%- if block.type != 'column' -%}{%- continue -%}{%- endif -%}
+        <div {{ block.shopify_attributes }}>
+          <h3 class="eyebrow text-ink-60">{{ block.settings.heading }}</h3>
+          <ul class="mt-3 lg:mt-5 lg:space-y-3">
+            {%- for link in section.blocks offset: forloop.index -%}
+              {%- if link.type != 'column_link' -%}{%- break -%}{%- endif -%}
+              <li {{ link.shopify_attributes }}>
+                <a href="{{ link.settings.link }}" class="type-caption flex min-h-11 items-center text-ink-60 transition-colors duration-160 ease-out hover:text-ink lg:block lg:min-h-0">
+                  {{- link.settings.label -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
       {%- endfor -%}
-      </div>
     </div>
 
-    {%- comment -%} Legal row {%- endcomment -%}
-    <div class="hs-footer__bottom">
-      {%- liquid
-        assign has_legal = false
-        for block in section.blocks
-          if block.type == 'legal_link'
-            assign has_legal = true
-            break
-          endif
-        endfor
-      -%}
-      {%- if has_legal -%}
-        <ul class="hs-footer__legal" role="list">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'legal_link' -%}
-              {%- liquid
-                # A legal link can track a real Shopify policy instead of a
-                # typed URL. An unwritten policy 404s, so when one has no body
-                # the link is omitted rather than published — and it reappears
-                # on its own the moment the policy is written.
-                assign policy = nil
-                case block.settings.policy
-                  when 'privacy'
-                    assign policy = shop.privacy_policy
-                  when 'terms'
-                    assign policy = shop.terms_of_service
-                  when 'refund'
-                    assign policy = shop.refund_policy
-                  when 'shipping'
-                    assign policy = shop.shipping_policy
-                  when 'subscription'
-                    assign policy = shop.subscription_policy
-                endcase
+    <div class="mt-12 flex flex-col gap-6 border-t border-hairline-strong/70 pt-8 lg:mt-16 lg:flex-row lg:items-center lg:justify-between">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'legal_link' -%}{%- continue -%}{%- endif -%}
+          <li {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link }}" class="type-caption flex min-h-11 items-center text-ink-60 transition-colors duration-160 ease-out hover:text-ink lg:block lg:min-h-0">
+              {{- block.settings.label -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
 
-                assign legal_url = block.settings.link
-                assign legal_label = block.settings.label
-                assign render_legal = true
-
-                if block.settings.policy != 'custom'
-                  if policy != blank and policy.body != blank
-                    assign legal_url = policy.url
-                    if legal_label == blank
-                      assign legal_label = policy.title
-                    endif
-                  else
-                    assign render_legal = false
-                  endif
-                endif
-
-                if legal_url == blank or legal_label == blank
-                  assign render_legal = false
-                endif
-              -%}
-              {%- if render_legal -%}
-                <li {{ block.shopify_attributes }}>
-                  <a class="hs-caption hs-footer__legal-link" href="{{ legal_url }}">
-                    {{- legal_label -}}
-                  </a>
-                </li>
-              {%- endif -%}
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-
-      {%- if section.settings.fineprint != blank -%}
-        <p class="hs-caption hs-footer__fineprint hs-faint">{{ section.settings.fineprint }}</p>
-      {%- endif -%}
-
-      {%- comment -%}
-        The registration and VAT numbers, from theme settings. Renders nothing
-        until they are supplied rather than printing a placeholder — a wrong
-        company number is worse than an absent one. The fineprint above already
-        states that prices include VAT, so the VAT number belongs beside it.
-      {%- endcomment -%}
-      {%- if settings.company_number != blank or settings.vat_number != blank -%}
-        <p class="hs-caption hs-footer__registration hs-faint">
-          {%- if settings.company_number != blank -%}
-            Registered in England and Wales, company no. {{ settings.company_number }}.
-          {%- endif -%}
-          {%- if settings.vat_number != blank -%}
-            VAT registration no. {{ settings.vat_number }}.
-          {%- endif -%}
-        </p>
+      {%- if section.settings.legal_line != blank -%}
+        <p class="type-caption max-w-sm font-normal text-ink-60">{{ section.settings.legal_line }}</p>
       {%- endif -%}
     </div>
   </div>
 </footer>
 
-<script src="{{ 'hs-footer.js' | asset_url }}" defer></script>
-
 {% schema %}
 {
-  "name": "t:sections.footer.name",
-  "class": "hs-footer-section",
+  "name": "Footer",
+  "class": "section-site-footer",
+  "enabled_on": { "groups": ["footer"] },
   "settings": [
     {
-      "type": "select",
-      "id": "color_scheme",
-      "label": "t:common.color_scheme",
-      "options": [
-        { "value": "ink", "label": "t:common.scheme_ink" },
-        { "value": "wash", "label": "t:common.scheme_wash" },
-        { "value": "paper", "label": "t:common.scheme_paper" }
-      ],
-      "default": "ink"
+      "type": "paragraph",
+      "content": "Address, phone, WhatsApp and email come from Theme settings › Brand."
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Empty uses the bundled HydroSox wordmark."
     },
     {
       "type": "text",
-      "id": "company_heading",
-      "label": "t:sections.footer.company_heading",
-      "info": "t:sections.footer.company_heading_info"
-    },
-    {
-      "type": "text",
-      "id": "whatsapp",
-      "label": "t:sections.footer.whatsapp"
-    },
-    {
-      "type": "textarea",
-      "id": "fineprint",
-      "label": "t:sections.footer.fineprint",
+      "id": "legal_line",
+      "label": "Legal line",
       "default": "HydroSox is a UK registered company. All prices in GBP and include VAT."
     }
   ],
   "blocks": [
     {
       "type": "column",
-      "name": "t:sections.footer.block_column",
+      "name": "Column",
       "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "t:common.heading",
-          "default": "Shop"
-        },
-        {
-          "type": "link_list",
-          "id": "menu",
-          "label": "t:sections.footer.column_menu",
-          "info": "t:sections.footer.column_menu_info"
-        }
+        { "type": "paragraph", "content": "The column links directly after this block are its links." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" }
       ]
     },
     {
       "type": "column_link",
-      "name": "t:sections.footer.block_column_link",
+      "name": "Column link",
       "settings": [
-        {
-          "type": "paragraph",
-          "content": "t:sections.footer.block_column_link_info"
-        },
-        {
-          "type": "text",
-          "id": "label",
-          "label": "t:common.label"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "t:common.link"
-        }
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" }
       ]
     },
     {
       "type": "legal_link",
-      "name": "t:sections.footer.block_legal",
+      "name": "Legal link",
       "settings": [
-        {
-          "type": "paragraph",
-          "content": "t:sections.footer.block_legal_info"
-        },
-        {
-          "type": "select",
-          "id": "policy",
-          "label": "t:sections.footer.legal_policy",
-          "options": [
-            { "value": "privacy", "label": "t:sections.footer.policy_privacy" },
-            { "value": "terms", "label": "t:sections.footer.policy_terms" },
-            { "value": "refund", "label": "t:sections.footer.policy_refund" },
-            { "value": "shipping", "label": "t:sections.footer.policy_shipping" },
-            { "value": "subscription", "label": "t:sections.footer.policy_subscription" },
-            { "value": "custom", "label": "t:sections.footer.policy_custom" }
-          ],
-          "default": "custom"
-        },
-        {
-          "type": "text",
-          "id": "label",
-          "label": "t:common.label",
-          "info": "t:sections.footer.legal_label_info"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "t:common.link",
-          "info": "t:sections.footer.legal_link_info"
-        }
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" }
       ]
     }
   ]

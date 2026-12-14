@@ -1,0 +1,66 @@
+{%- comment -%}
+  Wudu page §6 — travel (redesign wudu-socks/page.tsx).
+
+  Two equals side by side under a heading that spans the width — the page's
+  only two-up set of peers. CRO audit §3.3: the pilgrim's basket is one tap
+  from the ladder — a link to #buy that also preselects the quantity
+  (redesign <BuyPresetLink/>; hs-buy.js reads data-buy-preset). Without
+  JavaScript it is still a working link to the buy block.
+{%- endcomment -%}
+<section {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}" class="scroll-mt-28" {% endif %}{{ section.shopify_attributes }}>
+  <div class="shell pace-base">
+    <div class="max-w-[46rem]">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="type-h3 mt-3 text-balance">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="mt-10 grid gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-2 lg:gap-5">
+      {%- for block in section.blocks -%}
+        <div class="tile bg-wash p-7 lg:p-9" {{ block.shopify_attributes }}>
+          <h3 class="type-h4 max-w-[24ch] text-balance">{{ block.settings.title }}</h3>
+          <p class="type-body mt-4 max-w-[46ch] text-pretty text-grey">{{ block.settings.detail }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.preset_label != blank -%}
+      <a
+        href="{{ section.settings.preset_target | default: '#buy' }}"
+        data-buy-preset='{"qty":{{ section.settings.preset_qty | default: 3 }}}'
+        class="tap type-small-body mt-8 inline-flex items-center gap-2 font-medium text-blue-deep transition-colors duration-160 ease-out hover:text-blue"
+      >
+        {{- section.settings.preset_label -}}
+        {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Two tiles",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Travel" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hajj, Umrah and travel" },
+    { "type": "header", "content": "Quantity shortcut" },
+    { "type": "text", "id": "preset_label", "label": "Link label", "default": "Travelling for Umrah? Take three pairs" },
+    { "type": "range", "id": "preset_qty", "label": "Pairs to preselect", "min": 1, "max": 5, "step": 1, "default": 3 },
+    { "type": "text", "id": "preset_target", "label": "Buy block anchor", "default": "#buy" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "detail", "label": "Detail" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Two tiles", "blocks": [{ "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

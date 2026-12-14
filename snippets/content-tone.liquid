@@ -1,0 +1,64 @@
+{%- comment -%}
+  Ground-dependent tones for the content-page vocabulary — a port of the
+  GROUND / eyebrowTone / bodyTone / ruleTone / tileTone helpers in the
+  redesign's src/components/content/sections.tsx. Kept separate from the
+  `scheme` snippet because the content pages tone differently (grey body copy,
+  a 6% tile on ink) from the legacy sections that snippet serves.
+
+    class="{% render 'content-tone', ground: section.settings.ground, part: 'tile' %}"
+
+  ground: paper | wash | ink | blue-wash
+  part:   panel  the section ground; anything but paper becomes a .panel
+          eyebrow  text-blue on ink (blue-deep fails AA there), else blue-deep
+          body   text-paper-70 on ink, else text-grey
+          rule   hairlines between rows inside a tile
+          tile   grey on white, white on a tinted panel, a faint lift on ink
+          label  the small grey label over a value (register tiles)
+{%- endcomment -%}
+{%- liquid
+  assign g = ground | default: 'paper'
+  case part
+    when 'panel'
+      case g
+        when 'wash'
+          echo 'panel bg-wash'
+        when 'ink'
+          echo 'panel bg-ink text-paper'
+        when 'blue-wash'
+          echo 'panel bg-blue-wash'
+      endcase
+    when 'eyebrow'
+      if g == 'ink'
+        echo 'text-blue'
+      else
+        echo 'text-blue-deep'
+      endif
+    when 'body'
+      if g == 'ink'
+        echo 'text-paper-70'
+      else
+        echo 'text-grey'
+      endif
+    when 'rule'
+      if g == 'ink'
+        echo 'divide-rule-dark border-rule-dark'
+      else
+        echo 'divide-hairline border-hairline'
+      endif
+    when 'tile'
+      case g
+        when 'paper'
+          echo 'bg-wash'
+        when 'ink'
+          echo 'bg-paper/[0.06]'
+        else
+          echo 'bg-paper'
+      endcase
+    when 'label'
+      if g == 'ink'
+        echo 'text-paper-45'
+      else
+        echo 'text-grey'
+      endif
+  endcase
+-%}

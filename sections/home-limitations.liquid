@@ -1,0 +1,94 @@
+{%- comment -%}
+  Sitemap 1.8 — redesign <Limitations/>. What these socks will not do: the
+  category-unique honesty block. No icons, no colour — a tile with text in
+  it, because the plainness is the argument.
+
+  A true bento on four columns:
+    row 1   anchor (2x2)   01 (1x1)   02 (1x1)
+    row 2   anchor         03 (2x1)
+    row 3   04 (4x1)
+  The size variation is structural, not a ranking. Cell sizes follow block
+  position; wide cells set claim and reason side by side.
+
+  The anchor's body copy is ink-60, not grey: grey on blue-wash is ~4.5:1,
+  right on the AA line; ink-60 clears it at ~6:1.
+{%- endcomment -%}
+<section id="{{ section.settings.anchor | default: 'limits' }}">
+  <div class="shell pace-base">
+    <div class="grid gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+      <div class="tile flex flex-col justify-between gap-10 bg-blue-wash p-6 sm:p-8 lg:col-span-2 lg:row-span-2 lg:justify-center lg:p-10">
+        <div>
+          <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+          <h2 class="type-h2 mt-3 max-w-[14ch] text-balance">{{ section.settings.heading }}</h2>
+          <p class="type-body mt-5 max-w-[40ch] text-pretty text-ink-60">{{ section.settings.body }}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          {%- if section.settings.cta_label != blank -%}
+            <a href="{{ section.settings.cta_link }}" class="{% render 'btn', size: 'lg', class: 'w-full sm:w-auto' %}">{{ section.settings.cta_label }}</a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank -%}
+            <a href="{{ section.settings.secondary_link }}" class="{% render 'btn', variant: 'outline-bare', size: 'lg', class: 'w-full sm:w-auto' %}">{{ section.settings.secondary_label }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- liquid
+          case forloop.index
+            when 3
+              assign span = ' lg:col-span-2'
+              assign wide = false
+            when 4
+              assign span = ' lg:col-span-4'
+              assign wide = true
+            else
+              assign span = ''
+              assign wide = false
+          endcase
+        -%}
+        <article class="tile reveal flex flex-col justify-between gap-8 bg-wash p-6 sm:p-7 lg:gap-10 lg:p-8{{ span }}" {{ block.shopify_attributes }}>
+          <span class="tabular type-caption block text-grey" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <div{% if wide %} class="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-baseline lg:gap-x-12"{% endif %}>
+            <h3 class="type-h4 max-w-[22ch] text-pretty">{{ block.settings.claim }}</h3>
+            <p class="type-small-body max-w-[54ch] text-pretty text-grey {% if wide %}mt-4 lg:mt-0{% else %}mt-4{% endif %}">{{ block.settings.detail }}</p>
+            {%- if block.settings.fix != blank -%}
+              <p class="type-caption mt-3 flex gap-1.5 font-medium text-pretty text-ink{% if wide %} lg:col-start-2{% endif %}">
+                <span aria-hidden="true" class="text-blue">&rarr;</span>
+                {{ block.settings.fix }}
+              </p>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Limitations",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "limits" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Before you buy" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What they won’t do" },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "text", "id": "cta_label", "label": "Main button", "default": "Buy a pair — £20" },
+    { "type": "text", "id": "cta_link", "label": "Main button link", "default": "#buy" },
+    { "type": "text", "id": "secondary_label", "label": "Second button", "default": "How it is built" },
+    { "type": "text", "id": "secondary_link", "label": "Second button link", "default": "#construction" }
+  ],
+  "blocks": [
+    {
+      "type": "limit",
+      "name": "Limit",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "claim", "label": "Claim" },
+        { "type": "textarea", "id": "detail", "label": "Reason" },
+        { "type": "text", "id": "fix", "label": "What to do" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Limitations" }]
+}
+{% endschema %}

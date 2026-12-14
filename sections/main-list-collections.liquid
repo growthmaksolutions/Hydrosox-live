@@ -1,19 +1,21 @@
-{%- comment -%} All collections. {%- endcomment -%}
-<section class="hs-scheme-{{ section.settings.color_scheme }}">
-  <div class="hs-shell hs-pace-base">
-    <header class="hs-page__head">
-      <h1 class="hs-h2 hs-balance hs-page__title">{{ page_title }}</h1>
-    </header>
-    <ul class="hs-grid" role="list">
+{%- comment -%} All collections — the same tile as a product card. {%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme -%}
+<section class="{% render 'scheme', scheme: scheme, part: 'panel' %}">
+  <div class="shell pace-base">
+    <h1 class="type-h2 text-balance">{{ page_title }}</h1>
+    <ul role="list" class="mt-10 grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-5">
       {%- for collection in collections -%}
         <li>
-          <a class="hs-card hs-zoom-parent" href="{{ collection.url }}">
-            {% render 'hs-image', image: collection.featured_image, alt: collection.title,
-               aspect: '4 / 5', wrapper_class: 'hs-card__media hs-media--zoom',
-               sizes: '(min-width: 64rem) 30vw, 100vw' %}
-            <div class="hs-card__body">
-              <h2 class="hs-h4 hs-card__title">{{ collection.title }}</h2>
-              <p class="hs-caption hs-muted">
+          <a href="{{ collection.url }}" class="group block rounded-tile focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
+            <div class="relative aspect-[4/5] overflow-hidden rounded-tile bg-wash">
+              {%- assign col_image = collection.featured_image | default: collection.products.first.featured_image -%}
+              {%- if col_image -%}
+                {{ col_image | image_url: width: 1200 | image_tag: widths: '360,540,720,960,1200', sizes: '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw', alt: collection.title, loading: 'lazy', class: 'absolute inset-0 size-full object-cover mix-blend-multiply transition-transform duration-[600ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]' }}
+              {%- endif -%}
+            </div>
+            <div class="mt-4 flex items-baseline justify-between gap-4 px-1">
+              <h2 class="type-h4 text-pretty transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue-deep">{{ collection.title }}</h2>
+              <p class="type-caption tabular shrink-0 font-normal {% render 'scheme', scheme: scheme, part: 'muted' %}">
                 {{ 'collections.general.product_count' | t: count: collection.products_count }}
               </p>
             </div>

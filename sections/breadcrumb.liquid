@@ -60,29 +60,33 @@
 -%}
 
 {%- if label_list.size > 1 -%}
+  {%- comment -%}
+    Redesign <Breadcrumb/>: caption type, grey trail with slash separators, the
+    current page in ink. On white with no rule under it — the page's first
+    object does the separating. A non-paper scheme still tints the strip.
+  {%- endcomment -%}
   <nav
-    class="hs-breadcrumb hs-scheme-{{ section.settings.color_scheme }}"
-    aria-label="{{ section.settings.aria_label | escape }}"
+    aria-label="{{ section.settings.aria_label | default: 'Breadcrumb' | escape }}"
+    class="{% if section.settings.color_scheme == 'ink' %}bg-ink text-paper{% elsif section.settings.color_scheme == 'wash' %}bg-wash{% elsif section.settings.color_scheme == 'blue' %}bg-blue-wash{% endif %}"
     {{ section.shopify_attributes }}
   >
-    <div class="hs-shell">
-      <ol class="hs-breadcrumb__list" role="list">
-        {%- for label in label_list -%}
-          {%- assign is_last = false -%}
+    <ol role="list" class="type-caption shell flex flex-wrap items-center gap-x-2 gap-y-1 py-3 {% if section.settings.color_scheme == 'ink' %}text-paper-70{% else %}text-grey{% endif %}">
+      {%- for label in label_list -%}
+        <li class="flex items-center gap-2">
           {%- if forloop.last -%}
-            {%- assign is_last = true -%}
+            <span aria-current="page" class="font-normal {% if section.settings.color_scheme == 'ink' %}text-paper{% else %}text-ink{% endif %}">{{ label }}</span>
+          {%- else -%}
+            <a
+              href="{{ url_list[forloop.index0] }}"
+              class="tap -mx-1.5 px-1.5 font-normal transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue"
+            >
+              {{- label -}}
+            </a>
+            <span aria-hidden="true" class="{% if section.settings.color_scheme == 'ink' %}text-paper-45{% else %}text-hairline-strong{% endif %}">/</span>
           {%- endif -%}
-          <li class="hs-breadcrumb__item">
-            {%- if is_last -%}
-              <span class="hs-caption hs-breadcrumb__current" aria-current="page">{{ label }}</span>
-            {%- else -%}
-              <a class="hs-caption hs-breadcrumb__link" href="{{ url_list[forloop.index0] }}">{{ label }}</a>
-              {% render 'hs-icon', icon: 'chevron-right', size: 12, class: 'hs-breadcrumb__sep' %}
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ol>
-    </div>
+        </li>
+      {%- endfor -%}
+    </ol>
   </nav>
 
   {%- comment -%}

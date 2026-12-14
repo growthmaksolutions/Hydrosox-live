@@ -1,59 +1,55 @@
 {%- comment -%}
-  Last-resort destination for this section's calls to action.
-
-  Several sections ship a default CTA label with no default URL, so a template
-  that never set one renders `hs-button` without an href — and that is a real
-  <button> that looks completely normal and does nothing when clicked. Neither
-  theme check nor the settings validator looks at a label and its URL together,
-  so it stays invisible until someone taps it.
-
-  Falling back to the product named in theme settings means the worst case is a
-  link to the thing being sold rather than a dead control. A URL set on the
-  section still wins, and templates set `#buy` where the page has the widget.
+  Last-resort destination for this section's calls to action. A template that
+  never set a URL would otherwise render a link to nowhere; falling back to the
+  product named in theme settings means the worst case is a link to the thing
+  being sold. A URL set on the section still wins.
 {%- endcomment -%}
 {%- assign hs_cta_fallback = all_products[settings.schema_product].url | default: routes.all_products_collection_url -%}
 {%- assign hs_cta_href = section.settings.cta_url | default: hs_cta_fallback -%}
 {%- comment -%}
-  Closing CTA — the last thing on a page.
-
-  One centred line and up to two buttons. Deliberately plain: by this point the
-  argument has been made and the only job left is to offer the next step.
+  Closing CTA — the last thing on a page. Redesign <PageClose/>
+  (content/sections.tsx): a centred panel, eyebrow, heading, one line of body,
+  a primary button and a grey secondary. Ink by default in saved templates;
+  any scheme works. By this point the argument has been made and the only job
+  left is to offer the next step.
 {%- endcomment -%}
-
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  if scheme == 'ink'
+    assign body_tone = 'text-paper-70'
+    assign eyebrow_class = 'text-blue'
+  else
+    assign body_tone = 'text-grey'
+    assign eyebrow_class = 'text-blue-deep'
+  endif
+  if scheme == 'wash' or scheme == 'blue'
+    assign alt_variant = 'outline'
+  else
+    assign alt_variant = 'secondary'
+  endif
+-%}
 <section
-  class="hs-close hs-scheme-{{ section.settings.color_scheme }}{% if section.settings.show_rule %} hs-border-b{% endif %} hs-anchor"
-  {% if section.settings.anchor_id != blank %}
-    id="{{ section.settings.anchor_id }}"
-  {% endif %}
+  class="{% render 'scheme', scheme: scheme, part: 'panel' %}{% if section.settings.anchor_id != blank %} scroll-mt-28{% endif %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
   {{ section.shopify_attributes }}
 >
-  <div class="hs-shell hs-pace-base hs-close__pad">
-    {%- if section.settings.eyebrow != blank -%}
-      <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
-    {%- endif -%}
+  <div class="shell pace-base text-center">
+    {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: eyebrow_class %}
     {%- if section.settings.heading != blank -%}
-      <h2 class="hs-h3 hs-close__heading hs-measure-22 hs-balance">{{ section.settings.heading }}</h2>
+      <h2 class="type-h3 mx-auto mt-3 max-w-[22ch] text-balance">{{ section.settings.heading }}</h2>
     {%- endif -%}
     {%- if section.settings.body != blank -%}
-      <div class="hs-small-body hs-close__body hs-measure-52 hs-pretty hs-muted">
+      <div class="rte type-small-body mx-auto mt-5 max-w-[50ch] text-pretty {{ body_tone }}">
         {{ section.settings.body }}
       </div>
     {%- endif -%}
     {%- if section.settings.cta_label != blank or section.settings.alt_label != blank -%}
-      <div class="hs-close__actions">
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
         {%- if section.settings.cta_label != blank -%}
-          {% render 'hs-button',
-            label: section.settings.cta_label,
-            href: hs_cta_href,
-            style: 'primary'
-          %}
+          <a href="{{ hs_cta_href }}" class="{% render 'btn', size: 'lg' %}">{{ section.settings.cta_label }}</a>
         {%- endif -%}
         {%- if section.settings.alt_label != blank -%}
-          {% render 'hs-button',
-            label: section.settings.alt_label,
-            href: section.settings.alt_url,
-            style: 'outline'
-          %}
+          <a href="{{ section.settings.alt_url | default: routes.root_url }}" class="{% render 'btn', variant: alt_variant, size: 'lg' %}">{{ section.settings.alt_label }}</a>
         {%- endif -%}
       </div>
     {%- endif -%}

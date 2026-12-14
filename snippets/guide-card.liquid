@@ -1,0 +1,77 @@
+{%- comment -%}
+  Guide card — one implementation for the guides hub, the tag index, search
+  results and any related-guides strip, so an article looks the same wherever
+  it is surfaced. A soft grey tile (text-only) or an image plate with the copy
+  beneath (with image), in the redesign's card language.
+
+  article     (object)  required
+  eager       (bool)    load the image eagerly (a card above the fold)
+  show_image  (bool)    false → text-only tile
+  label       (string)  eyebrow, e.g. the guide's topic. Falls back to the
+                        first tag, then the date.
+  heading_tag (string)  h2 / h3 (default h3)
+  ground      (string)  the surrounding colour scheme (paper / wash / ink /
+                        blue). A grey tile on a grey panel disappears, so on a
+                        tinted panel the text-only tile turns white, and on
+                        ink it turns translucent with light text.
+{%- endcomment -%}
+{%- liquid
+  assign tag = heading_tag | default: 'h3'
+  assign card_alt = article.image.alt | default: article.title
+  assign with_image = false
+  if article.image and show_image != false
+    assign with_image = true
+  endif
+  case ground
+    when 'wash', 'blue'
+      assign tile_class = 'bg-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/70'
+    when 'ink'
+      assign tile_class = 'bg-paper/5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/[0.08]'
+    else
+      assign tile_class = 'bg-wash [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep'
+  endcase
+  if ground == 'ink'
+    assign eyebrow_class = 'text-blue'
+    assign body_class = 'text-paper-70'
+    assign hover_class = '[@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue'
+  else
+    assign eyebrow_class = 'text-blue-deep'
+    assign body_class = 'text-ink-60'
+    assign hover_class = '[@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue-deep'
+  endif
+-%}
+<a
+  href="{{ article.url }}"
+  class="group flex h-full flex-col rounded-tile focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue {% unless with_image %}tile px-5 py-6 transition-colors duration-160 ease-out sm:px-6 {{ tile_class }}{% endunless %}"
+>
+  {%- if with_image -%}
+    <div class="relative overflow-hidden rounded-tile bg-wash" style="aspect-ratio: {{ article.image.width }} / {{ article.image.height }}">
+      {%- if eager -%}
+        {{ article.image | image_url: width: 1200 | image_tag: widths: '360,540,720,960,1200', sizes: '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw', alt: card_alt, loading: 'eager', class: 'absolute inset-0 size-full object-cover transition-transform duration-[600ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]' }}
+      {%- else -%}
+        {{ article.image | image_url: width: 1200 | image_tag: widths: '360,540,720,960,1200', sizes: '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw', alt: card_alt, loading: 'lazy', class: 'absolute inset-0 size-full object-cover transition-transform duration-[600ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]' }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="flex flex-1 flex-col {% if with_image %}px-1 pt-4{% endif %}">
+    <p class="eyebrow {{ eyebrow_class }}">
+      {%- if label != blank -%}
+        {{ label }}
+      {%- elsif article.tags.size > 0 -%}
+        {{ article.tags.first }}
+      {%- else -%}
+        {{ article.published_at | date: format: 'date' }}
+      {%- endif -%}
+    </p>
+    <{{ tag }} class="type-h4 mt-2 text-balance transition-colors duration-160 ease-out {{ hover_class }}">{{ article.title }}</{{ tag }}>
+    {%- if article.excerpt_or_content != blank -%}
+      <p class="type-small-body mt-2 text-pretty {{ body_class }}">
+        {{- article.excerpt_or_content | strip_html | truncate: 120 -}}
+      </p>
+    {%- endif -%}
+    <span aria-hidden="true" class="type-caption mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold {% if ground == 'ink' %}text-blue{% else %}text-blue-deep{% endif %}">
+      {{ 'blogs.article.read' | t }}
+      {% render 'icon', name: 'arrow-right', class: 'size-3.5 transition-transform duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5' %}
+    </span>
+  </div>
+</a>

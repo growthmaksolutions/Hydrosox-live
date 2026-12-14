@@ -53,82 +53,92 @@
   assign topic_counts = topic_counts | split: ','
 -%}
 
-<section class="hs-scheme-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
-  <div class="hs-shell hs-pace-{{ section.settings.pace }}">
-    <header class="hs-page__head hs-blog__head">
-      {%- if is_tagged -%}
-        {%- comment -%}
-          On a tag index the tag is the subject, and the blog is the way back.
-        {%- endcomment -%}
-        <p class="hs-eyebrow">
-          <a class="hs-link" href="{{ blog.url }}">{{ section.settings.heading | default: blog.title }}</a>
-        </p>
-        <h1 class="hs-h1 hs-balance hs-page__title hs-blog__title">
-          {%- if current_topic -%}
-            {{ current_topic.settings.title }}
-          {%- else -%}
-            {{ 'blogs.tagged.title' | t: tag: current_tags.first }}
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign muted = 'text-ink-60'
+  if scheme == 'ink'
+    assign muted = 'text-paper-70'
+  endif
+  assign blog_heading = section.settings.heading | default: blog.title
+-%}
+{%- capture chip_on -%}type-caption inline-flex h-10 items-center rounded-full bg-ink px-4 font-semibold text-paper{%- endcapture -%}
+{%- capture chip_off -%}type-caption inline-flex h-10 items-center rounded-full bg-wash px-4 font-semibold text-ink transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep{%- endcapture -%}
+{%- capture chip_empty -%}type-caption inline-flex h-10 items-center rounded-full border border-hairline px-4 font-medium text-grey{%- endcapture -%}
+
+<section class="{% render 'scheme', scheme: scheme, part: 'panel' %}" {{ section.shopify_attributes }}>
+  <div class="shell pace-{{ section.settings.pace }}">
+    <div class="grid gap-x-16 gap-y-5 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        {%- if is_tagged -%}
+          {%- comment -%} On a tag index the tag is the subject, and the blog is the way back. {%- endcomment -%}
+          <p class="eyebrow">
+            <a href="{{ blog.url }}" class="tap inline-flex items-center gap-1 {% render 'scheme', scheme: scheme, part: 'eyebrow' %} transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink">
+              {%- render 'icon', name: 'chevron-right', class: 'size-3.5 rotate-180' -%}
+              {{ blog_heading }}
+            </a>
+          </p>
+          <h1 class="type-h1 mt-3 max-w-[18ch] text-balance">
+            {%- if current_topic -%}
+              {{ current_topic.settings.title }}
+            {%- else -%}
+              {{ 'blogs.tagged.title' | t: tag: current_tags.first }}
+            {%- endif -%}
+          </h1>
+        {%- else -%}
+          {%- comment -%} An eyebrow that repeats the heading is dropped. {%- endcomment -%}
+          {%- if section.settings.eyebrow != blank and section.settings.eyebrow != blog_heading -%}
+            <p class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ section.settings.eyebrow }}</p>
           {%- endif -%}
-        </h1>
+          <h1 class="type-h1 mt-3 max-w-[18ch] text-balance">{{ blog_heading }}</h1>
+        {%- endif -%}
+      </div>
+      {%- if is_tagged -%}
         {%- if current_topic and current_topic.settings.description != blank -%}
-          <p class="hs-body hs-measure-46 hs-pretty hs-muted hs-page__lede">{{ current_topic.settings.description }}</p>
+          <p class="type-body max-w-[46ch] text-pretty lg:col-span-5 lg:col-start-8 {{ muted }}">{{ current_topic.settings.description }}</p>
         {%- endif -%}
-      {%- else -%}
-        {%- comment -%}
-          The heading falls back to the blog's own title, so the duplicate
-          check has to compare against the same value the reader will see.
-        {%- endcomment -%}
-        {%- assign blog_heading = section.settings.heading | default: blog.title -%}
-        {% render 'hs-eyebrow', eyebrow: section.settings.eyebrow, heading: blog_heading %}
-        <h1 class="hs-h1 hs-balance hs-page__title hs-blog__title">
-          {{ blog_heading }}
-        </h1>
-        {%- if section.settings.lede != blank -%}
-          <div class="hs-body hs-measure-46 hs-pretty hs-muted hs-page__lede">{{ section.settings.lede }}</div>
-        {%- endif -%}
+      {%- elsif section.settings.lede != blank -%}
+        <div class="rte type-body max-w-[46ch] text-pretty lg:col-span-5 lg:col-start-8 {{ muted }}">{{ section.settings.lede }}</div>
       {%- endif -%}
-    </header>
+    </div>
 
     {%- comment -%} Browse by topic {%- endcomment -%}
     {%- if section.settings.show_topic_cards and topics.size > 0 and is_tagged == false -%}
-      <div class="hs-blog__topics">
+      <div class="mt-10 lg:mt-14">
         {%- if section.settings.topics_eyebrow != blank -%}
-          <p class="hs-eyebrow hs-blog__topics-label">{{ section.settings.topics_eyebrow }}</p>
+          <p class="eyebrow text-grey">{{ section.settings.topics_eyebrow }}</p>
         {%- endif -%}
-        <ul class="hs-blog__topic-grid hs-stagger" role="list">
+        <ul role="list" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
           {%- for topic in topics -%}
             {%- liquid
               assign n = topic_counts[forloop.index0] | plus: 0
               assign topic_key = topic.settings.tag | handleize
+              if n > 0
+                assign topic_el = 'a'
+              else
+                assign topic_el = 'div'
+              endif
             -%}
-            <li class="hs-reveal" {{ topic.shopify_attributes }}>
-              {%- if n > 0 -%}
-                {%- assign topic_el = 'a' -%}
-              {%- else -%}
-                {%- assign topic_el = 'div' -%}
-              {%- endif -%}
+            <li {{ topic.shopify_attributes }}>
               <{{ topic_el }}
-                class="hs-blog__topic{% if n == 0 %} is-empty{% endif %}"
-                {% if n > 0 %}
-                  href="{{ blog.url }}/tagged/{{ topic_key }}"
-                {% endif %}
+                {% if n > 0 %}href="{{ blog.url }}/tagged/{{ topic_key }}"{% endif %}
+                class="group tile flex h-full flex-col px-5 py-5 sm:px-6 sm:py-6 {% render 'scheme', scheme: scheme, part: 'tile' %} {% if n > 0 %}transition-colors duration-160 ease-out {% render 'scheme', scheme: scheme, part: 'tile-hover' %}{% else %}opacity-70{% endif %}"
               >
-              <span class="hs-blog__topic-icon" aria-hidden="true">
-                {% render 'hs-icon', icon: topic.settings.icon, size: 18 %}
-              </span>
-              <span class="hs-h4 hs-blog__topic-title hs-balance">{{ topic.settings.title }}</span>
-              {%- if topic.settings.description != blank -%}
-                <span class="hs-small-body hs-muted hs-pretty hs-blog__topic-text">{{ topic.settings.description }}</span>
-              {%- endif -%}
-              <span class="hs-caption hs-muted hs-blog__topic-count">
-                {%- if n == 0 -%}
-                  {{ section.settings.count_none }}
-                {%- elsif n == 1 -%}
-                  {{ n }} {{ section.settings.count_one }}
-                {%- else -%}
-                  {{ n }} {{ section.settings.count_other }}
+                <span aria-hidden="true" class="grid size-10 place-items-center rounded-full {% if scheme == 'paper' %}bg-paper{% else %}bg-wash{% endif %} text-blue-deep">
+                  {%- render 'icon', name: topic.settings.icon, class: 'size-[1.125rem]' -%}
+                </span>
+                <span class="type-h4 mt-5 text-balance {% if n > 0 %}transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue-deep{% endif %}">{{ topic.settings.title }}</span>
+                {%- if topic.settings.description != blank -%}
+                  <span class="type-small-body mt-2 text-pretty {{ muted }}">{{ topic.settings.description }}</span>
                 {%- endif -%}
-              </span>
+                <span class="type-caption tabular mt-auto pt-4 font-medium text-grey">
+                  {%- if n == 0 -%}
+                    {{ section.settings.count_none }}
+                  {%- elsif n == 1 -%}
+                    {{ n }} {{ section.settings.count_one }}
+                  {%- else -%}
+                    {{ n }} {{ section.settings.count_other }}
+                  {%- endif -%}
+                </span>
               </{{ topic_el }}>
             </li>
           {%- endfor -%}
@@ -142,8 +152,8 @@
         {%- if topics.size > 0 -%}
           {%- comment -%}
             Every topic gets a chip, guides or not, so the row reads as the
-            full set of categories. A topic with no guides yet is shown but
-            not linked, same as its card above.
+            full set of categories. A topic with no guides yet is shown but not
+            linked, same as its card above.
           {%- endcomment -%}
           {%- for topic in topics -%}
             {%- liquid
@@ -151,17 +161,11 @@
               assign n = topic_counts[forloop.index0] | plus: 0
             -%}
             {%- if n > 0 -%}
-              <a
-                class="hs-chip hs-caption{% if topic_key == current_key %} is-active{% endif %}"
-                href="{{ blog.url }}/tagged/{{ topic_key }}"
-                {% if topic_key == current_key %}
-                  aria-current="page"
-                {% endif %}
-              >
+              <a href="{{ blog.url }}/tagged/{{ topic_key }}" class="{% if topic_key == current_key %}{{ chip_on }}{% else %}{{ chip_off }}{% endif %}" {% if topic_key == current_key %}aria-current="page"{% endif %}>
                 {{- topic.settings.chip_label | default: topic.settings.title -}}
               </a>
             {%- else -%}
-              <span class="hs-chip hs-caption is-empty" aria-disabled="true">
+              <span class="{{ chip_empty }}" aria-disabled="true">
                 {{- topic.settings.chip_label | default: topic.settings.title -}}
               </span>
             {%- endif -%}
@@ -169,27 +173,18 @@
         {%- else -%}
           {%- for tag in blog.all_tags -%}
             {%- assign tag_key = tag | handleize -%}
-            <a
-              class="hs-chip hs-caption{% if tag_key == current_key %} is-active{% endif %}"
-              href="{{ blog.url }}/tagged/{{ tag_key }}"
-            >
+            <a href="{{ blog.url }}/tagged/{{ tag_key }}" class="{% if tag_key == current_key %}{{ chip_on }}{% else %}{{ chip_off }}{% endif %}" {% if tag_key == current_key %}aria-current="page"{% endif %}>
               {{- tag -}}
             </a>
           {%- endfor -%}
         {%- endif -%}
       {%- endcapture -%}
       {%- if chips != blank -%}
-        <nav class="hs-blog__tags" aria-label="{{ section.settings.tags_label | escape }}">
+        <nav aria-label="{{ section.settings.tags_label | escape }}" class="mt-10 flex flex-wrap items-center gap-2 lg:mt-14">
           {%- if section.settings.showing_label != blank -%}
-            <span class="hs-caption hs-muted hs-blog__tags-label">{{ section.settings.showing_label }}</span>
+            <span class="type-caption mr-2 font-medium text-grey">{{ section.settings.showing_label }}</span>
           {%- endif -%}
-          <a
-            class="hs-chip hs-caption{% unless is_tagged %} is-active{% endunless %}"
-            href="{{ blog.url }}"
-            {% unless is_tagged %}
-              aria-current="page"
-            {% endunless %}
-          >
+          <a href="{{ blog.url }}" class="{% if is_tagged %}{{ chip_off }}{% else %}{{ chip_on }}{% endif %}" {% unless is_tagged %}aria-current="page"{% endunless %}>
             {{- section.settings.all_label -}}
           </a>
           {{- chips -}}
@@ -199,7 +194,7 @@
 
     {%- paginate blog.articles by section.settings.per_page -%}
       {%- if blog.articles.size > 0 -%}
-        <ul class="hs-guides__grid hs-blog__grid hs-stagger" role="list">
+        <ul role="list" class="mt-8 grid gap-x-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-x-5 {% if section.settings.show_images %}gap-y-10{% else %}gap-y-3 lg:gap-y-4{% endif %}">
           {%- for article in blog.articles -%}
             {%- liquid
               assign card_label = ''
@@ -217,28 +212,19 @@
                 endif
               endfor
             -%}
-            <li class="hs-reveal">
-              {% render 'hs-guide-card',
-                article: article,
-                eager: forloop.first,
-                show_image: section.settings.show_images,
-                label: card_label
-              %}
+            <li>
+              {% render 'guide-card', article: article, eager: forloop.first, show_image: section.settings.show_images, label: card_label, heading_tag: 'h2' %}
             </li>
           {%- endfor -%}
         </ul>
-        {% render 'hs-pagination', paginate: paginate %}
+        {% render 'pagination', paginate: paginate %}
       {%- else -%}
         {%- comment -%}
-          An empty blog is the normal state before launch, so it says so plainly
-          rather than rendering an empty grid.
+          An empty blog is the normal state before launch, so it says so
+          plainly. The merchant's text is printed, not translated — piping it
+          through `t` renders "Translation missing".
         {%- endcomment -%}
-        <p class="hs-body hs-muted hs-blog__empty">
-          {%- comment -%}
-            The merchant's own text is printed, not translated. Piping it
-            through `t` after a `default` looks up their sentence as a
-            translation key and renders "Translation missing".
-          {%- endcomment -%}
+        <p class="type-body mt-10 max-w-[52ch] text-pretty {{ muted }}">
           {%- if is_tagged -%}
             {{ 'blogs.tagged.empty' | t: tag: current_tags.first }}
           {%- elsif section.settings.empty_note != blank -%}

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Sitemap 2.15 — the reviews position, STATED rather than omitted: redesign
+  <ProductReviews/>. Silence about reviews on a new brand reads as "there were
+  some and they were bad", so the absence gets a block. The page's only
+  blue-wash panel: "there are none yet, and we are not going to invent any" is
+  the one claim on this page no competitor makes.
+
+  No invitation to review: asking before the product has shipped asks the
+  reader to solve our problem at the moment they are deciding whether to
+  trust us.
+
+  Switch it off ("Show") the day real review volume exists — the review strip
+  takes the slot instead (launchGates.reviews in the redesign).
+{%- endcomment -%}
+{%- if section.settings.show -%}
+  <section {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}" {% endif %}class="panel scroll-mt-28 bg-blue-wash" {{ section.shopify_attributes }}>
+    <div class="shell pace-loose">
+      <div class="grid gap-x-16 gap-y-6 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+          <h2 class="type-h3 mt-4 max-w-[20ch] text-balance">{{ section.settings.heading }}</h2>
+        </div>
+        <p class="type-body self-end text-pretty text-grey lg:col-span-7">{{ section.settings.body }}</p>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product — reviews note",
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Show", "default": true, "info": "Turn off once real reviews are published." },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "reviews" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "There are none yet, and we are not going to invent any." },
+    { "type": "textarea", "id": "body", "label": "Body" }
+  ],
+  "presets": [{ "name": "Product — reviews note" }]
+}
+{% endschema %}

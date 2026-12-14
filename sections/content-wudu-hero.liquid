@@ -1,0 +1,106 @@
+{%- comment -%}
+  Wudu page §1 — hero (redesign src/app/pages/wudu-socks/page.tsx).
+
+  Type on white, 7/5 and not centred: a centred hero gives the heading no
+  counterweight. The three conditions appear here as tiles before they are
+  explained further down — a reader who reads nothing else has still seen the
+  three things the page is about, and the tiles double as its contents.
+  `lg:self-end` sets the last tile on the caption's baseline opposite.
+
+  CRO audit 9 Dec §3.3: the order block is ON this page, so the primary
+  button sends the click down to #buy rather than off to the product page,
+  and the price and delivery are stated before the scroll.
+
+  The secondary pills' class string is cn(buttonVariants({ variant:
+  "secondary", size: "lg" }), "min-w-0 flex-1 px-4 sm:flex-none sm:px-8")
+  resolved with tailwind-merge (scripts/redesign/btn.mjs).
+{%- endcomment -%}
+{%- liquid
+  assign links = section.blocks | where: 'type', 'link'
+  assign conditions = section.blocks | where: 'type', 'condition'
+-%}
+<section {{ section.shopify_attributes }}>
+  <div class="shell pt-[var(--pace-base)] pb-6 lg:pb-10">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h1 class="type-h1 mt-3 max-w-[16ch] text-balance">{{ section.settings.heading | default: page.title }}</h1>
+        {%- if section.settings.body != blank -%}
+          <p class="type-hero-body mt-6 max-w-[52ch] text-pretty text-grey">{{ section.settings.body }}</p>
+        {%- endif -%}
+
+        <div class="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
+          {%- if section.settings.cta_label != blank -%}
+            <a href="{{ section.settings.cta_link | default: '#buy' }}" class="{% render 'btn', size: 'lg' %}">
+              {{- section.settings.cta_label -}}
+            </a>
+          {%- endif -%}
+          {%- if links.size > 0 -%}
+            <div class="flex w-full gap-3 sm:w-auto">
+              {%- for block in links -%}
+                <a
+                  href="{{ block.settings.url }}"
+                  class="inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-wash text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep type-small-body min-h-13 w-full py-3 font-semibold sm:h-14 sm:w-auto sm:py-0 min-w-0 flex-1 px-4 sm:flex-none sm:px-8"
+                  {{ block.shopify_attributes }}
+                >
+                  {{- block.settings.label -}}
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.caption != blank -%}
+          <p class="type-caption mt-5 font-normal text-grey">{{ section.settings.caption }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if conditions.size > 0 -%}
+        <ol class="flex flex-col gap-3 lg:col-span-5 lg:self-end">
+          {%- for block in conditions -%}
+            <li class="tile flex items-baseline gap-5 bg-wash px-6 py-5 sm:px-7" {{ block.shopify_attributes }}>
+              <span class="tabular eyebrow shrink-0 text-blue-deep" aria-hidden="true">{{ block.settings.index }}</span>
+              <span class="type-h4">{{ block.settings.title }}</span>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wudu hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Designed with wudu in mind" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Built for the three conditions masah turns on." },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Buy a pair — £20" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#buy" },
+    { "type": "text", "id": "caption", "label": "Price and delivery line" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Secondary link",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "url", "label": "Link", "info": "A page, or #anchor on this page." }
+      ]
+    },
+    {
+      "type": "condition",
+      "name": "Condition tile",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "index", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Waterproof" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Wudu hero" }]
+}
+{% endschema %}

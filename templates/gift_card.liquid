@@ -1,29 +1,23 @@
-<section class="hs-scheme-paper">
-  <div class="hs-shell hs-pace-base hs-auth">
-    <p class="hs-eyebrow">{{ 'gift_cards.issued.title' | t }}</p>
-    {%- assign gift_card_value = gift_card.initial_value | money -%}
-    <h1 class="hs-h2 hs-balance hs-page__title">
-      {{ 'gift_cards.issued.subtitle' | t: value: gift_card_value, shop: shop.name }}
-    </h1>
-    <p class="hs-eyebrow hs-muted">{{ 'gift_cards.issued.code' | t }}</p>
-    <p class="hs-h3 hs-tnum">{{ gift_card.code | format_code }}</p>
-    {%- if gift_card.expires_on -%}
-      <p class="hs-caption hs-muted">
-        {{ 'gift_cards.issued.expires' | t: date: gift_card.expires_on | date: format: 'date' }}
-      </p>
-    {%- endif -%}
-    {% render 'hs-button', label: 'gift_cards.issued.shop', href: shop.url, style: 'primary' %}
+{%- comment -%} Gift card, as issued: a centred tile with the code in large tabular figures. {%- endcomment -%}
+{%- assign gift_card_value = gift_card.initial_value | money -%}
+<section>
+  <div class="shell pace-base">
+    <div class="tile mx-auto flex max-w-[34rem] flex-col items-center bg-wash px-6 py-10 text-center sm:px-10">
+      <p class="eyebrow text-blue-deep">{{ 'gift_cards.issued.title' | t }}</p>
+      <h1 class="type-h3 mt-3 text-balance">{{ 'gift_cards.issued.subtitle' | t: value: gift_card_value, shop: shop.name }}</h1>
+      <p class="eyebrow mt-8 text-grey">{{ 'gift_cards.issued.code' | t }}</p>
+      <p class="type-h3 tabular mt-2 rounded-inner bg-paper px-5 py-3 tracking-[0.04em]">{{ gift_card.code | format_code }}</p>
+      {%- if gift_card.balance != gift_card.initial_value -%}
+        <p class="type-small-body tabular mt-3 text-ink-60">{{ gift_card.balance | money }}</p>
+      {%- endif -%}
+      {%- if gift_card.expires_on -%}
+        {%- assign gift_expiry = gift_card.expires_on | date: format: 'date' -%}
+        <p class="type-caption mt-3 font-normal text-grey">{{ 'gift_cards.issued.expires' | t: date: gift_expiry }}</p>
+      {%- endif -%}
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="{{ shop.url }}" class="{% render 'btn', size: 'lg' %}">{{ 'gift_cards.issued.shop' | t }}</a>
+        <button type="button" onclick="window.print()" class="{% render 'btn', variant: 'outline', size: 'lg' %}">{{ 'gift_cards.issued.print' | t }}</button>
+      </div>
+    </div>
   </div>
 </section>
-{% comment %}
-
-This file has been rewritten to preserve the original behavior.
-
----
-Changes:
-- from: "{% render 'hs-button', label: 'gift_cards.issued.shop' | t, href: shop.url,
-    style: 'primary' %}"
-  to: "{% render 'hs-button', label: 'gift_cards.issued.shop', href: shop.url, style:
-    'primary' %}"
-  position: 706..797
-{% endcomment %}

@@ -1,261 +1,131 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
-/* Composed by scripts/build-sitemap-templates.py from the sitemap.
-   Re-run that script rather than hand-editing this file; section
-   content itself is editable in the Shopify theme editor. */
 {
   "sections": {
-    "crumb": {
-      "type": "breadcrumb",
+    "hero": {
+      "type": "content-hero",
       "settings": {
-        "color_scheme": "paper",
-        "home_label": "Home",
-        "parent_label": "",
-        "parent_url": "",
-        "current_label": "Partner with us",
-        "aria_label": "Breadcrumb"
-      }
-    },
-    "intro": {
-      "type": "centre-note",
-      "settings": {
-        "color_scheme": "paper",
-        "heading_tag": "h1",
-        "heading_size": "h2",
-        "hide_rule": true,
         "eyebrow": "Partner with us",
-        "heading": "Wholesale and trade",
-        "body": "<p>Trade enquiries answered by a person. No public trade pricing and no automated tiering — tell us what you sell and to whom, and we’ll come back with terms that fit.</p>"
+        "heading": "Trade enquiries, answered by a person.",
+        "body": "No public trade pricing, and no automated tiering. Tell us what you sell and to whom, and we will reply with terms that fit."
       }
     },
-    "form": {
-      "type": "enquiry-form",
+    "stocking": {
+      "type": "content-ledger",
       "settings": {
-        "color_scheme": "paper",
-        "pace": "base",
-        "anchor_id": "enquiry",
-        "eyebrow": "Get in touch",
-        "heading": "Tell us about your business.",
-        "lede": "<p>We are selective rather than exclusive. The more of this you fill in, the faster we can tell you whether we are a fit.</p>",
-        "submit_label": "Send enquiry",
-        "consent_note": "<p>We use these details to answer your message and nothing else. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
-        "centre": false,
-        "whatsapp": "+44 7441 396244",
-        "name_placeholder": "Your full name",
-        "email_placeholder": "you@example.com"
+        "ground": "paper",
+        "pace": "pace-base",
+        "eyebrow": "What you would be stocking",
+        "heading": "What you would be stocking"
       },
       "blocks": {
-        "c1": {
-          "type": "choice",
-          "settings": {
-            "label": "Retail stockist"
-          }
-        },
-        "c2": {
-          "type": "choice",
-          "settings": {
-            "label": "Online reseller"
-          }
-        },
-        "c3": {
-          "type": "choice",
-          "settings": {
-            "label": "Workwear or trade supply"
-          }
-        },
-        "c4": {
-          "type": "choice",
-          "settings": {
-            "label": "Islamic retail"
-          }
-        },
-        "c5": {
-          "type": "choice",
-          "settings": {
-            "label": "Distributor"
-          }
-        },
-        "f1": {
-          "type": "field",
-          "settings": {
-            "label": "Company name",
-            "multiline": false,
-            "rows": 5,
-            "input_type": "text",
-            "help": "",
-            "required": true,
-            "placeholder": "Registered or trading name"
-          }
-        },
-        "f2": {
-          "type": "field",
-          "settings": {
-            "label": "Website",
-            "multiline": false,
-            "rows": 5,
-            "input_type": "url",
-            "help": "",
-            "required": false,
-            "placeholder": "hydrosox.com"
-          }
-        },
-        "f3": {
-          "type": "field",
-          "settings": {
-            "label": "Telephone",
-            "multiline": false,
-            "rows": 5,
-            "input_type": "tel",
-            "help": "",
-            "required": false,
-            "placeholder": "Optional, if a call is easier"
-          }
-        },
-        "f4": {
-          "type": "field",
-          "settings": {
-            "label": "Where you sell",
-            "multiline": true,
-            "rows": 5,
-            "input_type": "text",
-            "help": "Stores, marketplaces, or the regions you cover.",
-            "required": true,
-            "placeholder": "Stores, marketplaces, or the regions you cover"
-          }
-        },
-        "f5": {
-          "type": "field",
-          "settings": {
-            "label": "Indicative first order",
-            "multiline": false,
-            "rows": 5,
-            "input_type": "number",
-            "help": "In pairs. An estimate is fine.",
-            "required": false,
-            "placeholder": "In pairs. An estimate is fine."
-          }
-        },
-        "f6": {
-          "type": "field",
-          "settings": {
-            "label": "Anything else",
-            "multiline": true,
-            "rows": 5,
-            "input_type": "text",
-            "help": "",
-            "required": false,
-            "placeholder": "Anything that helps us reply properly"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5",
-        "f1",
-        "f2",
-        "f3",
-        "f4",
-        "f5",
-        "f6"
-      ]
-    },
-    "proposition": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "list",
-        "numbered": false,
-        "anchor_id": "proposition",
-        "eyebrow": "What you’d be stocking",
-        "heading": "What you’d be stocking"
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "row",
           "settings": {
             "title": "One product, properly specified",
-            "body": "<p>A named waterproof layer and a published build. Easier to sell than an unnamed laminate, and it stands up when a customer asks what’s actually in it.</p>"
+            "detail": "A named, licensed membrane and a published construction. Easier to sell than an unnamed laminate, and it stands up to a customer asking what is actually in it."
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "row",
           "settings": {
-            "title": "A price that doesn’t move",
-            "body": "<p>One retail price across every channel, so you’re never undercut by our own shop.</p>"
+            "title": "A price that does not move",
+            "detail": "One retail price across every channel, so you are never undercut by our own storefront."
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "row",
           "settings": {
             "title": "Stated limits",
-            "body": "<p>We publish what the product won’t do. That reduces returns, and it’s why customers believe the rest of it.</p>"
+            "detail": "We publish what the product will not do. That reduces returns, and it is the reason customers believe the rest of it."
           }
         },
-        "i4": {
-          "type": "item",
+        "b4": {
+          "type": "row",
           "settings": {
             "title": "UK company, UK stock",
-            "body": "<p>Registered address and phone published. Shipped from the UK, not drop-shipped from elsewhere.</p>"
+            "detail": "Registered address and phone published. Shipped from the UK, not drop-shipped from elsewhere."
           }
         },
-        "i5": {
-          "type": "item",
+        "b5": {
+          "type": "row",
           "settings": {
             "title": "A category with a defined audience",
-            "body": "<p>Waterproof socks sell to walkers, cyclists, runners and trades. The wudu segment adds a large, geographically concentrated audience that mainstream outdoor brands don’t serve at all.</p>"
+            "detail": "Waterproof socks sell to walkers, cyclists, runners and trades. The wudu segment adds a large, geographically concentrated audience that mainstream outdoor brands do not serve at all."
           }
         },
-        "i6": {
-          "type": "item",
+        "b6": {
+          "type": "row",
           "settings": {
-            "title": "Four sizes, four colours, one product",
-            "body": "<p>A small range to hold and a simple one to merchandise. No seasonal carryover and no size curve to guess at beyond UK 3 to 14.</p>"
+            "title": "Four sizes, four colours, one SKU family",
+            "detail": "A small range to hold and a simple one to merchandise. No seasonal carryover and no size curve to guess at beyond UK 3 to 14."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4",
-        "i5",
-        "i6"
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
       ]
     },
-    "proof": {
-      "type": "review-module",
+    "audience": {
+      "type": "content-cards",
       "settings": {
-        "layout": "strip",
-        "color_scheme": "wash",
-        "pace": "tight",
-        "show_aggregate": true,
-        "eyebrow": "Reviews",
-        "aggregate_link_label": "Read every review",
-        "aggregate_link_url": "/pages/reviews"
-      }
-    },
-    "direct": {
-      "type": "company-details",
-      "settings": {
-        "color_scheme": "wash",
-        "eyebrow": "Direct",
-        "heading": "Or skip the form.",
-        "lede": "<p>Phone or email, whichever is quicker for you.</p>",
-        "link_label": "",
-        "link_url": ""
+        "ground": "wash",
+        "pace": "pace-base",
+        "columns": "2",
+        "eyebrow": "Who this is for",
+        "heading": "The kinds of enquiry we can act on."
       },
       "blocks": {
-        "d1": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "title": "Independent outdoor and cycling retailers",
+            "detail": "Physical or online, UK based."
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "title": "Islamic retailers and mosque shops",
+            "detail": "A segment mainstream outdoor wholesalers do not serve, and where the product argument is strongest."
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "title": "Workwear and safety suppliers",
+            "detail": "Selling into trades, agriculture, groundworks and facilities."
+          }
+        },
+        "b4": {
+          "type": "card",
+          "settings": {
+            "title": "Corporate and bulk orders",
+            "detail": "Staff kit, event supply, and charitable distribution."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "direct": {
+      "type": "content-register",
+      "settings": {
+        "ground": "paper",
+        "pace": "pace-tight",
+        "eyebrow": "Direct",
+        "heading": "Or skip the form.",
+        "aside": "Phone or email, whichever is quicker for you."
+      },
+      "blocks": {
+        "b1": {
           "type": "row",
           "settings": {
             "label": "Company",
@@ -263,115 +133,114 @@
             "value": "HydroSox, UK registered"
           }
         },
-        "d2": {
+        "b2": {
           "type": "row",
           "settings": {
             "label": "Registered address",
-            "kind": "address"
+            "kind": "address",
+            "value": ""
           }
         },
-        "d3": {
+        "b3": {
           "type": "row",
           "settings": {
             "label": "Phone",
-            "kind": "tel"
+            "kind": "tel",
+            "value": ""
           }
         },
-        "d4": {
+        "b4": {
           "type": "row",
           "settings": {
             "label": "Email",
-            "kind": "email"
-          }
-        },
-        "wa": {
-          "type": "row",
-          "settings": {
-            "label": "WhatsApp",
-            "kind": "whatsapp",
-            "value": "+44 7441 396244"
+            "kind": "email",
+            "value": ""
           }
         }
       },
       "block_order": [
-        "d1",
-        "d2",
-        "d3",
-        "wa",
-        "d4"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
-    "press": {
-      "type": "closing-cta",
+    "enquiry": {
+      "type": "content-enquiry-form",
       "settings": {
-        "color_scheme": "ink",
-        "show_rule": false,
-        "eyebrow": "Not a trade enquiry?",
-        "heading": "Press and media go somewhere else.",
-        "body": "<p>Assets, product facts and a named contact.</p>",
-        "cta_label": "Press",
-        "cta_url": "/pages/press",
-        "alt_label": "Our partners",
-        "alt_url": "/pages/our-partners"
-      }
-    },
-    "audience": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "wash",
-        "layout": "band",
-        "numbered": false,
-        "anchor_id": "who-this-is-for",
-        "eyebrow": "Who this is for",
-        "heading": "The kinds of enquiry we can act on",
-        "card_columns": "two"
+        "ground": "wash",
+        "anchor": "enquiry",
+        "eyebrow": "Get in touch",
+        "heading": "Tell us about your business.",
+        "body": "We are selective rather than exclusive. The more of this you fill in, the faster we can tell you whether we are a fit.",
+        "submit_label": "Send enquiry",
+        "privacy": "We use these details to answer your message and nothing else. See our",
+        "privacy_link_label": "privacy policy",
+        "privacy_url": "/policies/privacy-policy",
+        "success_message": "Thank you. Your enquiry has reached a person, and we will reply by email.",
+        "source_tag": "Partner with us"
       },
       "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "choice",
           "settings": {
-            "title": "Independent outdoor and cycling retailers",
-            "body": "<p>Physical or online, UK based.</p>"
+            "label": "Retail stockist"
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "choice",
           "settings": {
-            "title": "Islamic retailers and mosque shops",
-            "body": "<p>A segment mainstream outdoor wholesalers don’t serve, and where the product argument is strongest.</p>"
+            "label": "Islamic retailer or mosque shop"
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "choice",
           "settings": {
-            "title": "Workwear and safety suppliers",
-            "body": "<p>Selling into trades, agriculture, groundworks and facilities.</p>"
+            "label": "Workwear or safety supplier"
           }
         },
-        "i4": {
-          "type": "item",
+        "b4": {
+          "type": "choice",
           "settings": {
-            "title": "Corporate and bulk orders",
-            "body": "<p>Staff kit, event supply and charitable distribution.</p>"
+            "label": "Corporate or bulk order"
+          }
+        },
+        "b5": {
+          "type": "choice",
+          "settings": {
+            "label": "Something else"
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
       ]
+    },
+    "close": {
+      "type": "content-close",
+      "settings": {
+        "scale": "standard",
+        "eyebrow": "Not a trade enquiry?",
+        "heading": "Press and media go somewhere else.",
+        "body": "Assets, product facts, and a named contact.",
+        "primary_label": "Press",
+        "primary_link": "/pages/press",
+        "secondary_label": "Our partners",
+        "secondary_link": "/pages/our-partners",
+        "caption": ""
+      }
     }
   },
   "order": [
-    "crumb",
-    "intro",
-    "proposition",
+    "hero",
+    "stocking",
     "audience",
-    "proof",
     "direct",
-    "form",
-    "press"
+    "enquiry",
+    "close"
   ]
 }

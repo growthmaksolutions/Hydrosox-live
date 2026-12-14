@@ -1,0 +1,94 @@
+{%- comment -%}
+  One cart line, shared by the drawer and the cart page.
+
+  Each line owns a small form posting to /cart/change with a − and a + submit
+  button: the pressed button supplies `quantity`, so a change applies the
+  moment it is tapped, with no Update button to forget and no JavaScript in the
+  path (− on a quantity of one posts zero, which removes the line). hs-cart.js
+  intercepts the same forms and swaps the server-rendered sections in place.
+  The script never computes a price.
+
+  item   the line item
+  index  forloop.index (Shopify lines are 1-based)
+  large  true on the cart page (bigger thumbnail)
+{%- endcomment -%}
+<li class="flex gap-4 border-b border-hairline py-5 first:pt-1 last:border-b-0 sm:gap-5">
+  <a
+    href="{{ item.url }}"
+    tabindex="-1"
+    aria-hidden="true"
+    class="relative shrink-0 overflow-hidden rounded-inner bg-wash {% if large %}size-24 sm:size-28{% else %}size-20{% endif %}"
+  >
+    {%- if item.image -%}
+      {{ item.image | image_url: width: 320 | image_tag: widths: '160,240,320', sizes: '112px', alt: '', loading: 'lazy', class: 'absolute inset-0 size-full object-cover mix-blend-multiply' }}
+    {%- endif -%}
+  </a>
+
+  <div class="flex min-w-0 flex-1 flex-col">
+    <div class="flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        <a href="{{ item.url }}" class="type-small-body font-semibold text-pretty transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue-deep">
+          {{- item.product.title -}}
+        </a>
+        {%- unless item.product.has_only_default_variant -%}
+          <p class="type-caption mt-1 font-normal text-grey">{{ item.variant.title }}</p>
+        {%- endunless -%}
+        {%- if item.selling_plan_allocation -%}
+          <p class="type-caption mt-1 font-normal text-grey">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+        {%- endif -%}
+        {%- for property in item.properties -%}
+          {%- assign first_char = property.first | slice: 0 -%}
+          {%- if property.last != blank and first_char != '_' -%}
+            <p class="type-caption mt-1 font-normal text-grey">{{ property.first }}: {{ property.last }}</p>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- comment -%} Discounts Shopify actually applied, named so the customer sees which offer did what. {%- endcomment -%}
+        {%- for allocation in item.line_level_discount_allocations -%}
+          <p class="type-caption mt-1 font-medium text-blue-deep">
+            {{ allocation.discount_application.title }} (&minus;{{ allocation.amount | money }})
+          </p>
+        {%- endfor -%}
+      </div>
+      <p class="type-small-body tabular shrink-0 text-right font-semibold">
+        {%- if item.original_line_price > item.final_line_price -%}
+          <s class="type-caption mr-1.5 block font-normal text-grey sm:inline">{{ item.original_line_price | money }}</s>
+        {%- endif -%}
+        {{ item.final_line_price | money }}
+      </p>
+    </div>
+
+    <div class="mt-auto flex items-center justify-between gap-4 pt-3">
+      <form action="{{ routes.cart_change_url }}" method="post" class="inline-flex h-10 items-center rounded-full bg-wash" data-cart-stepper>
+        <input type="hidden" name="line" value="{{ index }}">
+        <button
+          type="submit"
+          name="quantity"
+          value="{{ item.quantity | minus: 1 }}"
+          aria-label="{{ 'cart.general.decrease' | t: title: item.product.title | escape }}"
+          class="grid size-10 place-items-center rounded-full text-ink transition-[background-color,scale] duration-160 ease-out active:scale-[0.94] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep"
+        >
+          {% render 'icon', name: 'minus', class: 'size-4' %}
+        </button>
+        <span class="type-small-body tabular min-w-7 text-center font-semibold" aria-label="{{ 'products.product.quantity' | t }}: {{ item.quantity }}">{{ item.quantity }}</span>
+        <button
+          type="submit"
+          name="quantity"
+          value="{{ item.quantity | plus: 1 }}"
+          aria-label="{{ 'cart.general.increase' | t: title: item.product.title | escape }}"
+          class="grid size-10 place-items-center rounded-full text-ink transition-[background-color,scale] duration-160 ease-out active:scale-[0.94] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep"
+        >
+          {% render 'icon', name: 'plus', class: 'size-4' %}
+        </button>
+      </form>
+
+      <a
+        href="{{ item.url_to_remove }}"
+        data-cart-remove
+        data-line="{{ index }}"
+        class="tap type-caption font-normal text-grey underline decoration-hairline-strong underline-offset-4 transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink"
+      >
+        {{- 'cart.general.remove' | t -}}
+      </a>
+    </div>
+  </div>
+</li>

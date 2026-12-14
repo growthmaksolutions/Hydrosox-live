@@ -1,0 +1,50 @@
+{%- comment -%}
+  Button class string — a port of the redesign's `buttonVariants` (cva) in
+  src/components/ui/button.tsx. Outputs classes only, so it works on <a>,
+  <button> and <input>:
+
+    <a class="{% render 'btn', variant: 'secondary', size: 'lg' %}">…</a>
+
+  variant: default (blue) | ink | secondary (grey pill) | outline | outline-bare | ghost | link
+  size:    sm | default | lg | icon
+  class:   extra classes appended (the cva `className` argument)
+
+  Every class string below is copied character for character from button.tsx,
+  so the compiled stylesheet carries exactly the rules the reference does.
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: 'default'
+  assign s = size | default: 'default'
+  echo 'inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] '
+  case v
+    when 'ink'
+      echo 'bg-ink text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink-80 '
+    when 'secondary'
+      echo 'bg-wash text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep '
+    when 'outline'
+      echo 'border border-hairline-strong bg-paper text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash '
+    when 'outline-bare'
+      # outline + cn(…, "border-transparent"): the reference resolves that
+      # conflict with tailwind-merge at runtime; here it is resolved in source.
+      echo 'border border-transparent bg-paper text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash '
+    when 'ghost'
+      echo 'text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash '
+    when 'link'
+      echo 'text-blue underline underline-offset-4 active:scale-100 '
+    else
+      echo 'bg-blue text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6] '
+  endcase
+  case s
+    when 'sm'
+      echo 'type-nav min-h-12 min-w-24 px-4 py-2 font-semibold lg:h-9 lg:min-h-0 lg:py-0'
+    when 'lg'
+      echo 'type-small-body min-h-13 w-full min-w-48 px-6 py-3 font-semibold sm:h-14 sm:w-auto sm:px-8 sm:py-0'
+    when 'icon'
+      echo 'size-12 lg:size-9'
+    else
+      echo 'type-nav min-h-12 min-w-36 px-6 py-2.5 font-semibold lg:h-11 lg:min-h-0 lg:py-0'
+  endcase
+  if class != blank
+    echo ' ' | append: class
+  endif
+-%}

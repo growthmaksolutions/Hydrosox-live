@@ -1,34 +1,32 @@
-{%- comment -%} Collection grid. {%- endcomment -%}
-<section class="hs-scheme-{{ section.settings.color_scheme }}">
-  <div class="hs-shell hs-pace-base">
-    <header class="hs-page__head">
-      <h1 class="hs-h2 hs-measure-19 hs-balance hs-page__title">{{ collection.title }}</h1>
+{%- comment -%}
+  Collection grid — page head, product tiles (product-card), pagination, and
+  the supporting copy under the grid so a shopper reaches the products first.
+{%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme -%}
+<section class="{% render 'scheme', scheme: scheme, part: 'panel' %}">
+  <div class="shell pace-base">
+    <div class="grid gap-x-16 gap-y-5 lg:grid-cols-12 lg:items-end">
+      <h1 class="type-h2 max-w-[19ch] text-balance lg:col-span-7">{{ collection.title }}</h1>
       {%- if collection.description != blank -%}
-        <div class="hs-body hs-measure-46 hs-pretty hs-muted hs-page__lede">{{ collection.description }}</div>
+        <div class="rte type-body max-w-[46ch] text-pretty lg:col-span-5 lg:col-start-8 {% render 'scheme', scheme: scheme, part: 'muted' %}">{{ collection.description }}</div>
       {%- endif -%}
-    </header>
+    </div>
 
     {%- paginate collection.products by section.settings.per_page -%}
       {%- if collection.products.size > 0 -%}
-        <ul class="hs-grid hs-stagger" role="list">
+        <ul role="list" class="mt-10 grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-5">
           {%- for product in collection.products -%}
-            <li class="hs-reveal">
-              {% render 'hs-product-card', card_product: product, eager: forloop.first %}
-            </li>
+            <li>{% render 'product-card', card_product: product, eager: forloop.first, heading_tag: 'h2' %}</li>
           {%- endfor -%}
         </ul>
-        {% render 'hs-pagination', paginate: paginate %}
+        {% render 'pagination', paginate: paginate %}
       {%- else -%}
-        <p class="hs-body hs-muted">{{ 'collections.general.no_products' | t }}</p>
+        <p class="type-body mt-10 {% render 'scheme', scheme: scheme, part: 'muted' %}">{{ 'collections.general.no_products' | t }}</p>
       {%- endif -%}
     {%- endpaginate -%}
 
-    {%- comment -%}
-      Supporting copy under the grid rather than above it, so a shopper reaches
-      the products first and the reading is there for whoever wants it.
-    {%- endcomment -%}
     {%- if section.settings.supporting != blank -%}
-      <div class="hs-body hs-rte hs-measure-54 hs-pretty hs-collection__supporting">
+      <div class="rte type-body mt-16 max-w-[54ch] text-pretty lg:mt-20 {% render 'scheme', scheme: scheme, part: 'muted' %}">
         {{ section.settings.supporting }}
       </div>
     {%- endif -%}

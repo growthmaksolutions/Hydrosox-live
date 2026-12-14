@@ -1,780 +1,555 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "crumb": {
-      "type": "breadcrumb",
-      "settings": {
-        "color_scheme": "paper",
-        "home_label": "Home",
-        "parent_label": "",
-        "parent_url": "",
-        "current_label": "Wudu socks",
-        "aria_label": "Breadcrumb"
-      }
-    },
     "hero": {
-      "type": "hero-split",
+      "type": "content-wudu-hero",
+      "settings": {
+        "eyebrow": "Designed with wudu in mind",
+        "heading": "Built for the three conditions masah turns on.",
+        "body": "Waterproof, structured to hold its shape, shaped to stay on the foot. Those are physical properties we can state plainly. What they mean for you is yours to judge.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "caption": "From £20 a pair · Free UK delivery on every order · 14-day returns"
+      },
       "blocks": {
-        "sp1": {
-          "type": "spec",
+        "b1": {
+          "type": "link",
           "settings": {
-            "label": "Waterproof layer",
-            "value": "Porelle® membrane"
+            "label": "How it is built",
+            "url": "/#construction"
           }
         },
-        "sp2": {
-          "type": "spec",
+        "b2": {
+          "type": "link",
           "settings": {
-            "label": "Build",
-            "value": "Three layers"
+            "label": "On certification",
+            "url": "#certification"
           }
         },
-        "sp3": {
-          "type": "spec",
+        "b3": {
+          "type": "condition",
           "settings": {
-            "label": "Sizes",
-            "value": "UK 3 to 14"
+            "index": "01",
+            "title": "Waterproof"
           }
         },
-        "sp4": {
-          "type": "spec",
+        "b4": {
+          "type": "condition",
           "settings": {
-            "label": "Examined by",
-            "value": "A UK scholar"
+            "index": "02",
+            "title": "Holds its shape"
+          }
+        },
+        "b5": {
+          "type": "condition",
+          "settings": {
+            "index": "03",
+            "title": "Stays on the foot"
           }
         }
       },
       "block_order": [
-        "sp1",
-        "sp2",
-        "sp3",
-        "sp4"
-      ],
-      "settings": {
-        "color_scheme": "ink",
-        "full_height": false,
-        "anchor_id": "",
-        "eyebrow": "Wudu socks",
-        "heading": "Waterproof socks made\nfor wudu and masah",
-        "body": "<p>Wipe over them during wudu instead of taking them off and washing your feet. Examined by Shaykh Mufti Saiful Islam.</p>",
-        "cta_label": "Buy a pair",
-        "cta_link": "/products/hydrosox-waterproof-socks",
-        "link_label": "How masah works",
-        "offer_tag": "Exclusive offer",
-        "offer_text": "Free UK delivery on every order — even a single pair.",
-        "link_url": "/pages/how-to-make-masah",
-        "image_fallback": "wudu-pulling-on.webp",
-        "image_alt": "Pulling on a pair of white HydroSox while seated, before wudu",
-        "image_aspect": "9 / 8",
-        "image_position": "50% 85%",
-        "line_stagger": 90,
-        "body_delay": 260,
-        "actions_delay": 420
-      }
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
     },
-    "certificate": {
-      "type": "content-columns",
+    "certification": {
+      "type": "content-wudu-certification",
       "settings": {
-        "color_scheme": "paper",
-        "layout": "prose",
-        "mirror": false,
-        "numbered": false,
-        "row_density": "standard",
-        "row_scale": "standard",
-        "wide_head": false,
-        "card_columns": "auto",
-        "divided": false,
-        "outlined": false,
-        "hide_rule": false,
-        "anchor_id": "masah",
-        "eyebrow": "If you’re new to this",
-        "heading": "What masah is",
-        "head_note": "",
-        "link_label": "",
-        "link_url": "",
-        "link2_label": "",
-        "link2_url": "",
-        "lede": "",
-        "lead_first_para": false,
-        "prose": "<p>Masah means wiping over your socks during wudu instead of taking them off and washing your feet. It’s permitted on footwear that meets certain conditions, and scholars have written about those conditions for a very long time.</p><p>In everyday terms, it means you can make wudu at your desk, at the mosque, or at a service station, without finding somewhere to wash your feet and without going back to your prayer in wet socks.</p>",
-        "gallery_aspect": "4 / 5",
-        "footnote": "We make socks. We’re not scholars, and nothing on this page is a ruling. We’ll tell you what the socks are and what the conditions are, so you can decide — or ask someone qualified.",
-        "cta_label": "",
-        "cta_url": "",
-        "media_fallback": "",
-        "media_alt": "",
-        "media_caption": ""
-      }
-    },
-    "conditions": {
-      "type": "content-columns",
+        "anchor": "certification",
+        "eyebrow": "On certification",
+        "heading": "The most important thing on this page, so it comes first."
+      },
       "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "point",
           "settings": {
-            "title": "Water mustn’t get through to your foot",
-            "body": "<p>Cotton socks soak through. Ours have a Porelle® waterproof layer sealed inside them, so water doesn’t reach the skin. It’s the same layer in every pair we make — there’s no separate wudu version.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "title": "No certificate has been issued",
+            "detail": "Not by us, not by anyone else, not yet. A brand cannot award itself one, and we are not going to imply approval we do not have by leaving the question unanswered."
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "point",
           "settings": {
-            "title": "They have to hold their shape",
-            "body": "<p>They need to sit over the foot as a covering rather than collapse flat against it. Ours stand up on their own when you take them off, and there’s a photograph of that below.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "title": "What we can state instead",
+            "detail": "The physical facts: what the membrane is, how the sock is constructed, and how it behaves. Those are checkable. The ruling is not ours to make."
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "point",
           "settings": {
-            "title": "They have to stay on your foot",
-            "body": "<p>Shaped so they stay in place through a normal day rather than working loose and sliding down.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "title": "The ruling this question turns on",
+            "detail": "The JKN Fatawa Department in Bradford published Wiping over Durable Wudhu Socks on 25 April 2018, written by Mufti Abdul Waheed and attested by Shaykh Mufti Saiful Islam. It sets out the criteria commonly stipulated — covering the ankles, staying up without tying, durable enough to walk in, water-impermeable, not torn, and put on after wudhu — and concludes that socks meeting them may be wiped over. It is a ruling about durable wudhu socks as a category. It is not a ruling about HydroSox, and we do not ask you to read it as one."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ],
-      "settings": {
-        "color_scheme": "wash",
-        "layout": "list",
-        "mirror": false,
-        "numbered": true,
-        "row_density": "standard",
-        "row_scale": "large",
-        "wide_head": false,
-        "card_columns": "auto",
-        "divided": false,
-        "outlined": false,
-        "hide_rule": false,
-        "anchor_id": "",
-        "eyebrow": "The conditions",
-        "heading": "What the socks have to do",
-        "head_note": "",
-        "link_label": "",
-        "link_url": "",
-        "link2_label": "",
-        "link2_url": "",
-        "lede": "<p>Scholars set conditions for the footwear you’re allowed to wipe over. Three of them are about the sock itself, and those are the three we can speak to.</p>",
-        "lead_first_para": false,
-        "prose": "",
-        "gallery_aspect": "4 / 5",
-        "footnote": "There’s one more condition, and it’s about you rather than the socks. You put them on after a full wudu, with your feet washed. From your next wudu onwards, you wipe.",
-        "cta_label": "",
-        "cta_url": "",
-        "media_fallback": "wudu-design-sheet.jpg",
-        "media_alt": "HydroSox wudu design sheet: structured construction that holds its shape and stands upright when not worn, durable waterproof materials, and long-term durability.",
-        "media_caption": "A pair of black HydroSox standing upright unworn, holding their shape."
-      }
+        "b1",
+        "b2",
+        "b3"
+      ]
     },
-    "credentials": {
-      "type": "content-columns",
+    "properties": {
+      "type": "content-wudu-properties",
+      "settings": {
+        "eyebrow": "The three properties",
+        "heading": "The three properties, one at a time",
+        "image_fallback": "Design_For_Vudu.jpg",
+        "image_alt": "HydroSox wudu design sheet: structured construction that holds its shape and stands upright when not worn, durable waterproof materials, and long-term durability.",
+        "caption": "A pair of black HydroSox standing upright unworn, holding their shape."
+      },
       "blocks": {
-        "sc1": {
-          "type": "item",
+        "b1": {
+          "type": "property",
           "settings": {
-            "title": "<a href=\"https://www.jkn.org.uk/about-us/\" rel=\"noopener\">Shaykh Mufti Saiful Islam</a>",
-            "body": "<p>Founder and Principal of the JKN Institute in Bradford, where he also heads the fatwa service.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "index": "01",
+            "title": "Waterproof",
+            "detail": "A licensed Porelle® membrane sealed between two knitted layers. Water does not pass through it. This is the same membrane in every HydroSox pair, not a separate wudu version."
+          }
+        },
+        "b2": {
+          "type": "property",
+          "settings": {
+            "index": "02",
+            "title": "Holds its shape",
+            "detail": "Structured so it stays a covering over the foot rather than collapsing flat against it. It stands upright when it is not being worn, and you can see that in the photographs on this page."
+          }
+        },
+        "b3": {
+          "type": "property",
+          "settings": {
+            "index": "03",
+            "title": "Stays on the foot",
+            "detail": "A close, shaped fit that stays in place through normal wear, rather than working loose over a day."
           }
         }
       },
       "block_order": [
-        "sc1"
-      ],
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "difference": {
+      "type": "content-wudu-difference",
       "settings": {
-        "color_scheme": "paper",
-        "layout": "split",
-        "mirror": false,
-        "numbered": false,
-        "row_density": "standard",
-        "row_scale": "standard",
-        "wide_head": true,
-        "card_columns": "auto",
-        "divided": false,
-        "outlined": false,
-        "hide_rule": false,
-        "anchor_id": "",
-        "eyebrow": "Examined by",
-        "heading": "Who has looked at them",
-        "head_note": "<p>The differentiator is the named membrane. Everything else in this category tends to be asserted rather than evidenced.</p>",
-        "link_label": "",
-        "link_url": "",
-        "link2_label": "",
-        "link2_url": "",
-        "lede": "<p>We didn’t want to make a religious claim about our own socks, so we asked people qualified to look at them.</p>",
-        "lead_first_para": false,
-        "prose": "",
-        "gallery_aspect": "4 / 5",
-        "footnote": "There’s no certificate, because no organisation issues certificates for socks. What we have is a qualified scholar who examined them. If you follow a different school or a different scholar, ask them. We’d rather you were sure than take our word for it.",
-        "cta_label": "",
-        "cta_url": "",
-        "media_fallback": "",
-        "media_alt": "",
-        "media_caption": ""
-      }
+        "eyebrow": "The difference",
+        "heading": "Why this pair rather than another",
+        "standfirst": "The differentiator is the named membrane. Everything else in this category tends to be asserted rather than evidenced."
+      },
+      "blocks": {
+        "b1": {
+          "type": "row",
+          "settings": {
+            "title": "The membrane is named and licensed",
+            "detail": "Porelle® is a third-party laminate. You can look it up, and someone other than us stands behind it. Compare that with an unnamed waterproof layer."
+          }
+        },
+        "b2": {
+          "type": "row",
+          "settings": {
+            "title": "Three layers, each specified",
+            "detail": "Lining, membrane, wear face. The construction page sets out what each one is for."
+          }
+        },
+        "b3": {
+          "type": "row",
+          "settings": {
+            "title": "PFOA free, stated",
+            "detail": "Printed because it is true, not because it tests well."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
     },
     "everyday": {
-      "type": "content-columns",
+      "type": "content-wudu-everyday",
+      "settings": {
+        "eyebrow": "Every day",
+        "heading": "Wudu at work, five times a day.",
+        "standfirst": "Hajj is a few weeks. The reason most people buy waterproof wudhu socks is the other fifty-one weeks.",
+        "link_label": "How masah is performed",
+        "link_url": "/pages/how-to-make-masah"
+      },
       "blocks": {
-        "e1": {
+        "b1": {
           "type": "item",
           "settings": {
-            "title": "Wudu at work",
-            "body": "<p>Washing your feet in a basin built for hands is awkward, cold and slow — and then you sit in damp socks for the rest of the afternoon.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "title": "The washroom that was not designed for it",
+            "detail": "Washing your feet in a shared sink at work is awkward, cold and slow, and you go back to your desk in wet socks. This is the problem the sock exists for."
           }
         },
-        "e2": {
+        "b2": {
           "type": "item",
           "settings": {
-            "title": "Ten minutes back, several times a day",
-            "body": "<p>Not usually the reason people buy the first pair. Often the reason they come back for a second.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "title": "Ten minutes back, three times a day",
+            "detail": "The time is not the headline reason people buy, but it is the reason they buy a second pair."
           }
         },
-        "e3": {
+        "b3": {
           "type": "item",
           "settings": {
-            "title": "Everywhere that isn’t a mosque",
-            "body": "<p>Airports, building sites, university prayer rooms, car parks in February. Wudu rarely happens somewhere designed for it.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "title": "Winter, travel, and everywhere in between",
+            "detail": "Service stations, airports, sites, university prayer rooms. The places wudu actually happens are rarely the places designed for it."
           }
         }
       },
       "block_order": [
-        "e1",
-        "e2",
-        "e3"
-      ],
-      "settings": {
-        "color_scheme": "ink",
-        "layout": "band",
-        "mirror": false,
-        "numbered": false,
-        "row_density": "standard",
-        "row_scale": "standard",
-        "wide_head": false,
-        "card_columns": "auto",
-        "divided": false,
-        "outlined": false,
-        "hide_rule": false,
-        "anchor_id": "every-day",
-        "eyebrow": "Every day",
-        "heading": "Why people buy them",
-        "head_note": "",
-        "link_label": "How masah is done, step by step",
-        "link_url": "/pages/how-to-make-masah",
-        "link2_label": "",
-        "link2_url": "",
-        "lede": "<p>Hajj comes round once. Most people buy these for the other fifty-one weeks of the year.</p>",
-        "lead_first_para": false,
-        "prose": "",
-        "gallery_aspect": "4 / 5",
-        "footnote": "",
-        "cta_label": "",
-        "cta_url": "",
-        "media_fallback": "",
-        "media_alt": "",
-        "media_caption": ""
-      }
+        "b1",
+        "b2",
+        "b3"
+      ]
     },
     "travel": {
-      "type": "content-columns",
+      "type": "content-wudu-travel",
+      "settings": {
+        "eyebrow": "Travel",
+        "heading": "Hajj, Umrah and travel",
+        "preset_label": "Travelling for Umrah? Take three pairs",
+        "preset_qty": 3,
+        "preset_target": "#buy"
+      },
       "blocks": {
-        "tv1": {
+        "b1": {
           "type": "item",
           "settings": {
-            "title": "Long days, shared facilities",
-            "body": "<p>Pilgrimage means long days, busy washrooms and nowhere to dry anything properly. A pair that keeps water out and dries overnight is worth the space in the bag.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "title": "Long days away from home",
+            "detail": "Pilgrimage travel means long days, shared ablution facilities and little chance to dry anything properly. A pair that keeps water out and can be washed cool and air-dried overnight is doing useful work."
           }
         },
-        "tv2": {
+        "b2": {
           "type": "item",
           "settings": {
-            "title": "Take more than one pair",
-            "body": "<p>Most people travelling take two or three. They wash cool and air dry, which is slower than a tumble dryer, so one pair won’t keep up.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
+            "title": "Multiples, not singles",
+            "detail": "Most people buying for travel buy more than one pair. The quantity ladder on this page prices that rather than treating it as a bulk request."
           }
         }
       },
       "block_order": [
-        "tv1",
-        "tv2"
-      ],
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "band",
-        "mirror": false,
-        "numbered": false,
-        "row_density": "standard",
-        "row_scale": "standard",
-        "wide_head": false,
-        "card_columns": "auto",
-        "divided": false,
-        "outlined": false,
-        "hide_rule": false,
-        "anchor_id": "",
-        "eyebrow": "Travelling",
-        "heading": "Hajj, Umrah and travel",
-        "head_note": "",
-        "link_label": "",
-        "link_url": "",
-        "link2_label": "",
-        "link2_url": "",
-        "lede": "",
-        "lead_first_para": false,
-        "prose": "",
-        "gallery_aspect": "4 / 5",
-        "footnote": "",
-        "cta_label": "",
-        "cta_url": "",
-        "media_fallback": "",
-        "media_alt": "",
-        "media_caption": ""
-      }
+        "b1",
+        "b2"
+      ]
     },
     "buy": {
-      "type": "buy-widget",
+      "type": "buy-block",
+      "settings": {
+        "product": "hydrosox-waterproof-socks",
+        "colour_option_name": "Colour",
+        "size_option_name": "Size",
+        "anchor": "buy",
+        "eyebrow": "Order",
+        "heading": "Choose your colour and size",
+        "standfirst": "One price, whichever page you came in on.",
+        "default_colour": "White",
+        "default_quantity": 2,
+        "note": "Most people buy two: one on, one drying.",
+        "cta_label": "Preorder",
+        "shipping": "Shipping: As soon as possible",
+        "image_fallback": "product-putting-on.webp",
+        "image_alt": "Someone seated on a stool pulling on a pair of white HydroSox crew socks, trouser cuffs pushed up.",
+        "guide_label": "Size guide",
+        "guide_heading": "Size guide",
+        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
+        "guide_how": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark.",
+        "guide_between": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane.",
+        "guide_link_label": "The full sizing and fit guide",
+        "guide_link_url": "/pages/size-guide"
+      },
       "blocks": {
-        "c1": {
+        "b1": {
           "type": "colour",
           "settings": {
             "value": "Black",
-            "colour_one": "#111111",
-            "colour_two": ""
+            "swatch": "#111111",
+            "accent": "#111111"
           }
         },
-        "c2": {
+        "b2": {
           "type": "colour",
           "settings": {
             "value": "Black / Grey",
-            "colour_one": "#111111",
-            "colour_two": "#8b9096"
+            "swatch": "#111111",
+            "accent": "#9aa1a8"
           }
         },
-        "c3": {
+        "b3": {
           "type": "colour",
           "settings": {
             "value": "Black / Navy",
-            "colour_one": "#111111",
-            "colour_two": "#1f3160"
+            "swatch": "#111111",
+            "accent": "#1e3a72"
           }
         },
-        "c4": {
+        "b4": {
           "type": "colour",
           "settings": {
             "value": "White",
-            "colour_one": "#f4f6f8",
-            "colour_two": ""
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea"
           }
         },
-        "z1": {
+        "b5": {
           "type": "size",
           "settings": {
             "value": "S",
-            "sublabel": "UK 3-5"
+            "sublabel": "UK 3-5",
+            "foot": "22.0 - 24.0 cm"
           }
         },
-        "z2": {
+        "b6": {
           "type": "size",
           "settings": {
             "value": "M",
-            "sublabel": "UK 6-8"
+            "sublabel": "UK 6-8",
+            "foot": "24.5 - 26.5 cm"
           }
         },
-        "z3": {
+        "b7": {
           "type": "size",
           "settings": {
             "value": "L",
-            "sublabel": "UK 9-11"
+            "sublabel": "UK 9-11",
+            "foot": "27.0 - 29.0 cm"
           }
         },
-        "z4": {
+        "b8": {
           "type": "size",
           "settings": {
             "value": "XL",
-            "sublabel": "UK 12-14"
+            "sublabel": "UK 12-14",
+            "foot": "29.5 - 32.0 cm"
           }
         },
-        "t1": {
+        "b9": {
           "type": "tier",
           "settings": {
             "label": "Single pair",
             "quantity": 1,
-            "discount_pence": 0
+            "discount_pence": 0,
+            "badge": ""
           }
         },
-        "t2": {
+        "b10": {
           "type": "tier",
           "settings": {
             "label": "Two pairs",
             "quantity": 2,
-            "discount_pence": 301
+            "discount_pence": 301,
+            "badge": "Most popular"
           }
         },
-        "t3": {
+        "b11": {
           "type": "tier",
           "settings": {
             "label": "Three pairs",
             "quantity": 3,
-            "discount_pence": 701
+            "discount_pence": 701,
+            "badge": ""
           }
         },
-        "t4": {
+        "b12": {
           "type": "tier",
           "settings": {
             "label": "Four pairs",
             "quantity": 4,
-            "discount_pence": 1201
+            "discount_pence": 1201,
+            "badge": ""
           }
         },
-        "t5": {
+        "b13": {
           "type": "tier",
           "settings": {
             "label": "Five pairs",
             "quantity": 5,
-            "discount_pence": 2001
+            "discount_pence": 2001,
+            "badge": "Best value"
           }
         },
-        "r1": {
-          "type": "trust",
+        "b14": {
+          "type": "detail",
           "settings": {
             "label": "Delivery",
-            "value": "Free UK delivery on every order — single pairs included, as an exclusive offer"
+            "text": "Free UK delivery on every order"
           }
         },
-        "r2": {
-          "type": "trust",
+        "b15": {
+          "type": "detail",
           "settings": {
-            "label": "Dispatch",
-            "value": "UK company, UK warehouse"
+            "label": "Sent from",
+            "text": "Our UK warehouse"
           }
         },
-        "r3": {
-          "type": "trust",
+        "b16": {
+          "type": "detail",
           "settings": {
-            "label": "Checkout",
-            "value": "Guest — no account required"
+            "label": "Returns",
+            "text": "14 days · free if faulty"
           }
         },
-        "r4": {
-          "type": "trust",
+        "b17": {
+          "type": "detail",
           "settings": {
-            "label": "Payment",
-            "value": "Visa · Mastercard · American Express · Apple Pay · Google Pay · Shop Pay"
+            "label": "Pay with",
+            "text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
           }
         },
-        "l1": {
+        "b18": {
           "type": "link",
           "settings": {
             "label": "Full product details",
-            "link": "",
-            "use_product_url": true
+            "url": "/products/hydrosox-waterproof-socks"
           }
         },
-        "l2": {
+        "b19": {
           "type": "link",
           "settings": {
             "label": "How it is built",
-            "link": "/#construction",
-            "use_product_url": false
+            "url": "/#construction"
           }
         },
-        "l3": {
+        "b20": {
           "type": "link",
           "settings": {
             "label": "Delivery and sizing",
-            "link": "/#faq",
-            "use_product_url": false
-          }
-        },
-        "g1": {
-          "type": "guide_row",
-          "settings": {
-            "size": "S",
-            "foot_length": "22.0 - 24.0 cm",
-            "uk_shoe": "UK 3-5"
-          }
-        },
-        "g2": {
-          "type": "guide_row",
-          "settings": {
-            "size": "M",
-            "foot_length": "24.5 - 26.5 cm",
-            "uk_shoe": "UK 6-8"
-          }
-        },
-        "g3": {
-          "type": "guide_row",
-          "settings": {
-            "size": "L",
-            "foot_length": "27.0 - 29.0 cm",
-            "uk_shoe": "UK 9-11"
-          }
-        },
-        "g4": {
-          "type": "guide_row",
-          "settings": {
-            "size": "XL",
-            "foot_length": "29.5 - 32.0 cm",
-            "uk_shoe": "UK 12-14"
-          }
-        },
-        "n1": {
-          "type": "guide_note",
-          "settings": {
-            "label": "How to measure",
-            "body": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark."
-          }
-        },
-        "n2": {
-          "type": "guide_note",
-          "settings": {
-            "label": "Between two sizes",
-            "body": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
+            "url": "#wudu-faq"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "z1",
-        "z2",
-        "z3",
-        "z4",
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "l1",
-        "l2",
-        "l3",
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "n1",
-        "n2"
-      ],
-      "settings": {
-        "product": "hydrosox-waterproof-socks",
-        "color_scheme": "paper",
-        "anchor_id": "buy",
-        "eyebrow": "Order",
-        "heading": "Choose your colour and size",
-        "lede": "<p>Praying five times a day means washing them often. Most people here keep three pairs so there’s always a dry one, which is why three is already selected.</p>",
-        "image_alt": "The four HydroSox colourways side by side: black with grey, white, black with navy and black.",
-        "colour_option_name": "Colour",
-        "size_option_name": "Size",
-        "delivery_charge_pence": 499,
-        "delivery_label": "delivery",
-        "total_label": "total",
-        "quantity_label": "Quantity",
-        "ladder_note": "",
-        "default_quantity": 3,
-        "offer_label": "Exclusive offer — free UK delivery on a single pair",
-        "recommend_label": "Recommended — best value",
-        "add_label": "Add to cart",
-        "save_label": "Save",
-        "per_unit_label": "per pair",
-        "empty_help": "Choose a product for this section in the theme editor.",
-        "guide_label": "Size guide",
-        "guide_heading": "Size guide",
-        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
-        "guide_col_size": "Size",
-        "guide_col_length": "Foot length",
-        "guide_col_shoe": "UK shoe",
-        "guide_link_label": "The full sizing and fit guide",
-        "guide_link_url": "/pages/size-guide",
-        "guide_close_label": "Close"
-      }
-    },
-    "reviews": {
-      "type": "review-module",
-      "settings": {
-        "layout": "strip",
-        "color_scheme": "wash",
-        "pace": "tight",
-        "anchor_id": "",
-        "eyebrow": "Reviews",
-        "heading": "",
-        "lede": "",
-        "show_aggregate": true,
-        "rating_max": "5",
-        "aggregate_link_label": "Read every review",
-        "aggregate_link_url": "/pages/reviews",
-        "show_filters": false,
-        "filter_label": "Filter reviews",
-        "emit_schema": false,
-        "schema_product_name": "Waterproof Socks"
-      }
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20"
+      ]
     },
     "faq": {
       "type": "faq-accordion",
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "What are wudu socks?",
-            "answer": "<p>Waterproof socks made so you can wipe over them during wudu instead of washing your feet. They need to keep water out, hold their shape and stay on the foot — those are the conditions scholars set for the footwear itself.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "Are these certified for wudu?",
-            "answer": "<p>No, and no sock is — there’s no organisation that issues certificates for this. What we have is a UK scholar who examined the socks.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Do I still have to wash my feet?",
-            "answer": "<p>You wash them as part of a full wudu before the socks go on. From your next wudu onwards, you wipe over them instead. The masah page sets it out step by step.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "How long can I keep wiping for?",
-            "answer": "<p>Scholars give twenty-four hours if you’re at home and seventy-two if you’re travelling. The clock starts at your first wipe after wudu breaks, not when you put the socks on. That’s the part most people have slightly wrong.</p>"
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "What’s different about these and your other socks?",
-            "answer": "<p>Nothing in the waterproof layer — it’s the same in every pair. What matters for masah is that the sock holds its shape rather than collapsing onto the foot, and that’s built into how it’s knitted.</p>"
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "Are these the same as leather socks or khuffs?",
-            "answer": "<p>Not the same material. Khuffs are the leather footwear the classical rulings were written about. These are a modern waterproof version aimed at the same three properties. Whether that counts as equivalent is a question for scholars, and the masah page explains how it’s discussed.</p>"
-          }
-        },
-        "q7": {
-          "type": "question",
-          "settings": {
-            "question": "Can women wear them?",
-            "answer": "<p>Yes. They’re unisex and start at UK 3. Go by your foot length rather than the men’s or women’s size you’re used to.</p>"
-          }
-        },
-        "q8": {
-          "type": "question",
-          "settings": {
-            "question": "Will washing them ruin them?",
-            "answer": "<p>Cool wash, inside out, no fabric softener, then air dry away from the radiator. Heat and softener are what finish off a waterproof layer, not wearing them.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6",
-        "q7",
-        "q8"
-      ],
       "settings": {
         "color_scheme": "paper",
-        "anchor_id": "faq",
+        "anchor_id": "wudu-faq",
         "source": "blocks",
-        "article_empty_note": "This blog post has no questions yet, so this section is hidden on the live site. Add them on the post under Metafields → FAQs, or as a \"Frequently asked questions\" heading 2 in the post with one heading 3 per question.",
         "one_at_a_time": false,
         "emit_schema": true,
         "eyebrow": "Questions",
         "heading": "The things people ask before they buy.",
-        "lede": "<p>Answered with the same facts as the rest of this page. If one of them contradicts something above, the answer above is the one that is wrong.</p>",
+        "lede": "<p>Answered with the same facts as the rest of this page. Where a question is one of jurisprudence rather than of construction, the answer says so instead of guessing.</p>",
         "help_prefix": "Something not here?",
         "help_label": "Phone or email us",
         "help_link": "/#about",
-        "cta_label": "Buy a pair",
-        "cta_link": "/products/hydrosox-waterproof-socks",
-        "cta_note": "Two decisions and a quantity. No account needed."
-      }
-    },
-    "scholarly": {
-      "type": "company-details",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "cta_note": ""
+      },
       "blocks": {
-        "d1": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "What are wudhu socks?",
+            "answer": "<p>Socks worn so that wudu can be renewed by wiping over them — masah — rather than washing the feet each time. The practice has conditions attached, and those conditions concern the covering itself: whether it keeps water out, whether it holds its shape, whether it stays on the foot. Whether a particular sock satisfies them is a question for a scholar, not for a manufacturer.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Are HydroSox certified for wudu?",
+            "answer": "<p>No. No certificate has been issued to us by any institution, and we are not going to imply one by leaving the question open. What we publish instead is what the sock is made of and how it behaves, so that you — or someone you trust — can judge it. If a certifying body ever names HydroSox, the document and its conditions will be published here in full.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between these and ordinary waterproof socks?",
+            "answer": "<p>In the build, none. Same Porelle® membrane, same three-layer construction, same standard, same price. There is no separate wudu version and no premium for one. What differs is only which of the sock's properties this page puts first.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Are these the same as leather socks or khuffs?",
+            "answer": "<p>No. Khuffs are leather footwear and the discussion around them has its own long history. This is a knitted sock with a waterproof membrane sealed inside it. We will describe exactly what it is; we do not claim it occupies the same category, and that comparison is one for a scholar rather than for us.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "Can women wear these?",
+            "answer": "<p>Yes. Sizing is unisex and runs in bands from UK 3 to UK 14, so it is a question of foot length rather than of who is wearing them.</p>"
+          }
+        },
+        "b6": {
+          "type": "question",
+          "settings": {
+            "question": "How many pairs do I need for daily use?",
+            "answer": "<p>Two is the honest minimum — one on, one drying. People wearing them every day tend to settle on three or four, which is less about the socks than about never being caught without a dry pair on a work morning.</p>"
+          }
+        },
+        "b7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wash them without damaging the waterproofing?",
+            "answer": "<p>Yes — a cool machine wash. No fabric conditioner and no tumble dryer: conditioner coats a membrane and heat degrades one. That is the whole routine.</p>"
+          }
+        },
+        "b8": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I read about the masah conditions themselves?",
+            "answer": "<p>Not here, and that is deliberate. The conditions are a matter of jurisprudence and we make socks — writing them up would put our summary between you and your own source. Ask someone qualified. If you need a physical detail about the sock in order to weigh their answer, ask us and we will tell you exactly what it is.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ]
+    },
+    "ask": {
+      "type": "content-wudu-ask",
+      "settings": {
+        "eyebrow": "Scholarly questions",
+        "heading": "Ask about the construction, and we will answer factually.",
+        "body": "If you need a specific detail about how the sock is made in order to reach your own judgement, ask. We will tell you what it is made of and how it behaves. We will not offer a ruling on your behalf.",
+        "whatsapp_label": "Ask on WhatsApp",
+        "whatsapp_text": "I have a question about wudu socks"
+      },
+      "blocks": {
+        "b1": {
           "type": "row",
           "settings": {
             "label": "Company",
             "kind": "text",
-            "value": "HydroSox, UK registered"
+            "value": "HydroSox is a UK registered company. All prices in GBP and include VAT."
           }
         },
-        "d2": {
+        "b2": {
           "type": "row",
           "settings": {
             "label": "Registered address",
@@ -782,7 +557,7 @@
             "value": ""
           }
         },
-        "d3": {
+        "b3": {
           "type": "row",
           "settings": {
             "label": "Phone",
@@ -790,15 +565,7 @@
             "value": ""
           }
         },
-        "wa": {
-          "type": "row",
-          "settings": {
-            "label": "WhatsApp",
-            "kind": "whatsapp",
-            "value": "+44 7441 396244"
-          }
-        },
-        "d4": {
+        "b4": {
           "type": "row",
           "settings": {
             "label": "Email",
@@ -808,53 +575,37 @@
         }
       },
       "block_order": [
-        "d1",
-        "d2",
-        "d3",
-        "wa",
-        "d4"
-      ],
-      "settings": {
-        "color_scheme": "blue",
-        "centre_head": true,
-        "email_cta": true,
-        "anchor_id": "about",
-        "emit_schema": false,
-        "eyebrow": "Ask us",
-        "heading": "Ask us anything about how they’re made",
-        "lede": "<p>If you need a specific detail to make up your own mind, or your imam does, ask us. We’ll tell you what’s in them and how they behave. We won’t tell you whether your wudu is valid, because that isn’t ours to say.</p>",
-        "link_label": "",
-        "link_url": ""
-      }
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
     },
     "close": {
-      "type": "closing-cta",
+      "type": "content-close",
       "settings": {
-        "color_scheme": "ink",
-        "show_rule": false,
-        "anchor_id": "",
+        "scale": "large",
         "eyebrow": "Whichever reason brought you here",
         "heading": "The same sock, at the same price.",
-        "body": "<p>One product, one page, one price that does not change depending on how you found us.</p>",
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "alt_label": "How to make masah",
-        "alt_url": "/pages/how-to-make-masah"
+        "body": "One product, one page, one price that does not change depending on how you found us.",
+        "primary_label": "Buy a pair — £20",
+        "primary_link": "#buy",
+        "secondary_label": "Full product details",
+        "secondary_link": "/products/hydrosox-waterproof-socks",
+        "caption": ""
       }
     }
   },
   "order": [
-    "crumb",
     "hero",
-    "certificate",
-    "conditions",
-    "credentials",
+    "certification",
+    "properties",
+    "difference",
     "everyday",
     "travel",
     "buy",
-    "reviews",
     "faq",
-    "scholarly",
+    "ask",
     "close"
   ]
 }

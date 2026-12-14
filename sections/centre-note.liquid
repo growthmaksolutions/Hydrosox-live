@@ -1,98 +1,116 @@
 {%- comment -%}
-  Centre note — a single centred statement.
+  Centre note — a single centred statement. Redesign <Statement/>
+  (content/sections.tsx): eyebrow, heading, body in the ground's body tone,
+  an optional caption note, actions underneath. Blue-wash panel by default.
 
   Used where a page has to say one plain thing without a list or an image
-  competing with it: the limits band on an activity page, a scope caveat, a
-  short policy statement.
+  competing with it: a scope caveat, a short policy statement, a pointer to
+  the nearest answered page.
 {%- endcomment -%}
-
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign pace = section.settings.pace | default: 'base'
+  if scheme == 'ink'
+    assign body_tone = 'text-paper-70'
+    assign lead_tone = '[&>p:first-child]:text-paper'
+    assign faint_tone = 'text-paper-70'
+  else
+    assign body_tone = 'text-grey'
+    assign lead_tone = '[&>p:first-child]:text-ink'
+    assign faint_tone = 'text-grey'
+  endif
+  if scheme == 'ink'
+    assign eyebrow_class = 'mb-3 text-blue'
+  else
+    assign eyebrow_class = 'mb-3 text-blue-deep'
+  endif
+  if scheme == 'wash' or scheme == 'blue'
+    assign alt_variant = 'outline'
+  else
+    assign alt_variant = 'secondary'
+  endif
+  # A page that opens with this section owns the h1; one used as a band inside
+  # a longer page stays an h2.
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  case section.settings.heading_size
+    when 'h1'
+      assign heading_class = 'type-h1'
+    when 'h2'
+      assign heading_class = 'type-h2'
+    else
+      assign heading_class = 'type-h3'
+  endcase
+-%}
 <section
-  class="hs-note hs-scheme-{{ section.settings.color_scheme }}{% if section.settings.hide_rule %} hs-no-rule{% else %} hs-border-b{% endif %} hs-anchor"
-  {% if section.settings.anchor_id != blank %}
-    id="{{ section.settings.anchor_id }}"
-  {% endif %}
+  class="{% render 'scheme', scheme: scheme, part: 'panel' %}{% if section.settings.anchor_id != blank %} scroll-mt-28{% endif %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
   {{ section.shopify_attributes }}
 >
-  <div class="hs-shell hs-pace-{{ section.settings.pace | default: 'base' }}">
-    <div class="hs-note__inner" style="--hs-note-max: {{ section.settings.max_width }}rem;">
-      {% render 'hs-eyebrow',
+  <div class="shell {% case pace %}{% when 'tight' %}pace-tight{% when 'loose' %}pace-loose{% else %}pace-base{% endcase %}">
+    <div class="mx-auto text-center" style="max-width: {{ section.settings.max_width | default: 46 }}rem;">
+      {% render 'eyebrow-label',
         eyebrow: section.settings.eyebrow,
-        heading: section.settings.heading
+        heading: section.settings.heading,
+        class: eyebrow_class
       %}
       {%- if section.settings.heading != blank -%}
-        {%- liquid
-          # A page that opens with this section owns the h1; one used as a band
-          # inside a longer page stays an h2.
-          assign heading_tag = section.settings.heading_tag | default: 'h2'
-          assign heading_size = section.settings.heading_size | default: 'h3'
-        -%}
-        <{{ heading_tag }} class="hs-{{ heading_size }} hs-note__heading hs-balance">
+        <{{ heading_tag }} class="{{ heading_class }} text-balance">
           {{- section.settings.heading -}}
         </{{ heading_tag }}>
       {%- endif -%}
       {%- if section.settings.body != blank -%}
         {%- comment -%}
-          `lead_first_para` sets the opening paragraph a step larger, so a
-          definition reads as a definition rather than as the first line of body
-          copy. Used where the first paragraph is written to stand on its own —
-          both a featured snippet and an LLM lift the opening paragraph, and the
-          type size is the cheapest way to signal that it is self-contained.
+          `lead_first_para` sets the opening paragraph a step larger and in the
+          ground's full-strength colour, so a definition reads as a definition
+          rather than as the first line of body copy — both a featured snippet
+          and an LLM lift the opening paragraph.
         {%- endcomment -%}
-        <div
-          class="hs-body hs-note__body hs-measure-58 hs-pretty hs-muted{% if section.settings.lead_first_para %} hs-note__body--lead{% endif %}"
-        >
+        <div class="rte type-body mx-auto mt-6 max-w-[58ch] text-pretty {{ body_tone }}{% if section.settings.lead_first_para %} [&>p:first-child]:text-[length:var(--type-hero-body)] {{ lead_tone }}{% endif %}">
           {{ section.settings.body }}
         </div>
       {%- endif -%}
       {%- if section.settings.footnote != blank -%}
         {%- comment -%}
-          Body size, not caption. A single paragraph set smaller than the one
-          above it reads as a mistake rather than as an aside — the client's
-          call on the technology page, where the footnote is a full sentence of
-          real information. The aside quality now comes from the lighter colour
-          alone, which is enough.
+          Body size, not caption: the client's call on the technology page,
+          where the footnote is a full sentence of real information.
         {%- endcomment -%}
-        <div class="hs-body hs-note__footnote hs-measure-52 hs-pretty hs-faint">
+        <div class="rte type-body mx-auto mt-6 max-w-[52ch] text-pretty {{ faint_tone }}">
           {{ section.settings.footnote }}
         </div>
       {%- endif -%}
+
       {%- comment -%}
         A pointer to the nearest thing that *is* answered, so a page that is
         still being written still gives the reader somewhere to go.
       {%- endcomment -%}
       {%- if section.settings.pointer_link_label != blank -%}
-        <div class="hs-note__pointer">
+        <div class="mt-9">
           {%- if section.settings.pointer_label != blank -%}
-            <p class="hs-eyebrow hs-muted">{{ section.settings.pointer_label }}</p>
+            <p class="eyebrow {% if scheme == 'ink' %}text-paper-70{% else %}text-grey{% endif %}">{{ section.settings.pointer_label }}</p>
           {%- endif -%}
-          <a class="hs-tap hs-h4 hs-note__pointer-link" href="{{ section.settings.pointer_url | default: '#' }}">
+          <a
+            href="{{ section.settings.pointer_url | default: routes.root_url }}"
+            class="tap type-h4 mt-2 inline-flex items-center gap-2 transition-colors duration-160 ease-out {% if scheme == 'ink' %}text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue{% else %}text-blue-deep [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue{% endif %}"
+          >
             {{- section.settings.pointer_link_label -}}
-            {% render 'hs-icon', icon: 'arrow-right', size: 18, class: 'hs-note__pointer-icon' %}
+            {% render 'icon', name: 'arrow-right', class: 'size-5 shrink-0' %}
           </a>
         </div>
       {%- endif -%}
 
       {%- if section.settings.cta_label != blank or section.settings.link_label != blank -%}
-        <div class="hs-note__actions">
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
           {%- if section.settings.cta_label != blank -%}
-            {% render 'hs-button',
-              label: section.settings.cta_label,
-              href: section.settings.cta_url,
-              style: 'primary'
-            %}
+            <a href="{{ section.settings.cta_url | default: routes.all_products_collection_url }}" class="{% render 'btn', size: 'lg' %}">{{ section.settings.cta_label }}</a>
           {%- endif -%}
           {%- if section.settings.link_label != blank -%}
-            {% render 'hs-button',
-              label: section.settings.link_label,
-              href: section.settings.link_url,
-              style: 'outline'
-            %}
+            <a href="{{ section.settings.link_url | default: routes.root_url }}" class="{% render 'btn', variant: alt_variant, size: 'lg' %}">{{ section.settings.link_label }}</a>
           {%- endif -%}
         </div>
       {%- endif -%}
 
       {%- if section.settings.tail_note != blank -%}
-        <div class="hs-caption hs-note__tail hs-pretty hs-faint">
+        <div class="rte type-caption mx-auto mt-8 max-w-[54ch] font-normal text-pretty {{ faint_tone }}">
           {{ section.settings.tail_note }}
         </div>
       {%- endif -%}

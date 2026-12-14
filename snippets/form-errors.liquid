@@ -1,0 +1,9 @@
+{%- comment -%}
+  Platform form errors, announced. Render inside a {% form %} block:
+  {% render 'form-errors', form: form %}
+{%- endcomment -%}
+{%- if form.errors -%}
+  <div role="alert" class="rte type-small-body rounded-inner bg-paper px-4 py-3 font-medium text-blue-deep ring-1 ring-blue/30">
+    {{ form.errors | default_errors }}
+  </div>
+{%- endif -%}

@@ -1,65 +1,54 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
-/* Composed by scripts/build-sitemap-templates.py from the sitemap.
-   Re-run that script rather than hand-editing this file; section
-   content itself is editable in the Shopify theme editor. */
 {
   "sections": {
-    "hero": {
-      "type": "page-hero",
+    "breadcrumb": {
+      "type": "breadcrumb",
       "settings": {
-        "color_scheme": "ink",
-        "min_height": 36,
-        "eyebrow": "Cycling & commuting",
-        "heading": "Waterproof socks for cycling and commuting",
-        "lede": "<p>On a wet road the water comes up, not down. Overshoes are sealed everywhere except the ankle, which is exactly where it arrives.</p>",
-        "image_fallback": "activity-cycling-and-commuting.webp",
-        "image_alt": "Cycling & Commuting in HydroSox waterproof socks",
-        "focal_point": "50% 58%",
-        "scrim_vertical": 70,
-        "scrim_horizontal": 55,
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "link_label": "How they work",
-        "link_url": "/pages/technology"
+        "color_scheme": "paper",
+        "home_label": "Home",
+        "parent_label": "HydroSox Waterproof Socks",
+        "parent_url": "/products/hydrosox-waterproof-socks",
+        "current_label": "Cycling & Commuting",
+        "aria_label": "Breadcrumb"
       }
     },
-    "specs": {
-      "type": "spec-strip",
+    "hero": {
+      "type": "activity-hero",
       "settings": {
-        "color_scheme": "ink",
-        "hidden_heading": "Product facts"
+        "index": "04",
+        "eyebrow": "Shop by use",
+        "heading": "The water comes off the road, not the sky.",
+        "lede": "Overshoes seal everywhere except the one place the water actually arrives, and there is nowhere at the office to dry a cycling shoe before the ride home.",
+        "image_fallback": "activity-cycling-and-commuting.webp",
+        "image_alt": "Close on a cyclist mid-pedal on a city road in white HydroSox crew socks and black cycling shoes, glass buildings behind.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "See how it is built",
+        "secondary_link": "/#construction",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns"
       },
       "blocks": {
-        "f1": {
+        "spec_01": {
           "type": "spec",
           "settings": {
             "label": "Waterproof layer",
             "value": "Porelle® membrane"
           }
         },
-        "f2": {
+        "spec_02": {
           "type": "spec",
           "settings": {
             "label": "Build",
             "value": "Three layers"
           }
         },
-        "f3": {
+        "spec_03": {
           "type": "spec",
           "settings": {
             "label": "Sizes",
             "value": "UK 3 to 14"
           }
         },
-        "f4": {
+        "spec_04": {
           "type": "spec",
           "settings": {
             "label": "Price",
@@ -68,629 +57,444 @@
         }
       },
       "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
+        "spec_01",
+        "spec_02",
+        "spec_03",
+        "spec_04"
       ]
     },
-    "siblings": {
-      "type": "link-cards",
+    "problem": {
+      "type": "activity-cards",
       "settings": {
-        "color_scheme": "paper",
-        "columns": 2,
-        "eyebrow": "Not your problem?",
-        "heading": "Same sock, different day."
+        "layout": "problem",
+        "eyebrow": "The problem",
+        "heading": "Two rides, one pair of shoes.",
+        "body": "A wet commute is not one event. It is a wet ride in, eight hours of a shoe not drying under a desk, and a wet ride home in the same kit."
       },
       "blocks": {
-        "s3": {
-          "type": "card",
+        "point_01": {
+          "type": "point",
           "settings": {
-            "title": "All Day in Boots",
-            "body": "Boots that keep the rain out and then seal the sweat in.",
-            "link": "/pages/all-day-in-boots"
+            "title": "Spray travels upward",
+            "detail": "Most of what soaks a rider comes off the front wheel and the road surface, aimed straight at the ankle and the shoe opening."
           }
         },
-        "sib-hiking-and-walking": {
-          "type": "card",
+        "point_02": {
+          "type": "point",
           "settings": {
-            "title": "Hiking & Walking",
-            "link": "/pages/hiking-and-walking",
-            "body": "Boots that wet out four hours into a long day in the hills."
+            "title": "Overshoes leak where they close",
+            "detail": "They are cut to go over a shoe, which means an opening at the ankle — which is exactly where the spray is going."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "Nothing dries at the office",
+            "detail": "A cycling shoe under a desk for eight hours is a cycling shoe that is still wet at half past five."
           }
         }
       },
       "block_order": [
-        "s3",
-        "sib-hiking-and-walking"
+        "point_01",
+        "point_02",
+        "point_03"
       ]
     },
-    "close": {
-      "type": "closing-cta",
+    "answer": {
+      "type": "activity-answer",
       "settings": {
-        "color_scheme": "ink",
-        "show_rule": false,
-        "heading": "One sock. No drying option at the other end.",
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "alt_label": "How it compares",
-        "alt_url": "/#comparison"
-      }
+        "eyebrow": "What answers it",
+        "heading": "Waterproofing that stays on the foot.",
+        "body": "Sealing a shoe from the outside is a losing geometry. This seals the foot instead, and the foot is inside all of it.",
+        "link_label": "The three layers, in section",
+        "link_url": "/#construction",
+        "video_file": "wet-running.mp4",
+        "poster_file": "wet-running.webp",
+        "caption": "Our own film · Straight through the puddle"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "index": "01",
+            "title": "The barrier is inside the shoe",
+            "detail": "Spray that gets through the shoe or past an overshoe stops at the sock. What the shoe does or does not do stops being the deciding factor."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "index": "02",
+            "title": "It works with the shoes you ride in",
+            "detail": "No cleat compatibility to check and nothing to stretch over a sole. It goes under whatever you already clip or lace into."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "index": "03",
+            "title": "It comes inside with you",
+            "detail": "You are not carrying a wet overshoe around the building. The sock comes off with the rest of your kit."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
     },
-    "breadcrumb": {
-      "type": "breadcrumb",
+    "in_use": {
+      "type": "activity-gallery",
       "settings": {
-        "color_scheme": "paper",
-        "home_label": "Home",
-        "current_label": "Cycling and commuting",
-        "parent_label": "Waterproof socks",
-        "parent_url": "/pages/waterproof-socks"
-      }
+        "eyebrow": "In use",
+        "heading": "The same pair, in the conditions this page is about.",
+        "shot_brief": "Urban commute in rain, spray off the rear wheel, ankle in frame."
+      },
+      "blocks": {
+        "shot_01": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-cycling-and-commuting-01.webp",
+            "alt": "A cyclist standing against a bicycle outside a café in black HydroSox crew socks and black cycling shoes, bottle in hand.",
+            "caption": "Stopped at the café, still in the kit"
+          }
+        }
+      },
+      "block_order": [
+        "shot_01"
+      ]
     },
     "buy": {
-      "type": "buy-widget",
+      "type": "buy-block",
+      "settings": {
+        "anchor": "buy",
+        "eyebrow": "Order",
+        "heading": "Choose your colour and size",
+        "standfirst": "One price, whichever page you came in on.",
+        "default_colour": "Black",
+        "default_quantity": 2,
+        "note": "Most people buy two: one on, one drying.",
+        "cta_label": "Preorder",
+        "shipping": "Shipping: As soon as possible",
+        "image_fallback": "activity-cycling-and-commuting.webp",
+        "image_alt": "Close on a cyclist mid-pedal on a city road in white HydroSox crew socks and black cycling shoes, glass buildings behind.",
+        "proof_title": "Our own film · Straight through the puddle",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns",
+        "proof_video_file": "wet-running.mp4",
+        "proof_poster_file": "wet-running.webp",
+        "guide_label": "Size guide",
+        "guide_heading": "Size guide",
+        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
+        "guide_how": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark.",
+        "guide_between": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane.",
+        "guide_link_label": "The full sizing and fit guide",
+        "guide_link_url": "/pages/size-guide"
+      },
       "blocks": {
-        "c1": {
+        "colour_01": {
           "type": "colour",
           "settings": {
             "value": "Black",
-            "colour_one": "#111111"
+            "swatch": "#111111",
+            "accent": "#111111"
           }
         },
-        "c2": {
+        "colour_02": {
           "type": "colour",
           "settings": {
             "value": "Black / Grey",
-            "colour_one": "#111111",
-            "colour_two": "#8b9096"
+            "swatch": "#111111",
+            "accent": "#9aa1a8"
           }
         },
-        "c3": {
+        "colour_03": {
           "type": "colour",
           "settings": {
             "value": "Black / Navy",
-            "colour_one": "#111111",
-            "colour_two": "#1f3160"
+            "swatch": "#111111",
+            "accent": "#1e3a72"
           }
         },
-        "c4": {
+        "colour_04": {
           "type": "colour",
           "settings": {
             "value": "White",
-            "colour_one": "#f4f6f8"
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea"
           }
         },
-        "z1": {
+        "size_05": {
           "type": "size",
           "settings": {
             "value": "S",
-            "sublabel": "UK 3-5"
+            "sublabel": "UK 3-5",
+            "foot": "22.0 - 24.0 cm"
           }
         },
-        "z2": {
+        "size_06": {
           "type": "size",
           "settings": {
             "value": "M",
-            "sublabel": "UK 6-8"
+            "sublabel": "UK 6-8",
+            "foot": "24.5 - 26.5 cm"
           }
         },
-        "z3": {
+        "size_07": {
           "type": "size",
           "settings": {
             "value": "L",
-            "sublabel": "UK 9-11"
+            "sublabel": "UK 9-11",
+            "foot": "27.0 - 29.0 cm"
           }
         },
-        "z4": {
+        "size_08": {
           "type": "size",
           "settings": {
             "value": "XL",
-            "sublabel": "UK 12-14"
+            "sublabel": "UK 12-14",
+            "foot": "29.5 - 32.0 cm"
           }
         },
-        "t1": {
+        "tier_09": {
           "type": "tier",
           "settings": {
             "label": "Single pair",
             "quantity": 1,
-            "discount_pence": 0
+            "discount_pence": 0,
+            "badge": ""
           }
         },
-        "t2": {
+        "tier_10": {
           "type": "tier",
           "settings": {
             "label": "Two pairs",
             "quantity": 2,
-            "discount_pence": 301
+            "discount_pence": 301,
+            "badge": "Most popular"
           }
         },
-        "t3": {
+        "tier_11": {
           "type": "tier",
           "settings": {
             "label": "Three pairs",
             "quantity": 3,
-            "discount_pence": 701
+            "discount_pence": 701,
+            "badge": ""
           }
         },
-        "t4": {
+        "tier_12": {
           "type": "tier",
           "settings": {
             "label": "Four pairs",
             "quantity": 4,
-            "discount_pence": 1201
+            "discount_pence": 1201,
+            "badge": ""
           }
         },
-        "t5": {
+        "tier_13": {
           "type": "tier",
           "settings": {
             "label": "Five pairs",
             "quantity": 5,
-            "discount_pence": 2001
+            "discount_pence": 2001,
+            "badge": "Best value"
           }
         },
-        "r1": {
-          "type": "trust",
+        "detail_14": {
+          "type": "detail",
           "settings": {
             "label": "Delivery",
-            "value": "Free UK delivery on every order — single pairs included, as an exclusive offer"
+            "text": "Free UK delivery on every order"
           }
         },
-        "r2": {
-          "type": "trust",
+        "detail_15": {
+          "type": "detail",
           "settings": {
-            "label": "Dispatch",
-            "value": "UK company, UK warehouse"
+            "label": "Sent from",
+            "text": "Our UK warehouse"
           }
         },
-        "r3": {
-          "type": "trust",
+        "detail_16": {
+          "type": "detail",
           "settings": {
-            "label": "Checkout",
-            "value": "Guest — no account required"
+            "label": "Returns",
+            "text": "14 days · free if faulty"
           }
         },
-        "r4": {
-          "type": "trust",
+        "detail_17": {
+          "type": "detail",
           "settings": {
-            "label": "Payment",
-            "value": "Visa · Mastercard · American Express · Apple Pay · Google Pay · Shop Pay"
+            "label": "Pay with",
+            "text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
           }
         },
-        "l1": {
+        "link_18": {
           "type": "link",
           "settings": {
             "label": "Full product details",
-            "use_product_url": true
+            "url": "/products/hydrosox-waterproof-socks"
           }
         },
-        "l2": {
+        "link_19": {
           "type": "link",
           "settings": {
             "label": "How it is built",
-            "link": "/#construction"
+            "url": "/#construction"
           }
         },
-        "l3": {
+        "link_20": {
           "type": "link",
           "settings": {
             "label": "Delivery and sizing",
-            "link": "/#faq"
-          }
-        },
-        "g1": {
-          "type": "guide_row",
-          "settings": {
-            "size": "S",
-            "foot_length": "22.0 - 24.0 cm",
-            "uk_shoe": "UK 3-5"
-          }
-        },
-        "g2": {
-          "type": "guide_row",
-          "settings": {
-            "size": "M",
-            "foot_length": "24.5 - 26.5 cm",
-            "uk_shoe": "UK 6-8"
-          }
-        },
-        "g3": {
-          "type": "guide_row",
-          "settings": {
-            "size": "L",
-            "foot_length": "27.0 - 29.0 cm",
-            "uk_shoe": "UK 9-11"
-          }
-        },
-        "g4": {
-          "type": "guide_row",
-          "settings": {
-            "size": "XL",
-            "foot_length": "29.5 - 32.0 cm",
-            "uk_shoe": "UK 12-14"
-          }
-        },
-        "n1": {
-          "type": "guide_note",
-          "settings": {
-            "label": "How to measure",
-            "body": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark."
-          }
-        },
-        "n2": {
-          "type": "guide_note",
-          "settings": {
-            "label": "Between two sizes",
-            "body": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
+            "url": "/#faq"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "z1",
-        "z2",
-        "z3",
-        "z4",
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "l1",
-        "l2",
-        "l3",
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "n1",
-        "n2"
-      ],
+        "colour_01",
+        "colour_02",
+        "colour_03",
+        "colour_04",
+        "size_05",
+        "size_06",
+        "size_07",
+        "size_08",
+        "tier_09",
+        "tier_10",
+        "tier_11",
+        "tier_12",
+        "tier_13",
+        "detail_14",
+        "detail_15",
+        "detail_16",
+        "detail_17",
+        "link_18",
+        "link_19",
+        "link_20"
+      ]
+    },
+    "notes": {
+      "type": "activity-cards",
       "settings": {
-        "product": "hydrosox-waterproof-socks",
-        "color_scheme": "paper",
-        "anchor_id": "buy",
-        "eyebrow": "Order",
-        "heading": "Choose your colour and size",
-        "lede": "<p>Two pairs is what most commuters take — one on, one drying.</p>",
-        "image_alt": "The four HydroSox colourways side by side: black with grey, white, black with navy and black.",
-        "colour_option_name": "Colour",
-        "size_option_name": "Size",
-        "quantity_label": "Quantity",
-        "default_quantity": 3,
-        "add_label": "Add to cart",
-        "save_label": "Save",
-        "per_unit_label": "per pair",
-        "guide_label": "Size guide",
-        "guide_heading": "Size guide",
-        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
-        "guide_col_size": "Size",
-        "guide_col_length": "Foot length",
-        "guide_col_shoe": "UK shoe",
-        "guide_link_label": "The full sizing and fit guide",
-        "guide_close_label": "Close",
-        "guide_link_url": "/pages/size-guide",
-        "offer_label": "Exclusive offer — free UK delivery on a single pair"
+        "layout": "notes",
+        "eyebrow": "In practice",
+        "heading": "For the commute.",
+        "button_1_label": "Size guide",
+        "button_1_link": "/pages/size-guide",
+        "button_2_label": "Care & washing",
+        "button_2_link": "/pages/care-and-washing"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "title": "Crew height clears a shoe collar",
+            "detail": "The cuff sits above the top of most cycling and commuting shoes, so the sock's opening is not level with the shoe's."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "title": "A spare pair in the bag is the whole plan",
+            "detail": "Change at the far end and the ride home starts dry. That is lighter and cheaper than a second pair of shoes."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "Cool wash, air dry",
+            "detail": "They are back in the rotation the next morning without needing a dryer."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "limit": {
+      "type": "activity-limit",
+      "settings": {
+        "eyebrow": "What it will not do",
+        "heading": "Where the geometry still wins.",
+        "body": "Water above the cuff gets in, and once it is in, the sock holds it about as well as it kept it out. On a commute that means kerbside puddles rather than a flooded lane.",
+        "note": "Every limit we know about is published, not only this one.",
+        "link_label": "Read the rest",
+        "link_url": "/#limits"
       }
     },
-    "reviews": {
-      "type": "review-module",
+    "siblings": {
+      "type": "activity-siblings",
       "settings": {
-        "layout": "strip",
-        "color_scheme": "wash",
-        "pace": "tight",
-        "show_aggregate": true,
-        "eyebrow": "Reviews",
-        "aggregate_link_label": "Read every review",
-        "aggregate_link_url": "/pages/reviews"
+        "eyebrow": "Other ways people wear them",
+        "heading": "Same sock, different day."
+      },
+      "blocks": {
+        "activity_01": {
+          "type": "activity",
+          "settings": {
+            "title": "Hiking",
+            "condition": "Boots that wet out four hours into a long day in the hills.",
+            "url": "/pages/hiking"
+          }
+        },
+        "activity_02": {
+          "type": "activity",
+          "settings": {
+            "title": "Walking",
+            "condition": "Wet grass at eight in the morning, in shoes that were never waterproof.",
+            "url": "/pages/walking"
+          }
+        },
+        "activity_03": {
+          "type": "activity",
+          "settings": {
+            "title": "All Day in Boots",
+            "condition": "Boots that keep the rain out and then seal the sweat in.",
+            "url": "/pages/all-day-in-boots"
+          }
+        },
+        "activity_04": {
+          "type": "activity",
+          "settings": {
+            "title": "Running & Trail",
+            "condition": "Cold, soaked feet on long winter runs and wet trails.",
+            "url": "/pages/running-and-trail"
+          }
+        }
+      },
+      "block_order": [
+        "activity_01",
+        "activity_02",
+        "activity_03",
+        "activity_04"
+      ]
+    },
+    "close": {
+      "type": "activity-close",
+      "settings": {
+        "heading": "One sock. No drying option at the other end.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "How it compares",
+        "secondary_link": "/#comparison",
+        "trade_prefix": "Buying for a team?",
+        "trade_label": "",
+        "trade_link": "/pages/partner-with-us"
       }
-    },
-    "faq": {
-      "type": "faq-accordion",
-      "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "faq",
-        "one_at_a_time": false,
-        "emit_schema": true,
-        "eyebrow": "Questions",
-        "heading": "Common questions",
-        "help_prefix": "Something not here?",
-        "help_label": "Phone or email us",
-        "help_link": "/pages/contact",
-        "cta_link": "/products/hydrosox-waterproof-socks",
-        "cta_label": "Buy a pair"
-      },
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "Are waterproof socks good for cycling?",
-            "answer": "<p>Yes, especially commuting in the wet. Road spray arrives at the ankle, which is where an overshoe is open, and a waterproof sock puts the barrier below that line. They’re less useful in cold wind, where an overshoe also blocks windchill on the shoe.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "Are waterproof socks better than overshoes?",
-            "answer": "<p>For keeping your foot dry, generally yes, because they seal where the spray actually arrives. For keeping the shoe dry and blocking wind, overshoes win. In cold, wet, long conditions a lot of people use both.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Will they fit inside cycling shoes?",
-            "answer": "<p>They’re about the bulk of a cushioned training sock. Winter and commuting shoes usually have the room. Snug race-fit road shoes often don’t. If you already size up for winter shoes, they fit that space.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "What socks should I wear cycling to work in winter?",
-            "answer": "<p>Something still working on the ride home, when the shoe never dried. A waterproof sock plus a spare pair in your bag deals with both halves of the commute, which overshoes on their own don’t.</p>"
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "Do waterproof socks keep your feet warm on a bike?",
-            "answer": "<p>Much warmer than a wet sock, because they stop your foot cooling as water evaporates and they block the wind reaching it. They aren’t insulated though — below about five degrees you may still want an overshoe over the top.</p>"
-          }
-        },
-        "q6": {
-          "type": "question",
-          "settings": {
-            "question": "How do I wash them after a wet commute?",
-            "answer": "<p>Rinse the road grit off first, then a cool wash inside out with no fabric softener, and air dry away from any heat. Never on a radiator, however tempting after a wet ride.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5",
-        "q6"
-      ]
-    },
-    "guides": {
-      "type": "related-guides",
-      "settings": {
-        "blog": "guides",
-        "tag": "cycling",
-        "count": 2,
-        "color_scheme": "paper",
-        "pace": "base",
-        "eyebrow": "Guides",
-        "heading": "Worth reading first.",
-        "link_label": "All guides",
-        "link_url": "/blogs/guides"
-      }
-    },
-    "overshoes": {
-      "type": "comparison-table",
-      "settings": {
-        "color_scheme": "wash",
-        "anchor_id": "vs-overshoes",
-        "eyebrow": "Vs overshoes",
-        "heading": "Compared with overshoes",
-        "lede": "<p>Most people reading this already own a pair. This isn’t an argument that they’re useless — it’s what each one is actually good at.</p>",
-        "table_caption": "Waterproof socks and overshoes, and what each one is actually good at.",
-        "col_criterion": "What matters",
-        "col_ours": "Waterproof socks",
-        "col_theirs": "Overshoes",
-        "link_url": "/pages/technology"
-      },
-      "blocks": {
-        "r1": {
-          "type": "criterion",
-          "settings": {
-            "label": "Where the water gets in",
-            "ours_value": "The waterproof line is on your foot, so ankle spray lands outside it rather than inside.",
-            "theirs_value": "Sealed over the shoe, open at the ankle — which is where the spray arrives."
-          }
-        },
-        "r2": {
-          "type": "criterion",
-          "settings": {
-            "label": "Wind",
-            "ours_value": "They keep your foot warmer but do nothing for the shoe. In properly cold wind that’s a real gap.",
-            "theirs_value": "Better. They block windchill across the whole shoe, which matters below about five degrees."
-          }
-        },
-        "r3": {
-          "type": "criterion",
-          "settings": {
-            "label": "The shoe itself",
-            "ours_value": "The shoe gets soaked. Your foot doesn’t.",
-            "theirs_value": "The shoe stays dry, which is the strongest argument for them on a commute with nowhere to dry anything."
-          }
-        },
-        "r4": {
-          "type": "criterion",
-          "settings": {
-            "label": "Putting them on",
-            "ours_value": "You put a sock on.",
-            "theirs_value": "Fiddly, especially in the dark with cold hands, and they tear at the heel where the cleat sits."
-          }
-        },
-        "r5": {
-          "type": "criterion",
-          "settings": {
-            "label": "Cost and how long they last",
-            "ours_value": "£20, and they fail from heat and washing rather than from cleat abrasion.",
-            "theirs_value": "Around £30–£40 and often a one-season item on a daily commute."
-          }
-        },
-        "r6": {
-          "type": "criterion",
-          "settings": {
-            "label": "Both together",
-            "ours_value": "Worth it when: properly cold, properly wet, properly long. The most effective and most expensive option.",
-            "theirs_value": "Not worth it when: anything milder. You’ll overheat."
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r6"
-      ]
-    },
-    "drying": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "ink",
-        "layout": "boxes",
-        "numbered": true,
-        "eyebrow": "The other half",
-        "heading": "The ride home starts where the ride in finished",
-        "lede": "<p>Almost everything in this category is designed around the journey in. A commute has two halves, and only one of them ends near a radiator.</p>",
-        "link_label": "How to wash them properly",
-        "link_url": "/pages/care-and-washing",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "A shoe won’t dry in eight hours",
-            "body": "<p>Especially not under a desk in a building with the heating on a timer. Overshoes protect the shoe on the way in. They don’t dry it by five o’clock.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "A sock can be swapped",
-            "body": "<p>A second pair in your bag weighs almost nothing and means the ride home starts dry even if the shoe doesn’t. That’s the practical reason commuters buy two pairs.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "Wash cool, air dry overnight",
-            "body": "<p>They’ll be ready for the morning. They won’t be ready in two hours, and they must never go on a radiator — direct heat is what finishes a waterproof layer off.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
-    },
-    "fit": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "cards",
-        "numbered": false,
-        "eyebrow": "Fit",
-        "heading": "Check the shoe before you order",
-        "lede": "<p>Cycling shoes have far less room than a walking boot, so this matters more here than anywhere else on the site.</p>",
-        "link_label": "The sizes in centimetres",
-        "link_url": "/pages/size-guide",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "About the same as a cushioned training sock",
-            "body": "<p>If your shoes are already snug in a thin summer sock they’ll be tight in these. Winter and commuting shoes usually have room. Race-fit road shoes often don’t.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "Between two sizes, go up",
-            "body": "<p>A tight sock in a tight shoe creates a pressure point across your toes that you’ll notice at about mile four.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "If you size up for winter shoes",
-            "body": "<p>These fit that space exactly. If you don’t, try them in the shoe before committing to a long ride.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
-    },
-    "problem": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "steps",
-        "numbered": false,
-        "eyebrow": "The problem",
-        "heading": "Where the water actually comes from",
-        "lede": "<p>Riding in the rain isn’t really a rain problem. It’s a spray problem, and spray behaves differently.</p>",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "Off the front wheel, onto your ankle",
-            "body": "<p>The front wheel throws a constant fan of water backwards onto the shoe and the ankle. That’s where an overshoe stops, and where it’s open.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "Standing water, at speed",
-            "body": "<p>A puddle taken at twenty miles an hour goes into your shoe through the vents in a way that rain simply doesn’t.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "The road is dirtier than the rain",
-            "body": "<p>Road spray carries grit and oil. It stains, it wears things out, and it’s why cycling kit gives up faster than walking kit.</p>"
-          }
-        },
-        "i4": {
-          "type": "item",
-          "settings": {
-            "title": "And nothing dries at the office",
-            "body": "<p>A soaked cycling shoe doesn’t dry under a desk in eight hours. The ride home starts wet whatever the forecast says.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
-      ]
     }
   },
   "order": [
     "breadcrumb",
     "hero",
-    "specs",
     "problem",
-    "overshoes",
-    "drying",
-    "fit",
-    "reviews",
+    "answer",
+    "in_use",
     "buy",
-    "faq",
-    "guides",
+    "notes",
+    "limit",
     "siblings",
     "close"
   ]

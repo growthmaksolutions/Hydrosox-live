@@ -1,0 +1,65 @@
+{%- comment -%}
+  Sizing, answered on the page rather than linked to — redesign
+  <ProductSizing/>. For the reader who scrolled past the size control without
+  touching it: the bands, the between-sizes rule, and the one thing nobody
+  thinks to ask (what it does to the fit of a boot they already own). A wash
+  panel; the framing sticks on lg while the notes scroll.
+{%- endcomment -%}
+{%- assign notes = section.blocks | where: 'type', 'note' -%}
+<section {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}" {% endif %}class="panel scroll-mt-28 bg-wash" {{ section.shopify_attributes }}>
+  <div class="shell pace-base">
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-[calc(var(--chrome)+2rem)]">
+          <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+          <h2 class="type-h3 mt-4 max-w-[16ch] text-balance">{{ section.settings.heading }}</h2>
+          {%- if section.settings.standfirst != blank -%}
+            <p class="type-small-body mt-6 max-w-[42ch] text-pretty text-grey">{{ section.settings.standfirst }}</p>
+          {%- endif -%}
+          {%- if section.settings.link_label != blank -%}
+            <a href="{{ section.settings.link_url | default: '/pages/size-guide' }}" class="tap type-small-body mt-7 inline-flex items-center gap-2 font-medium text-blue transition-[gap] duration-250 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:gap-3">
+              {{- section.settings.link_label -}}
+              {%- render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' -%}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if notes.size > 0 -%}
+        <dl class="tile bg-paper px-5 sm:px-8 lg:col-span-7">
+          {%- for note in notes -%}
+            <div class="border-b border-hairline py-6 last:border-0" {{ note.shopify_attributes }}>
+              <dt class="type-h4">{{ note.settings.term }}</dt>
+              <dd class="type-small-body mt-2.5 max-w-[54ch] text-pretty text-grey">{{ note.settings.detail }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product — sizing",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "sizing" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Sizing" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Measure the foot, not the shoe." },
+    { "type": "textarea", "id": "standfirst", "label": "Standfirst" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Open the size guide" },
+    { "type": "text", "id": "link_url", "label": "Link to", "default": "/pages/size-guide" }
+  ],
+  "blocks": [
+    {
+      "type": "note",
+      "name": "Note",
+      "settings": [
+        { "type": "text", "id": "term", "label": "Term" },
+        { "type": "textarea", "id": "detail", "label": "Detail" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product — sizing" }]
+}
+{% endschema %}

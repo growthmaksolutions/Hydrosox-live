@@ -1,0 +1,108 @@
+{%- comment -%}
+  Activity page — "What answers it" (redesign <ActivityPage/>).
+
+  The page's one ink panel before the close: the contrast event marks the turn
+  from the reader's problem to the product's answer. WIDE tiles, one per row,
+  with the index in its own left column — these points are longer than the
+  problem's, and a second tile grid at the same rhythm directly under the
+  first would be repetition.
+
+  Beside the heading, the puddle clip (redesign <LoopClip/>, CRO audit 9 Dec
+  §3.5 — the answer, shown in water). Muted, looping; under reduced motion it
+  never plays and the poster stands in (hs-chrome.js pauses every
+  video[data-loop-clip]).
+{%- endcomment -%}
+{%- assign points = section.blocks | where: 'type', 'point' -%}
+<section class="panel bg-ink text-paper">
+  <div class="shell pace-base">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow text-blue">{{ section.settings.eyebrow }}</p>
+        <h2 class="type-h3 mt-3 max-w-[16ch] text-balance">{{ section.settings.heading }}</h2>
+        {%- if section.settings.body != blank -%}
+          <p class="type-small-body mt-5 max-w-[40ch] text-pretty text-paper-70">{{ section.settings.body }}</p>
+        {%- endif -%}
+        {%- if section.settings.link_label != blank -%}
+          <a
+            href="{{ section.settings.link_url | default: '/#construction' }}"
+            class="tap type-small-body mt-6 inline-flex items-center gap-2 font-medium text-blue transition-colors duration-160 ease-out hover:text-paper"
+          >
+            {{ section.settings.link_label }}
+            {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.video_file != blank -%}
+          <figure class="mt-8 max-w-[22rem]">
+            <div class="relative overflow-hidden bg-wash-deep aspect-[4/5] rounded-tile">
+              <video
+                src="{{ section.settings.video_file | asset_url }}"
+                {% if section.settings.poster_file != blank %}poster="{{ section.settings.poster_file | asset_url }}"{% endif %}
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-hidden="true"
+                class="absolute inset-0 size-full object-cover"
+                data-loop-clip
+              ></video>
+            </div>
+            {%- if section.settings.caption != blank -%}
+              <figcaption class="type-caption mt-3 font-normal text-paper-70">{{ section.settings.caption }}</figcaption>
+            {%- endif -%}
+          </figure>
+        {%- endif -%}
+      </div>
+
+      {%- if points.size > 0 -%}
+        <ol class="stagger flex flex-col gap-3 sm:gap-4 lg:col-span-8">
+          {%- for block in points -%}
+            <li class="tile relative flex min-w-0 flex-col transition-colors duration-250 ease-out bg-paper/[0.06] p-6 sm:p-7 lg:p-9 sm:flex-row sm:items-start sm:gap-8" {{ block.shopify_attributes }}>
+              <span class="tabular type-h3 leading-none text-paper-45 sm:w-16 sm:shrink-0" aria-hidden="true">
+                {%- if block.settings.index != blank -%}
+                  {{ block.settings.index }}
+                {%- else -%}
+                  {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}
+                {%- endif -%}
+              </span>
+              <div class="mt-4 min-w-0 sm:mt-0">
+                <h3 class="type-h4 text-balance">{{ block.settings.title }}</h3>
+                <p class="type-small-body mt-3 max-w-[58ch] text-pretty text-paper-70">{{ block.settings.detail }}</p>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Activity answer",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What answers it" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A layer that does not wet out." },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "The three layers, in section" },
+    { "type": "text", "id": "link_url", "label": "Link target", "default": "/#construction" },
+    { "type": "header", "content": "Clip" },
+    { "type": "text", "id": "video_file", "label": "Bundled clip", "default": "wet-running.mp4" },
+    { "type": "text", "id": "poster_file", "label": "Bundled clip poster", "default": "wet-running.webp" },
+    { "type": "text", "id": "caption", "label": "Caption", "default": "Our own film · Straight through the puddle" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "index", "label": "Index", "info": "Leave empty to number automatically." },
+        { "type": "text", "id": "title", "label": "Title", "default": "The boot can be soaked and the foot dry" },
+        { "type": "textarea", "id": "detail", "label": "Detail" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Activity answer", "blocks": [{ "type": "point" }, { "type": "point" }, { "type": "point" }] }]
+}
+{% endschema %}

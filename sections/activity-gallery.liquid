@@ -1,0 +1,116 @@
+{%- comment -%}
+  Activity page — "In use" (redesign <ActivityPage/>).
+
+  The frames as rounded media tiles, four to a row on desktop and two on a
+  phone, each with its plate caption underneath. The first and only place the
+  thing is simply shown, in the condition the page is named after.
+
+  FOUR IS A MINIMUM, NOT A CAP: the count rounds UP to a whole row. Missing
+  cells are dashed, numbered placeholders marked "Frame to come" — a solid
+  tile would read as a photograph that failed to load — and are aria-hidden;
+  the sentence above already says how many are outstanding.
+
+  The caveat: a full set says these are product imagery rather than a
+  documentary shoot (the page must never call them photographs); a short set
+  instead states how many frames are still to be made and the brief for them.
+{%- endcomment -%}
+{%- liquid
+  assign shots = section.blocks | where: 'type', 'shot'
+  assign n = 0
+  for block in shots
+    if block.settings.image != blank or block.settings.image_file != blank
+      assign n = n | plus: 1
+    endif
+  endfor
+  assign rows = n | plus: 3 | divided_by: 4
+  assign slot_count = rows | times: 4
+  if slot_count < 4
+    assign slot_count = 4
+  endif
+  assign outstanding = slot_count | minus: n
+-%}
+<section class="panel bg-wash">
+  <div class="shell pace-base">
+    <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
+      <div>
+        <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+        <h2 class="type-h3 mt-3 max-w-[22ch] text-balance">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="type-small-body max-w-[44ch] text-pretty text-grey">
+        {%- if outstanding > 0 -%}
+          {{ outstanding }} of these {{ slot_count }} frames {% if outstanding == 1 %}is{% else %}are{% endif %} still to be made. The brief is: {{ section.settings.shot_brief }}
+        {%- else -%}
+          {{ section.settings.caveat }}
+        {%- endif -%}
+      </p>
+    </div>
+
+    <ul class="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 lg:mt-12 lg:grid-cols-4 lg:gap-x-5">
+      {%- for block in shots -%}
+        {%- if block.settings.image == blank and block.settings.image_file == blank -%}{%- continue -%}{%- endif -%}
+        <li {{ block.shopify_attributes }}>
+          <div class="relative aspect-[4/5] overflow-hidden rounded-tile bg-wash-deep">
+            {% render 'media',
+              image: block.settings.image,
+              fallback: block.settings.image_file,
+              alt: block.settings.alt,
+              sizes: '(min-width: 1024px) 23vw, 46vw',
+              class: 'object-cover object-center',
+              fill: true
+            %}
+          </div>
+          {%- if block.settings.caption != blank -%}
+            <p class="type-caption mt-3 px-1 text-pretty text-grey">{{ block.settings.caption }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if outstanding > 0 -%}
+        {%- assign first_empty = n | plus: 1 -%}
+        {%- for i in (first_empty..slot_count) -%}
+          <li aria-hidden="true">
+            <div class="flex aspect-[4/5] items-center justify-center rounded-tile border border-dashed border-hairline-strong">
+              <span class="tabular type-h3 text-hairline-strong">{% if i < 10 %}0{% endif %}{{ i }}</span>
+            </div>
+            <p class="type-caption mt-3 px-1 text-grey">{{ section.settings.empty_label }}</p>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Activity gallery",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "In use" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The same pair, in the conditions this page is about." },
+    {
+      "type": "textarea",
+      "id": "caveat",
+      "label": "Caveat (full set)",
+      "default": "Product imagery rather than a documentary shoot, so read it for what the sock is and where it goes — not as evidence. The checkable claim is the membrane."
+    },
+    {
+      "type": "textarea",
+      "id": "shot_brief",
+      "label": "Brief for missing frames",
+      "info": "Shown when the row is not full: \"N of these M frames are still to be made. The brief is: …\""
+    },
+    { "type": "text", "id": "empty_label", "label": "Empty frame caption", "default": "Frame to come" }
+  ],
+  "blocks": [
+    {
+      "type": "shot",
+      "name": "Frame",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_file", "label": "Bundled image file", "info": "Used when no image is picked." },
+        { "type": "text", "id": "alt", "label": "Image description (alt text)" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Activity gallery" }]
+}
+{% endschema %}

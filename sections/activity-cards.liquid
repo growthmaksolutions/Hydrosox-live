@@ -1,0 +1,140 @@
+{%- comment -%}
+  Activity page — the three tile-grid blocks of <ActivityPage/>, one section
+  with the redesign's three shapes, so no two neighbours on the page match:
+
+    problem    SPLIT header (heading left, framing sentence right, closing on
+               the same baseline), then NUMBERED wash tiles. Numbered because
+               the heading counts them ("Four ways a walk gets your feet wet")
+               and a reader should be able to check that four is what they got.
+               The numeral is aria-hidden; the <ol> carries the sequence.
+    objection  CENTRED header, then unnumbered loose wash tiles — peers a
+               reader compares rather than a sequence. The first place the page
+               argues against itself.
+    notes      "In practice" on a wash panel: split header with two outline
+               buttons (outline, not secondary — a grey pill vanishes on the
+               wash panel), then loose paper tiles. The redesign renders it only
+               on pages without a "fit" block; that choice is made in the
+               template.
+
+  Tiles are the redesign's `card` (src/components/activity/card.tsx), resolved
+  with tailwind-merge. Grids are its `cardGrid` auto-fit tracks, written out as
+  literal strings: an interpolated minmax() would be a class in no stylesheet.
+{%- endcomment -%}
+{%- liquid
+  assign layout = section.settings.layout
+  assign points = section.blocks | where: 'type', 'point'
+  if layout == 'problem'
+    assign grid = 'grid grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))]'
+    assign tile = 'tile relative flex min-w-0 flex-col transition-colors duration-250 ease-out bg-wash p-6 lg:p-7'
+  elsif layout == 'notes'
+    assign grid = 'grid grid-cols-[repeat(auto-fit,minmax(min(18rem,100%),1fr))]'
+    assign tile = 'tile relative flex min-w-0 flex-col transition-colors duration-250 ease-out bg-paper p-6 sm:p-7 lg:p-9'
+  else
+    assign grid = 'grid grid-cols-[repeat(auto-fit,minmax(min(18rem,100%),1fr))]'
+    assign tile = 'tile relative flex min-w-0 flex-col transition-colors duration-250 ease-out bg-wash p-6 sm:p-7 lg:p-9'
+  endif
+-%}
+<section
+  {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+  class="scroll-mt-28{% if layout == 'notes' %} panel bg-wash{% endif %}"
+>
+  <div class="shell pace-base">
+    {%- case layout -%}
+      {%- when 'problem' -%}
+        <div class="grid gap-x-16 gap-y-5 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+            <h2 class="type-h3 mt-3 max-w-[18ch] text-balance">{{ section.settings.heading }}</h2>
+          </div>
+          {%- if section.settings.body != blank -%}
+            <p class="type-body max-w-[46ch] self-end text-pretty text-grey lg:col-span-5">{{ section.settings.body }}</p>
+          {%- endif -%}
+        </div>
+      {%- when 'notes' -%}
+        <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
+          <div>
+            <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+            <h2 class="type-h3 mt-3 max-w-[18ch] text-balance">{{ section.settings.heading }}</h2>
+          </div>
+          {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+            <div class="flex flex-wrap gap-3">
+              {%- if section.settings.button_1_label != blank -%}
+                <a href="{{ section.settings.button_1_link }}" class="{% render 'btn', variant: 'outline' %}">{{ section.settings.button_1_label }}</a>
+              {%- endif -%}
+              {%- if section.settings.button_2_label != blank -%}
+                <a href="{{ section.settings.button_2_link }}" class="{% render 'btn', variant: 'outline' %}">{{ section.settings.button_2_label }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="mx-auto max-w-[44rem] text-center">
+          <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+          <h2 class="type-h3 mt-3 text-balance">{{ section.settings.heading }}</h2>
+          {%- if section.settings.body != blank -%}
+            <p class="type-body mx-auto mt-5 max-w-[56ch] text-pretty text-grey">{{ section.settings.body }}</p>
+          {%- endif -%}
+        </div>
+    {%- endcase -%}
+
+    {%- if points.size > 0 -%}
+      {%- capture items -%}
+        {%- for block in points -%}
+          <li class="{{ tile }}" {{ block.shopify_attributes }}>
+            {%- if layout == 'problem' -%}
+              <span class="tabular eyebrow text-blue-deep" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              <h3 class="type-h4 mt-4 text-balance">{{ block.settings.title }}</h3>
+            {%- else -%}
+              <h3 class="type-h4 max-w-[20ch] text-balance">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            <p class="type-small-body mt-3 text-pretty text-grey">{{ block.settings.detail }}</p>
+          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if layout == 'problem' -%}
+        <ol class="{{ grid }} stagger mt-10 gap-3 sm:gap-4 lg:mt-12 lg:gap-5">{{ items }}</ol>
+      {%- else -%}
+        <ul class="{{ grid }} stagger mt-10 gap-3 sm:gap-4 lg:mt-12 lg:gap-5">{{ items }}</ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Activity cards",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Shape",
+      "options": [
+        { "value": "problem", "label": "Split header, numbered tiles" },
+        { "value": "objection", "label": "Centred header, tiles" },
+        { "value": "notes", "label": "Grey panel, header with buttons" }
+      ],
+      "default": "problem"
+    },
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The problem" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Four ways a walk gets your feet wet" },
+    { "type": "textarea", "id": "body", "label": "Body", "info": "Not shown in the grey-panel shape." },
+    { "type": "header", "content": "Buttons (grey-panel shape)" },
+    { "type": "text", "id": "button_1_label", "label": "First button", "default": "Size guide" },
+    { "type": "text", "id": "button_1_link", "label": "First button link", "default": "/pages/size-guide" },
+    { "type": "text", "id": "button_2_label", "label": "Second button", "default": "Care & washing" },
+    { "type": "text", "id": "button_2_link", "label": "Second button link", "default": "/pages/care-and-washing" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Over the top" },
+        { "type": "textarea", "id": "detail", "label": "Detail" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Activity cards", "blocks": [{ "type": "point" }, { "type": "point" }, { "type": "point" }] }]
+}
+{% endschema %}

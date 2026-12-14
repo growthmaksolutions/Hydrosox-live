@@ -1,0 +1,44 @@
+{%- comment -%}
+  One value of the company register, linked by kind. Empty values fall back
+  to the brand settings (Theme settings → Brand), so the phone, email and
+  address are edited in one place for the whole site.
+
+    {% render 'content-register-value', kind: 'tel', value: block.settings.value, link_class: '…' %}
+
+  kind: text | address | tel | email | whatsapp
+{%- endcomment -%}
+{%- liquid
+  assign v = value
+  if v == blank
+    case kind
+      when 'tel'
+        assign v = settings.phone
+      when 'email'
+        assign v = settings.email
+      when 'address'
+        assign v = settings.address
+      when 'whatsapp'
+        assign v = settings.whatsapp_number
+    endcase
+  endif
+-%}
+{%- case kind -%}
+  {%- when 'tel' -%}
+    {%- liquid
+      # 0203 4322 920 dials as +442034322920: drop the trunk 0.
+      assign tel = v | remove: ' '
+      assign first = tel | slice: 0
+      if first == '0'
+        assign tel = tel | remove_first: '0' | prepend: '+44'
+      endif
+    -%}
+    <a href="tel:{{ tel }}" class="{{ link_class }}">{{ v }}</a>
+  {%- when 'email' -%}
+    <a href="mailto:{{ v }}" class="{{ link_class }}">{{ v }}</a>
+  {%- when 'whatsapp' -%}
+    <a href="https://wa.me/{{ v | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer" class="{{ link_class }}">{{ v }}</a>
+  {%- when 'address' -%}
+    {{- v | strip | newline_to_br | replace: '<br />', ', ' | replace: '<br>', ', ' | strip_newlines -}}
+  {%- else -%}
+    {{- v -}}
+{%- endcase -%}

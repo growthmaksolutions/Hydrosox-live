@@ -1,65 +1,54 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
-/* Composed by scripts/build-sitemap-templates.py from the sitemap.
-   Re-run that script rather than hand-editing this file; section
-   content itself is editable in the Shopify theme editor. */
 {
   "sections": {
-    "hero": {
-      "type": "page-hero",
+    "breadcrumb": {
+      "type": "breadcrumb",
       "settings": {
-        "color_scheme": "ink",
-        "min_height": 36,
-        "eyebrow": "All day in boots",
-        "heading": "Waterproof socks for work boots and wellies",
-        "lede": "<p>A good boot keeps the rain out. What it also does, across a ten-hour shift, is keep everything your foot produces on the inside.</p>",
-        "image_fallback": "activity-all-day-in-boots.webp",
-        "image_alt": "All Day in Boots in HydroSox waterproof socks",
-        "focal_point": "50% 55%",
-        "scrim_vertical": 70,
-        "scrim_horizontal": 55,
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "link_label": "How they work",
-        "link_url": "/pages/technology"
+        "color_scheme": "paper",
+        "home_label": "Home",
+        "parent_label": "HydroSox Waterproof Socks",
+        "parent_url": "/products/hydrosox-waterproof-socks",
+        "current_label": "All Day in Boots",
+        "aria_label": "Breadcrumb"
       }
     },
-    "specs": {
-      "type": "spec-strip",
+    "hero": {
+      "type": "activity-hero",
       "settings": {
-        "color_scheme": "ink",
-        "hidden_heading": "Product facts"
+        "index": "03",
+        "eyebrow": "Shop by use",
+        "heading": "By hour ten it is not the rain.",
+        "lede": "A good boot already keeps water out. What it also does, across a twelve-hour shift, is keep everything your foot produces on the inside of it.",
+        "image_fallback": "activity-all-day-in-boots.webp",
+        "image_alt": "Brown leather lace-up boots on a city pavement, worn with white HydroSox crew socks turned down over the cuff below rolled black jeans.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "See how it is built",
+        "secondary_link": "/#construction",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns"
       },
       "blocks": {
-        "f1": {
+        "spec_01": {
           "type": "spec",
           "settings": {
             "label": "Waterproof layer",
             "value": "Porelle® membrane"
           }
         },
-        "f2": {
+        "spec_02": {
           "type": "spec",
           "settings": {
             "label": "Build",
             "value": "Three layers"
           }
         },
-        "f3": {
+        "spec_03": {
           "type": "spec",
           "settings": {
             "label": "Sizes",
             "value": "UK 3 to 14"
           }
         },
-        "f4": {
+        "spec_04": {
           "type": "spec",
           "settings": {
             "label": "Price",
@@ -68,581 +57,431 @@
         }
       },
       "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
+        "spec_01",
+        "spec_02",
+        "spec_03",
+        "spec_04"
       ]
     },
-    "siblings": {
-      "type": "link-cards",
+    "problem": {
+      "type": "activity-cards",
       "settings": {
-        "color_scheme": "paper",
-        "columns": 2,
-        "eyebrow": "Not your problem?",
-        "heading": "Same sock, different day."
+        "layout": "problem",
+        "eyebrow": "The problem",
+        "heading": "The problem changes shape after lunch.",
+        "body": "For the first few hours a waterproof boot is doing its job well. The longer it stays on, the more of what it is sealing in comes from the foot rather than from the weather."
       },
       "blocks": {
-        "s3": {
-          "type": "card",
+        "point_01": {
+          "type": "point",
           "settings": {
-            "title": "Cycling & Commuting",
-            "body": "Overshoes that leak at the ankle, and shoes still wet at home time.",
-            "link": "/pages/cycling-and-commuting"
+            "title": "Sweat has nowhere to go",
+            "detail": "A sealed boot with a soaked lining is wet whether or not it has rained. The dampness at the end of a shift usually is not weather."
           }
         },
-        "sib-hiking-and-walking": {
-          "type": "card",
+        "point_02": {
+          "type": "point",
           "settings": {
-            "title": "Hiking & Walking",
-            "link": "/pages/hiking-and-walking",
-            "body": "Boots that wet out four hours into a long day in the hills."
+            "title": "Wet skin is what blisters",
+            "detail": "Softened skin and a seam in the same place for ten hours is the mechanism. Dry skin takes far more rubbing before it gives."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "The boots go back on tomorrow",
+            "detail": "Work boots rarely get a full day to dry. Monday's damp lining is still there on Tuesday morning."
           }
         }
       },
       "block_order": [
-        "s3",
-        "sib-hiking-and-walking"
+        "point_01",
+        "point_02",
+        "point_03"
       ]
     },
-    "close": {
-      "type": "closing-cta",
+    "answer": {
+      "type": "activity-answer",
       "settings": {
-        "color_scheme": "ink",
-        "show_rule": false,
-        "heading": "One sock. Long shifts, five days a week.",
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "alt_label": "How it compares",
-        "alt_url": "/#comparison"
-      }
+        "eyebrow": "What answers it",
+        "heading": "Built to move vapour, not only to block water.",
+        "body": "The membrane works in both directions. On a long shift, the outward direction is the one that decides how the day ends.",
+        "link_label": "The three layers, in section",
+        "link_url": "/#construction",
+        "video_file": "wet-running.mp4",
+        "poster_file": "wet-running.webp",
+        "caption": "Our own film · Straight through the puddle"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "index": "01",
+            "title": "Breathable, not just waterproof",
+            "detail": "Porelle® is a waterproof-breathable laminate. Vapour from the foot moves out through it while liquid water cannot come in."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "index": "02",
+            "title": "The knit next to the skin",
+            "detail": "The inner layer is a soft knit that moves sweat off the foot and keeps the membrane itself off your skin."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "index": "03",
+            "title": "PFOA free, and stated",
+            "detail": "The chemistry is published rather than left unmentioned — which is worth something for a layer worn against skin ten hours a day."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
     },
-    "breadcrumb": {
-      "type": "breadcrumb",
+    "in_use": {
+      "type": "activity-gallery",
       "settings": {
-        "color_scheme": "paper",
-        "home_label": "Home",
-        "current_label": "All day in boots",
-        "parent_label": "Waterproof socks",
-        "parent_url": "/pages/waterproof-socks"
+        "eyebrow": "In use",
+        "heading": "The same pair, in the conditions this page is about.",
+        "shot_brief": "Site or field. Real work boots, real mud, end of a shift. No hillside."
       }
     },
     "buy": {
-      "type": "buy-widget",
+      "type": "buy-block",
+      "settings": {
+        "anchor": "buy",
+        "eyebrow": "Order",
+        "heading": "Choose your colour and size",
+        "standfirst": "One price, whichever page you came in on.",
+        "default_colour": "Black",
+        "default_quantity": 2,
+        "note": "Most people buy two: one on, one drying.",
+        "cta_label": "Preorder",
+        "shipping": "Shipping: As soon as possible",
+        "image_fallback": "activity-all-day-in-boots.webp",
+        "image_alt": "Brown leather lace-up boots on a city pavement, worn with white HydroSox crew socks turned down over the cuff below rolled black jeans.",
+        "proof_title": "Our own film · Straight through the puddle",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns",
+        "proof_video_file": "wet-running.mp4",
+        "proof_poster_file": "wet-running.webp",
+        "guide_label": "Size guide",
+        "guide_heading": "Size guide",
+        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
+        "guide_how": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark.",
+        "guide_between": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane.",
+        "guide_link_label": "The full sizing and fit guide",
+        "guide_link_url": "/pages/size-guide"
+      },
       "blocks": {
-        "c1": {
+        "colour_01": {
           "type": "colour",
           "settings": {
             "value": "Black",
-            "colour_one": "#111111"
+            "swatch": "#111111",
+            "accent": "#111111"
           }
         },
-        "c2": {
+        "colour_02": {
           "type": "colour",
           "settings": {
             "value": "Black / Grey",
-            "colour_one": "#111111",
-            "colour_two": "#8b9096"
+            "swatch": "#111111",
+            "accent": "#9aa1a8"
           }
         },
-        "c3": {
+        "colour_03": {
           "type": "colour",
           "settings": {
             "value": "Black / Navy",
-            "colour_one": "#111111",
-            "colour_two": "#1f3160"
+            "swatch": "#111111",
+            "accent": "#1e3a72"
           }
         },
-        "c4": {
+        "colour_04": {
           "type": "colour",
           "settings": {
             "value": "White",
-            "colour_one": "#f4f6f8"
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea"
           }
         },
-        "z1": {
+        "size_05": {
           "type": "size",
           "settings": {
             "value": "S",
-            "sublabel": "UK 3-5"
+            "sublabel": "UK 3-5",
+            "foot": "22.0 - 24.0 cm"
           }
         },
-        "z2": {
+        "size_06": {
           "type": "size",
           "settings": {
             "value": "M",
-            "sublabel": "UK 6-8"
+            "sublabel": "UK 6-8",
+            "foot": "24.5 - 26.5 cm"
           }
         },
-        "z3": {
+        "size_07": {
           "type": "size",
           "settings": {
             "value": "L",
-            "sublabel": "UK 9-11"
+            "sublabel": "UK 9-11",
+            "foot": "27.0 - 29.0 cm"
           }
         },
-        "z4": {
+        "size_08": {
           "type": "size",
           "settings": {
             "value": "XL",
-            "sublabel": "UK 12-14"
+            "sublabel": "UK 12-14",
+            "foot": "29.5 - 32.0 cm"
           }
         },
-        "t1": {
+        "tier_09": {
           "type": "tier",
           "settings": {
             "label": "Single pair",
             "quantity": 1,
-            "discount_pence": 0
+            "discount_pence": 0,
+            "badge": ""
           }
         },
-        "t2": {
+        "tier_10": {
           "type": "tier",
           "settings": {
             "label": "Two pairs",
             "quantity": 2,
-            "discount_pence": 301
+            "discount_pence": 301,
+            "badge": "Most popular"
           }
         },
-        "t3": {
+        "tier_11": {
           "type": "tier",
           "settings": {
             "label": "Three pairs",
             "quantity": 3,
-            "discount_pence": 701
+            "discount_pence": 701,
+            "badge": ""
           }
         },
-        "t4": {
+        "tier_12": {
           "type": "tier",
           "settings": {
             "label": "Four pairs",
             "quantity": 4,
-            "discount_pence": 1201
+            "discount_pence": 1201,
+            "badge": ""
           }
         },
-        "t5": {
+        "tier_13": {
           "type": "tier",
           "settings": {
             "label": "Five pairs",
             "quantity": 5,
-            "discount_pence": 2001
+            "discount_pence": 2001,
+            "badge": "Best value"
           }
         },
-        "r1": {
-          "type": "trust",
+        "detail_14": {
+          "type": "detail",
           "settings": {
             "label": "Delivery",
-            "value": "Free UK delivery on every order — single pairs included, as an exclusive offer"
+            "text": "Free UK delivery on every order"
           }
         },
-        "r2": {
-          "type": "trust",
+        "detail_15": {
+          "type": "detail",
           "settings": {
-            "label": "Dispatch",
-            "value": "UK company, UK warehouse"
+            "label": "Sent from",
+            "text": "Our UK warehouse"
           }
         },
-        "r3": {
-          "type": "trust",
+        "detail_16": {
+          "type": "detail",
           "settings": {
-            "label": "Checkout",
-            "value": "Guest — no account required"
+            "label": "Returns",
+            "text": "14 days · free if faulty"
           }
         },
-        "r4": {
-          "type": "trust",
+        "detail_17": {
+          "type": "detail",
           "settings": {
-            "label": "Payment",
-            "value": "Visa · Mastercard · American Express · Apple Pay · Google Pay · Shop Pay"
+            "label": "Pay with",
+            "text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
           }
         },
-        "l1": {
+        "link_18": {
           "type": "link",
           "settings": {
             "label": "Full product details",
-            "use_product_url": true
+            "url": "/products/hydrosox-waterproof-socks"
           }
         },
-        "l2": {
+        "link_19": {
           "type": "link",
           "settings": {
             "label": "How it is built",
-            "link": "/#construction"
+            "url": "/#construction"
           }
         },
-        "l3": {
+        "link_20": {
           "type": "link",
           "settings": {
             "label": "Delivery and sizing",
-            "link": "/#faq"
-          }
-        },
-        "g1": {
-          "type": "guide_row",
-          "settings": {
-            "size": "S",
-            "foot_length": "22.0 - 24.0 cm",
-            "uk_shoe": "UK 3-5"
-          }
-        },
-        "g2": {
-          "type": "guide_row",
-          "settings": {
-            "size": "M",
-            "foot_length": "24.5 - 26.5 cm",
-            "uk_shoe": "UK 6-8"
-          }
-        },
-        "g3": {
-          "type": "guide_row",
-          "settings": {
-            "size": "L",
-            "foot_length": "27.0 - 29.0 cm",
-            "uk_shoe": "UK 9-11"
-          }
-        },
-        "g4": {
-          "type": "guide_row",
-          "settings": {
-            "size": "XL",
-            "foot_length": "29.5 - 32.0 cm",
-            "uk_shoe": "UK 12-14"
-          }
-        },
-        "n1": {
-          "type": "guide_note",
-          "settings": {
-            "label": "How to measure",
-            "body": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark."
-          }
-        },
-        "n2": {
-          "type": "guide_note",
-          "settings": {
-            "label": "Between two sizes",
-            "body": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
+            "url": "/#faq"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "z1",
-        "z2",
-        "z3",
-        "z4",
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "l1",
-        "l2",
-        "l3",
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "n1",
-        "n2"
-      ],
+        "colour_01",
+        "colour_02",
+        "colour_03",
+        "colour_04",
+        "size_05",
+        "size_06",
+        "size_07",
+        "size_08",
+        "tier_09",
+        "tier_10",
+        "tier_11",
+        "tier_12",
+        "tier_13",
+        "detail_14",
+        "detail_15",
+        "detail_16",
+        "detail_17",
+        "link_18",
+        "link_19",
+        "link_20"
+      ]
+    },
+    "notes": {
+      "type": "activity-cards",
       "settings": {
-        "product": "hydrosox-waterproof-socks",
-        "color_scheme": "paper",
-        "anchor_id": "buy",
-        "eyebrow": "Order",
-        "heading": "Choose your colour and size",
-        "lede": "<p>Five pairs is a working week, which is why it’s the option most people on site end up taking.</p>",
-        "image_alt": "The four HydroSox colourways side by side: black with grey, white, black with navy and black.",
-        "colour_option_name": "Colour",
-        "size_option_name": "Size",
-        "quantity_label": "Quantity",
-        "default_quantity": 3,
-        "add_label": "Add to cart",
-        "save_label": "Save",
-        "per_unit_label": "per pair",
-        "guide_label": "Size guide",
-        "guide_heading": "Size guide",
-        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
-        "guide_col_size": "Size",
-        "guide_col_length": "Foot length",
-        "guide_col_shoe": "UK shoe",
-        "guide_link_label": "The full sizing and fit guide",
-        "guide_close_label": "Close",
-        "guide_link_url": "/pages/size-guide",
-        "offer_label": "Exclusive offer — free UK delivery on a single pair"
+        "layout": "notes",
+        "eyebrow": "In practice",
+        "heading": "For a working week.",
+        "button_1_label": "Size guide",
+        "button_1_link": "/pages/size-guide",
+        "button_2_label": "Care & washing",
+        "button_2_link": "/pages/care-and-washing"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "title": "Rotate them",
+            "detail": "Two or three pairs across a week means each one dries properly between wears, which is also how you get the most life out of a membrane."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "title": "Check the boot fit once",
+            "detail": "They sit a little thicker than a cotton work sock. Worth one shift's attention if your boots are already tight over the instep."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "No conditioner, no tumble dryer",
+            "detail": "Fabric conditioner blocks a membrane and dryer heat degrades one. A cool wash and air-drying is the whole routine."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "limit": {
+      "type": "activity-limit",
+      "settings": {
+        "eyebrow": "What it will not do",
+        "heading": "Stated plainly.",
+        "body": "Breathable does not mean dry inside. Work hard enough, in a sealed boot, and you will produce sweat faster than any membrane can move it. This slows that down. It does not repeal it.",
+        "note": "Every limit we know about is published, not only this one.",
+        "link_label": "Read the rest",
+        "link_url": "/#limits"
       }
     },
-    "reviews": {
-      "type": "review-module",
+    "siblings": {
+      "type": "activity-siblings",
       "settings": {
-        "layout": "strip",
-        "color_scheme": "wash",
-        "pace": "tight",
-        "show_aggregate": true,
-        "eyebrow": "Reviews",
-        "aggregate_link_label": "Read every review",
-        "aggregate_link_url": "/pages/reviews"
+        "eyebrow": "Other ways people wear them",
+        "heading": "Same sock, different day."
+      },
+      "blocks": {
+        "activity_01": {
+          "type": "activity",
+          "settings": {
+            "title": "Hiking",
+            "condition": "Boots that wet out four hours into a long day in the hills.",
+            "url": "/pages/hiking"
+          }
+        },
+        "activity_02": {
+          "type": "activity",
+          "settings": {
+            "title": "Walking",
+            "condition": "Wet grass at eight in the morning, in shoes that were never waterproof.",
+            "url": "/pages/walking"
+          }
+        },
+        "activity_03": {
+          "type": "activity",
+          "settings": {
+            "title": "Cycling & Commuting",
+            "condition": "Overshoes that leak at the ankle, and shoes still wet at home time.",
+            "url": "/pages/cycling-and-commuting"
+          }
+        },
+        "activity_04": {
+          "type": "activity",
+          "settings": {
+            "title": "Running & Trail",
+            "condition": "Cold, soaked feet on long winter runs and wet trails.",
+            "url": "/pages/running-and-trail"
+          }
+        }
+      },
+      "block_order": [
+        "activity_01",
+        "activity_02",
+        "activity_03",
+        "activity_04"
+      ]
+    },
+    "close": {
+      "type": "activity-close",
+      "settings": {
+        "heading": "One sock. Long shifts, five days a week.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "How it compares",
+        "secondary_link": "/#comparison",
+        "trade_prefix": "Buying for a team?",
+        "trade_label": "Trade enquiries",
+        "trade_link": "/pages/partner-with-us"
       }
-    },
-    "faq": {
-      "type": "faq-accordion",
-      "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "faq",
-        "one_at_a_time": false,
-        "emit_schema": true,
-        "eyebrow": "Questions",
-        "heading": "Common questions",
-        "help_prefix": "Something not here?",
-        "help_label": "Phone or email us",
-        "help_link": "/pages/contact",
-        "cta_link": "/products/hydrosox-waterproof-socks",
-        "cta_label": "Buy a pair"
-      },
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "Are waterproof socks good for work boots?",
-            "answer": "<p>Yes, and mostly for a reason people don’t expect. A safety boot already keeps rain out. What it can’t do is let moisture from your foot escape across a ten-hour shift, and that’s the half these deal with.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "What socks do you wear with wellies?",
-            "answer": "<p>A waterproof sock is a sensible choice, because wellies have plenty of room and no breathability at all. Feet get wet inside wellies from the inside far more often than from the outside.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Will they fit inside safety boots?",
-            "answer": "<p>They’re about the bulk of a thick work sock, so they replace one rather than going over it. Safety boots have a fixed toe cap with no give, so if you’re between two sizes take the bigger.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "How long do they last on site?",
-            "answer": "<p>Longer than a cheap pair and shorter than a boot. Rubbing inside a boot and the wrong wash cycle finish a waterproof sock off long before age does — cool wash, no softener, air dry, and never a tumble dryer or a radiator.</p>"
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "What are the best socks for standing all day?",
-            "answer": "<p>Something that deals with moisture rather than just adding padding. Cushioning helps your joints. It does nothing about a sealed boot keeping a day’s worth of sweat against your skin.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5"
-      ]
-    },
-    "guides": {
-      "type": "related-guides",
-      "settings": {
-        "blog": "guides",
-        "tag": "all",
-        "count": 2,
-        "color_scheme": "paper",
-        "pace": "base",
-        "eyebrow": "Guides",
-        "heading": "Worth reading first.",
-        "link_label": "All guides",
-        "link_url": "/blogs/guides"
-      }
-    },
-    "durability": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "ink",
-        "layout": "boxes",
-        "numbered": true,
-        "eyebrow": "Durability",
-        "heading": "Why the cheap pair failed",
-        "lede": "<p>Most cheap waterproof socks don’t fail because the waterproof layer is bad. They fail for three reasons, and two of them are avoidable.</p>",
-        "link_label": "What damages the waterproof layer",
-        "link_url": "/pages/care-and-washing",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "There was no waterproof layer",
-            "body": "<p>A lot of what’s sold as waterproof is a treated knit that shrugs off light rain and then wets through. If a listing doesn’t name a waterproof layer, that’s usually why. Ours is Porelle®, named on every page.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "The outside wore through first",
-            "body": "<p>Inside a work boot the rubbing is constant. The outer knit takes that, and a thin one wears through to the waterproof layer in weeks. Three layers exist so the middle one is never the wear surface.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "It went in the tumble dryer",
-            "body": "<p>The most common way a waterproof sock dies and the least discussed. Heat and fabric softener finish one off far faster than a building site does. Cool wash, no softener, air dry.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
-    },
-    "fit": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "cards",
-        "numbered": false,
-        "eyebrow": "Fit",
-        "heading": "Check the boot before you order",
-        "lede": "<p>Safety boots have a fixed toe cap with no give in it. That’s the one thing worth checking before you buy.</p>",
-        "link_label": "The sizes in centimetres",
-        "link_url": "/pages/size-guide",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "About the same as a thick work sock",
-            "body": "<p>If you already wear thick socks in your boots, these replace them rather than going over them. If you wear thin socks in a snug boot, allow for the difference.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "Between two sizes, go up",
-            "body": "<p>A sock that grips your toes inside a steel toe cap is uncomfortable by hour three and hard on the waterproof layer.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "Wellies",
-            "body": "<p>No fit problem at all. Wellies have room to spare, which is why a waterproof sock inside a welly is one of the more sensible things you can do with one.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
-    },
-    "warranty": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "wash",
-        "layout": "split",
-        "numbered": false,
-        "eyebrow": "If something goes wrong",
-        "heading": "Where you stand",
-        "link_label": "Where you stand if it’s a fault",
-        "link_url": "/pages/returns-and-refunds",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "A fault isn’t the same as wear",
-            "body": "<p>A seam letting water through in the first few weeks of normal use is a fault. Thinning at the heel after months on site is wear. We don’t charge for returning faulty goods.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "Thirty days to reject outright",
-            "body": "<p>Under the Consumer Rights Act 2015, goods have to be of satisfactory quality, fit for purpose and as described. Within thirty days of delivery you can reject them for a full refund.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "Six months where we have to prove otherwise",
-            "body": "<p>Within six months of delivery a fault is assumed to have been there from the start unless we can show it wasn’t.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
-    },
-    "problem": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "steps",
-        "numbered": false,
-        "eyebrow": "The problem",
-        "heading": "Ten hours in a boot",
-        "lede": "<p>A safety boot is built to keep water and everything else out. Nothing about it is built to let anything back out again.</p>",
-        "mirror": false
-      },
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "title": "Wet from the inside by lunchtime",
-            "body": "<p>Your foot produces a serious amount of moisture across a ten-hour shift. In a sealed boot most of it stays there, which is why your feet are wet on dry days too.</p>"
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "title": "Damp skin, all winter",
-            "body": "<p>Skin that stays damp for months softens, splits and stops recovering overnight. That’s the real cost of this, and it isn’t comfort.</p>"
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "title": "Rain and standing water on top of that",
-            "body": "<p>Sites flood, ditches fill and wellies get overtopped. The boot handles some of it. The rest arrives anyway.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3"
-      ]
     }
   },
   "order": [
     "breadcrumb",
     "hero",
-    "specs",
     "problem",
-    "durability",
-    "fit",
-    "reviews",
+    "answer",
+    "in_use",
     "buy",
-    "warranty",
-    "faq",
-    "guides",
+    "notes",
+    "limit",
     "siblings",
     "close"
   ]

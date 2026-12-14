@@ -1,0 +1,41 @@
+{%- comment -%}
+  Sitemap 1.9 — redesign <WuduStrip/>. A short strip, not a full section: wudu
+  is the secondary positioning, and homepage weight would reframe the store as
+  a faith brand for the primary audience (R1 §4). The substance is on
+  /pages/wudu-socks. A centred statement on white, between the price
+  comparison and the order block.
+
+  [CONFIRM C3] The copy says a UK scholar has examined the socks. That is a
+  stronger statement than the uncertified wording, and launchGates.wudu is
+  still false in the redesign — keep it in step with what is published on the
+  wudu page.
+
+  The button's class string is the redesign's
+  cn(buttonVariants({ variant: "secondary" }), "mt-8 w-full py-3 …"), resolved
+  with tailwind-merge by scripts/redesign/btn.mjs.
+{%- endcomment -%}
+<section id="{{ section.settings.anchor | default: 'wudu' }}" class="scroll-mt-28">
+  <div class="shell pace-base flex flex-col items-center text-center">
+    <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+    <h2 class="type-h3 mt-3 max-w-[18ch] text-balance">{{ section.settings.heading }}</h2>
+    <p class="type-body mt-5 max-w-[52ch] text-pretty text-grey">{{ section.settings.body }}</p>
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link }}" class="inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-wash text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep type-nav min-h-12 min-w-36 px-6 font-semibold lg:py-0 mt-8 w-full py-3 whitespace-normal sm:w-auto lg:h-auto lg:min-h-11">{{ section.settings.cta_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wudu strip",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "wudu" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Made for wudu too" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wipe over them instead of washing your feet." },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "How masah works, and what the scholar said" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "/pages/wudu-socks#certification" }
+  ],
+  "presets": [{ "name": "Wudu strip" }]
+}
+{% endschema %}

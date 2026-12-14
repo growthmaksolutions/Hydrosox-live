@@ -1,14 +1,19 @@
-{%- comment -%} Standard page content. {%- endcomment -%}
-<section class="hs-scheme-{{ section.settings.color_scheme }}">
-  <div class="hs-shell hs-pace-base">
-    <header class="hs-page__head">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
-      {%- endif -%}
-      <h1 class="hs-h1 hs-measure-19 hs-balance hs-page__title">{{ page.title }}</h1>
-    </header>
+{%- comment -%}
+  Standard page (templates/page.json — any page without its own template):
+  the redesign's page head, then the body as long-form prose on a readable
+  measure.
+{%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme -%}
+<section class="{% render 'scheme', scheme: scheme, part: 'panel' %}">
+  <div class="shell pace-base">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1 class="type-h1 max-w-[19ch] text-balance{% if section.settings.eyebrow != blank %} mt-3{% endif %}">{{ page.title }}</h1>
     {%- if page.content != blank -%}
-      <div class="hs-body hs-rte hs-measure-54 hs-pretty">{{ page.content }}</div>
+      <div class="{% render 'prose-class' %} type-body mt-10 max-w-[62ch] text-pretty lg:mt-14 {% render 'scheme', scheme: scheme, part: 'muted' %}">
+        {{ page.content }}
+      </div>
     {%- endif -%}
   </div>
 </section>

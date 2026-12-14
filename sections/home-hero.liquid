@@ -1,0 +1,121 @@
+{%- comment -%}
+  Sitemap 1.3 — redesign <Hero/>. The core promise, the price and the ask
+  inside one screen. Type on white, the product in one large rounded tile
+  beside it, four spec tiles underneath. On phones the type comes first so
+  the buy button stays above the fold; the photo follows.
+
+  The headline wipes up from behind its own baseline on load (.hero-line) and
+  animates transform ONLY — it is the LCP element, and a fade would be paid
+  for in Core Web Vitals. Supporting copy may fade (.hero-rise).
+
+  Blocks: proof (a ticked fact under the buttons), spec (a tile underneath).
+{%- endcomment -%}
+<section class="relative isolate">
+  <div class="shell pt-6 pb-2 sm:pt-8 lg:pt-10">
+    <div class="grid gap-4 lg:grid-cols-12 lg:gap-5">
+      <div class="flex flex-col justify-center py-6 sm:py-10 lg:col-span-7 lg:py-16 lg:pr-8">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow hero-rise text-blue-deep">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h1 class="type-display-xl mt-4 text-balance">
+          <span class="hero-line"><span class="block">{{ section.settings.heading_line_1 }} </span></span>
+          {%- if section.settings.heading_line_2 != blank -%}
+            <span class="hero-line"><span class="block [animation-delay:90ms]">{{ section.settings.heading_line_2 }}</span></span>
+          {%- endif -%}
+        </h1>
+
+        {%- if section.settings.body != blank -%}
+          <p class="type-hero-body hero-rise mt-5 max-w-[42ch] text-pretty text-grey [animation-delay:260ms] sm:mt-6">
+            {{- section.settings.body -}}
+          </p>
+        {%- endif -%}
+
+        <div class="hero-rise mt-7 [animation-delay:420ms] sm:mt-9">
+          <div class="flex flex-wrap items-center gap-3">
+            {%- if section.settings.cta_label != blank -%}
+              <a href="{{ section.settings.cta_link }}" class="{% render 'btn', size: 'lg', class: 'w-full sm:w-auto' %}">{{ section.settings.cta_label }}</a>
+            {%- endif -%}
+            {%- if section.settings.secondary_label != blank -%}
+              <a href="{{ section.settings.secondary_link }}" class="{% render 'btn', variant: 'secondary', size: 'lg', class: 'w-full sm:w-auto' %}">{{ section.settings.secondary_label }}</a>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Proof facts — plain text with a tick: facts, not controls. {%- endcomment -%}
+          <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 sm:mt-6">
+            {%- for block in section.blocks -%}
+              {%- if block.type != 'proof' -%}{%- continue -%}{%- endif -%}
+              <li class="type-caption flex items-center gap-1.5 text-grey" {{ block.shopify_attributes }}>
+                {%- render 'icon', name: 'check', class: 'size-3.5 shrink-0 text-blue', stroke: 2.5 -%}
+                {{ block.settings.text }}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+
+      {%- comment -%}
+        The source is a 1:1 studio shot with the socks spanning y 45–935 of
+        1000, so the tile is square on desktop (no crop) and 9:8 on phones,
+        positioned to land on the full sock span (45 / 111 = 41%).
+      {%- endcomment -%}
+      <div class="hero-plate relative aspect-[9/8] overflow-hidden rounded-panel bg-wash lg:col-span-5 lg:aspect-square">
+        {%- render 'media',
+          image: section.settings.image,
+          fallback: 'Buy_More_Save_MoreUsers.jpg',
+          alt: section.settings.image_alt,
+          sizes: '(min-width: 1024px) 45vw, 100vw',
+          class: 'object-cover object-[50%_41%] lg:object-center',
+          fill: true,
+          priority: true
+        -%}
+      </div>
+    </div>
+
+    {%- comment -%} Four checkable facts, held still — plain text, nothing to tap. {%- endcomment -%}
+    <dl class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-5 lg:grid-cols-4 lg:gap-5">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'spec' -%}{%- continue -%}{%- endif -%}
+        <div class="tile bg-wash p-4 sm:px-6 sm:py-6" {{ block.shopify_attributes }}>
+          <dt class="eyebrow text-ink-60">{{ block.settings.label }}</dt>
+          <dd class="type-h4 mt-1.5 text-pretty max-sm:text-[1.125rem] sm:mt-2">{{ block.settings.value }}</dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Waterproof socks" },
+    { "type": "text", "id": "heading_line_1", "label": "Headline, line 1", "default": "Dry feet on the hill," },
+    { "type": "text", "id": "heading_line_2", "label": "Headline, line 2", "default": "at work and for wudu." },
+    { "type": "textarea", "id": "body", "label": "Sub-head" },
+    { "type": "text", "id": "cta_label", "label": "Main button", "default": "Buy a pair — £20" },
+    { "type": "url", "id": "cta_link", "label": "Main button link", "info": "#buy scrolls to the order block on this page." },
+    { "type": "text", "id": "secondary_label", "label": "Second button", "default": "See how they work" },
+    { "type": "url", "id": "secondary_link", "label": "Second button link" },
+    { "type": "image_picker", "id": "image", "label": "Product photograph", "info": "Square works best. Empty uses the bundled studio shot." },
+    { "type": "text", "id": "image_alt", "label": "Photograph description (alt text)" }
+  ],
+  "blocks": [
+    {
+      "type": "proof",
+      "name": "Proof fact",
+      "limit": 4,
+      "settings": [{ "type": "text", "id": "text", "label": "Fact" }]
+    },
+    {
+      "type": "spec",
+      "name": "Spec tile",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "value", "label": "Value" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Home hero" }]
+}
+{% endschema %}

@@ -15,3 +15,7 @@ node_modules/
 # Python
 __pycache__/
 *.pyc
+
+# Next.js redesign source and its reference guide (not theme files)
+hydrosox-redesign/
+NEXTJS-TO-SHOPIFY-MIGRATION-GUIDE.md

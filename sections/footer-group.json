@@ -8,282 +8,257 @@
  * ------------------------------------------------------------
  */
 {
-  "name": "t:section_groups.footer",
   "type": "footer",
+  "name": "Footer",
   "sections": {
+    "sticky_bar": {
+      "type": "sticky-buy-bar",
+      "settings": {
+        "enabled": true,
+        "everywhere": false,
+        "title": "HydroSox Waterproof Socks",
+        "note": "Free UK delivery on every order",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "watch": "#buy"
+      }
+    },
     "footer": {
       "type": "footer",
+      "settings": {
+        "legal_line": "HydroSox is a UK registered company. All prices in GBP and include VAT."
+      },
       "blocks": {
-        "col_shop": {
+        "f1": {
           "type": "column",
           "settings": {
-            "heading": "Shop",
-            "menu": ""
+            "heading": "Shop"
           }
         },
-        "shop_1": {
+        "f2": {
           "type": "column_link",
           "settings": {
             "label": "Waterproof Socks",
-            "link": "/pages/waterproof-socks"
+            "link": "/products/hydrosox-waterproof-socks"
           }
         },
-        "shop_6": {
+        "f3": {
           "type": "column_link",
           "settings": {
             "label": "Wudu Socks",
             "link": "/pages/wudu-socks"
           }
         },
-        "shop_2": {
+        "f4": {
           "type": "column_link",
           "settings": {
             "label": "Hiking & Walking",
-            "link": "/pages/hiking-and-walking"
+            "link": "/pages/hiking"
           }
         },
-        "shop_3": {
+        "f5": {
           "type": "column_link",
           "settings": {
             "label": "All Day in Boots",
             "link": "/pages/all-day-in-boots"
           }
         },
-        "shop_4": {
+        "f6": {
           "type": "column_link",
           "settings": {
             "label": "Cycling & Commuting",
             "link": "/pages/cycling-and-commuting"
           }
         },
-        "shop_5": {
+        "f7": {
           "type": "column_link",
           "settings": {
             "label": "Running & Trail",
             "link": "/pages/running-and-trail"
           }
         },
-        "col_explore": {
+        "f8": {
           "type": "column",
           "settings": {
-            "heading": "Explore",
-            "menu": ""
+            "heading": "Explore"
           }
         },
-        "explore_1": {
+        "f9": {
           "type": "column_link",
           "settings": {
             "label": "The Technology",
             "link": "/pages/technology"
           }
         },
-        "explore_2": {
+        "f10": {
           "type": "column_link",
           "settings": {
             "label": "Guides",
             "link": "/blogs/guides"
           }
         },
-        "explore_3": {
+        "f11": {
           "type": "column_link",
           "settings": {
             "label": "How to Make Masah",
             "link": "/pages/how-to-make-masah"
           }
         },
-        "explore_4": {
+        "f12": {
           "type": "column_link",
           "settings": {
             "label": "Reviews",
             "link": "/pages/reviews"
           }
         },
-        "explore_5": {
+        "f13": {
           "type": "column_link",
           "settings": {
             "label": "Care & Washing",
             "link": "/pages/care-and-washing"
           }
         },
-        "shop_7": {
+        "f14": {
           "type": "column_link",
           "settings": {
             "label": "Size Guide",
             "link": "/pages/size-guide"
           }
         },
-        "col_help": {
+        "f15": {
           "type": "column",
           "settings": {
-            "heading": "Help & Trade",
-            "menu": ""
+            "heading": "Help & Trade"
           }
         },
-        "help_5": {
+        "f16": {
           "type": "column_link",
           "settings": {
             "label": "FAQ",
             "link": "/pages/faq"
           }
         },
-        "help_6": {
+        "f17": {
           "type": "column_link",
           "settings": {
             "label": "Partner With Us",
             "link": "/pages/partner-with-us"
           }
         },
-        "col_company": {
+        "f18": {
           "type": "column",
           "settings": {
-            "heading": "Company",
-            "menu": ""
+            "heading": "Company"
           }
         },
-        "company_1": {
+        "f19": {
           "type": "column_link",
           "settings": {
             "label": "About HydroSox",
             "link": "/pages/about"
           }
         },
-        "company_2": {
-          "type": "column_link",
-          "settings": {
-            "label": "Our Partners",
-            "link": "/pages/our-partners"
-          }
-        },
-        "company_3": {
+        "f20": {
           "type": "column_link",
           "settings": {
             "label": "Press",
             "link": "/pages/press"
           }
         },
-        "company_4": {
+        "f21": {
           "type": "column_link",
           "settings": {
             "label": "Contact Us",
             "link": "/pages/contact"
           }
         },
-        "legal_1": {
+        "f22": {
           "type": "legal_link",
           "settings": {
-            "policy": "privacy",
             "label": "Privacy Policy",
-            "link": ""
+            "link": "/policies/privacy-policy"
           }
         },
-        "legal_2": {
+        "f23": {
           "type": "legal_link",
           "settings": {
-            "policy": "terms",
             "label": "Terms of Service",
-            "link": ""
+            "link": "/policies/terms-of-service"
           }
         },
-        "legal_3": {
+        "f24": {
           "type": "legal_link",
           "settings": {
-            "policy": "refund",
             "label": "Refund Policy",
-            "link": ""
+            "link": "/policies/refund-policy"
           }
         },
-        "legal_4": {
+        "f25": {
           "type": "legal_link",
           "settings": {
-            "policy": "shipping",
             "label": "Shipping Policy",
-            "link": ""
+            "link": "/policies/shipping-policy"
           }
         },
-        "legal_cookies": {
+        "f26": {
           "type": "legal_link",
           "settings": {
-            "policy": "custom",
             "label": "Cookie Policy",
             "link": "/pages/cookie-policy"
           }
         },
-        "legal_accessibility": {
+        "f27": {
           "type": "legal_link",
           "settings": {
-            "policy": "custom",
             "label": "Accessibility",
             "link": "/pages/accessibility"
           }
         }
       },
       "block_order": [
-        "col_shop",
-        "shop_1",
-        "shop_6",
-        "shop_2",
-        "shop_3",
-        "shop_4",
-        "shop_5",
-        "col_explore",
-        "explore_1",
-        "explore_2",
-        "explore_3",
-        "explore_4",
-        "explore_5",
-        "shop_7",
-        "col_help",
-        "help_5",
-        "help_6",
-        "col_company",
-        "company_1",
-        "company_2",
-        "company_3",
-        "company_4",
-        "legal_1",
-        "legal_2",
-        "legal_3",
-        "legal_4",
-        "legal_cookies",
-        "legal_accessibility"
-      ],
-      "settings": {
-        "color_scheme": "ink",
-        "company_heading": "",
-        "whatsapp": "+44 7441 396244",
-        "fineprint": "HydroSox is a UK registered company. All prices in GBP and include VAT."
-      }
-    },
-    "buybar": {
-      "type": "sticky-buy-bar",
-      "settings": {
-        "enabled": true,
-        "product_only": true,
-        "color_scheme": "paper",
-        "product": "",
-        "title": "HydroSox Waterproof Socks",
-        "note": "Exclusive offer: free UK delivery, even on a single pair",
-        "add_label": "Add to cart",
-        "cta_label": "Buy a pair",
-        "cta_link": "#buy",
-        "show_after": 80,
-        "hide_near_selector": "#buy"
-      }
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18",
+        "f19",
+        "f20",
+        "f21",
+        "f22",
+        "f23",
+        "f24",
+        "f25",
+        "f26",
+        "f27"
+      ]
     },
     "whatsapp": {
       "type": "whatsapp-button",
       "settings": {
         "enabled": true,
+        "everywhere": false,
         "number": "",
         "message": "Hi HydroSox — I have a question about your waterproof socks.",
-        "label": "",
-        "aria_label": "Message us on WhatsApp"
+        "aria_label": "Message HydroSox on WhatsApp"
       }
     }
   },
   "order": [
+    "sticky_bar",
     "footer",
-    "buybar",
     "whatsapp"
   ]
 }

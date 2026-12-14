@@ -1,0 +1,21 @@
+{%- comment -%}
+  A section eyebrow — the small label above a heading — in the redesign's
+  `eyebrow` style. Renders nothing when it only repeats the heading it labels
+  (several saved sections carry "How they work" over "How they work"); the
+  comparison ignores case and a trailing full stop.
+
+  Accepts:
+  - eyebrow: {String} The label. Nothing renders without it.
+  - heading: {String} The heading it sits above. Optional.
+  - class:   {String} Colour / spacing classes. Optional (default text-blue-deep).
+
+  {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: 'text-blue-deep' %}
+{%- endcomment -%}
+{%- liquid
+  assign eyebrow_key = eyebrow | strip_html | strip | downcase | replace: '’', "'"
+  assign heading_key = heading | strip_html | strip | downcase | replace: '’', "'"
+  assign eyebrow_stopped = eyebrow_key | append: '.'
+-%}
+{%- if eyebrow != blank and eyebrow_key != heading_key and eyebrow_stopped != heading_key -%}
+  <p class="eyebrow {{ class | default: 'text-blue-deep' }}">{{ eyebrow }}</p>
+{%- endif -%}

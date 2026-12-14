@@ -1,0 +1,895 @@
+/*
+ * HydroSox theme stylesheet — Tailwind v4 entry point.
+ *
+ * Built to assets/hs.css with `npm run build:css`. Do not edit assets/hs.css by
+ * hand: it is overwritten on every build.
+ *
+ * Everything below the source list is the redesign's src/app/globals.css,
+ * copied verbatim so the theme and the Next.js reference resolve every class
+ * to the same CSS. Theme-only additions are at the end of the file.
+ */
+@import "tailwindcss" source(none);
+
+/* Every place a class name can be written in this theme. */
+@source "../layout";
+@source "../sections";
+@source "../snippets";
+@source "../templates";
+@source "../assets/*.js";
+
+/*
+ * ============================================================================
+ * HYDROSOX DESIGN TOKENS
+ * Single source of truth. Rebranding is a change to this file, not to components.
+ *
+ * Palette is locked by the creative direction:
+ *   #0093FF  primary blue    CTA, links, interactive, active states, highlights ONLY
+ *   #0864A8  secondary blue  technical sections, diagrams, icons, supporting actions
+ *   #111111  primary dark    typography, dark backgrounds, footer
+ *   #FFFFFF  white           primary interface colour, breathing space
+ *   #69727D  accent grey     body copy, secondary labels, borders, dividers
+ *
+ * The interface stays predominantly white. Blue is an accent, never a surface.
+ *
+ * STYLE — "soft premium bento" (Dec 2026 redesign; DESIGN.md §2). Same five
+ * colours. Structure now comes from rounded PANELS floating on white and soft
+ * grey TILES inside them, not from full-bleed bands divided by hairlines.
+ * ============================================================================
+ */
+
+@theme {
+  /* --- Brand ---------------------------------------------------------- */
+  --color-blue: #0093ff;
+  --color-blue-deep: #0864a8;
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-grey: #69727d;
+
+  /* Tints derived from the five locked colours. No new hues introduced. */
+  --color-ink-80: #35383c;
+  --color-ink-60: #5a5d61;
+  /*
+   * Neutral tints, retuned for the bento style: `wash` is the tile and panel
+   * grey (the calm Apple-store grey), `wash-deep` its hover / pressed step.
+   * Hairlines are lighter than before — they divide rows inside a tile now,
+   * never sections.
+   */
+  --color-hairline: #e6e6eb;
+  --color-hairline-strong: #d2d2d7;
+  --color-wash: #f5f5f7;
+  --color-wash-deep: #e9e9ee;
+  --color-blue-wash: #edf6ff;
+
+  /*
+   * Photographic plate. Sampled from the supplied construction frames, NOT a
+   * sixth brand colour — it exists so the scrub canvas and its surround are the
+   * same value and the frame does not read as a rectangle pasted on the page.
+   * Never use it for UI. Regenerate it if the sequence is reshot:
+   * `npm run build:frames` prints the sampled value.
+   */
+  --color-plate: #e1ded7;
+
+  /*
+   * WhatsApp's own green, for the floating chat button only. A third-party
+   * mark's colour, not a sixth brand colour — never use it for HydroSox UI.
+   */
+  --color-whatsapp: #25d366;
+
+  /*
+   * On dark surfaces. Pick by the surface underneath, not by eye:
+   *   paper-70   secondary text on ink (#111). 12.4:1 — safe.
+   *   paper-80   secondary text on blue-deep (#0864A8). 4.6:1 — the lowest
+   *              tint that still clears AA on that surface; paper-70 lands at
+   *              3.9:1 and fails. Used by the comparison column.
+   *   paper-45   non-essential marks only (separators, disabled states).
+   *   rule-dark  hairlines. Never text.
+   */
+  --color-paper-70: rgba(255, 255, 255, 0.7);
+  --color-paper-80: rgba(255, 255, 255, 0.8);
+  --color-paper-45: rgba(255, 255, 255, 0.45);
+  --color-rule-dark: rgba(255, 255, 255, 0.14);
+
+  /* --- Type ------------------------------------------------------------
+   * Inter only. No secondary family. Hierarchy is carried by size, weight
+   * and tracking — the Apple / Arc'teryx approach — not by mixing typefaces.
+   */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Shape -------------------------------------------------------------
+   *   rounded-panel  a whole section lifted off the page (.panel)
+   *   rounded-tile   a card inside a section
+   *   rounded-inner  media or a control inside a tile
+   * Fluid, so a 390px phone does not get a 36px corner on a 358px panel.
+   */
+  --radius-panel: clamp(1.5rem, 1.2857rem + 1.0714vw, 2.25rem); /* 24 → 36 */
+  --radius-tile: clamp(1.25rem, 1.1071rem + 0.7143vw, 1.75rem); /* 20 → 28 */
+  --radius-inner: clamp(0.875rem, 0.8036rem + 0.3571vw, 1.125rem); /* 14 → 18 */
+
+  /* One elevation, for things that float over content (sticky bars, menus). */
+  --shadow-float: 0 1px 2px rgb(17 17 17 / 0.04), 0 12px 32px -8px rgb(17 17 17 / 0.12);
+
+  /* --- Motion ----------------------------------------------------------
+   * Built-in CSS easings are too weak to read as intentional.
+   *   ease-out     entering + exiting (the default choice)
+   *   ease-in-out  moving or morphing on screen
+   *   ease-drawer  drawers and sheets
+   * Never `ease-in` on UI: it delays the first frame, the one users watch closest.
+   * Motion here explains. It never decorates.
+   */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/*
+ * Duration budget. Tailwind v4 has no `--duration-*` theme namespace, so these
+ * are plain custom properties; in JSX use the bare value (`duration-160`).
+ *   press feedback 100-160ms · tooltips 125-200ms · dropdowns 150-250ms
+ *   overlays 200-500ms · reveals up to 700ms
+ * Anything over 300ms on an interactive element reads as sluggish.
+ */
+:root {
+  --duration-press: 160ms;
+  --duration-reveal: 640ms;
+
+  /* Sticky chrome height — anchors and scroll padding derive from this. */
+  --chrome: 6.5rem;
+
+  /*
+   * ---- Layout shell -------------------------------------------------------
+   * The page's content width and its gutters. The horizontal counterpart to
+   * the --pace-* scale below: pace sets vertical density, this sets the left
+   * and right edges, and the two vary independently.
+   *
+   * Applied through the `.shell` / `.shell-flush` classes. Never hand-write
+   * `max-w-[1600px] px-6 lg:px-10 xl:px-16` in a component — that pair of
+   * values was previously typed out in seventeen places and had already
+   * drifted into four different gutters, which put the header logo, the
+   * footer, the hero's spec ribbon and the product panel on a different left
+   * edge from every section heading on the page above 1280px.
+   *
+   * The gutter is a custom property and not just padding on `.shell`, because
+   * three things need the same number and only one of them is padding:
+   *
+   *   .shell                 the page's own left and right edge
+   *   <Hero/> type column    tracks the shell's left edge while setting its
+   *                          own right gutter against the photograph
+   *   <ShopByActivity/>      full-bleed row media, which bleeds out by
+   *                          exactly one gutter via negative insets
+   *
+   * Stepped rather than fluid, unlike --pace-*: these are the values already
+   * shipped at each tier, so nothing between breakpoints moves.
+   */
+  --shell-max: 1440px;
+  /*
+   * Gutter steps up with the viewport. The base is the iPhone SE / 320px case
+   * and is deliberately the smallest value in the system: at 320px a 24px
+   * gutter leaves 272px of content, which is not enough for a price, a label
+   * and a value on one row without wrapping.
+   */
+  --page-gutter: 1rem; /* 16 — 320-375px */
+  --gutter: var(--page-gutter);
+
+  /*
+   * ---- Panels ---------------------------------------------------------------
+   * A `.panel` section sits inset from the viewport by --panel-inset, with
+   * --panel-gap above it. Inside a panel --gutter is reduced by the inset, so
+   * panel content keeps the SAME left edge as content on white — the panel's
+   * edge moves, the type does not. Floor of 1rem so text never crowds a
+   * rounded corner on a phone.
+   */
+  --panel-inset: 0.5rem;
+  --panel-gap: 0.5rem;
+
+  /*
+   * ---- Pacing scale -------------------------------------------------------
+   * A page where every section has the same vertical density reads as a
+   * template, however good the individual sections are. Rhythm is the fix:
+   * sections alternate between these four densities so the eye is pushed and
+   * released rather than fed a constant stream.
+   *
+   *   tight    dense, technical — spec and comparison blocks
+   *   base     the default editorial section
+   *   loose    breathing room after a dense block
+   *   vast     the held breath before or after a statement moment
+   *
+   * Use via the .pace-* classes below. Never hand-tune section padding in a
+   * component: that is how the rhythm drifted flat in the first place.
+   */
+  --pace-tight: clamp(3rem, 4.5vw, 4.5rem);
+  --pace-base: clamp(4rem, 7vw, 6.5rem);
+  --pace-loose: clamp(5rem, 9vw, 8.5rem);
+  --pace-vast: clamp(7rem, 12vw, 11rem);
+
+  /*
+   * ---- Type scale ---------------------------------------------------------
+   * The locked system. Sizes here are the SPEC VALUES, reached at desktop.
+   *
+   * Everything from H4 up is fluid: the spec figure is the clamp ceiling, hit
+   * at roughly 1440px and above, scaling down below that. An 84px display set
+   * literally would render about four characters per line on a 375px phone,
+   * so the ceiling is honoured and the floor is made usable — the proportions
+   * between steps hold at every width.
+   *
+   * Body sizes and below are FIXED at their spec value. Reading sizes should
+   * not scale with the viewport.
+   *
+   *   Element      Size  Weight  Leading  Tracking
+   *   Display XL   84    700     88       -3.5%
+   *   H1           72    700     76       -3%
+   *   H2           56    700     60       -2.5%
+   *   H3           38    700     44       -1.5%
+   *   H4           28    600     34       -1%
+   *   Hero Body    20    400     34       -0.2%
+   *   Body         18    400     30       0
+   *   Small Body   16    400     28       0
+   *   Navigation   14    500     20       0
+   *   Caption      14    500     22       0
+   *   Label        12    600     18       +0.18em
+   *
+   * Line heights are stored as unitless ratios derived from the spec pairs
+   * (88/84, 76/72, …) so they stay correct as the fluid sizes scale.
+   *
+   * ---- Mobile floors ------------------------------------------------------
+   * Every fluid step is a true two-point interpolation between its 320px value
+   * and its 1440px value: `clamp(min, b + m*vw, max)` where the middle term
+   * passes exactly through both ends. Guessing a vw multiplier instead is what
+   * left the display step at 44px on a 320px screen — five characters a line.
+   *
+   *   Step         320px   1440px
+   *   Display XL   34      84
+   *   H1           34      72
+   *   H2           28      56
+   *   H3           24      38
+   *   H4           20      28
+   *   Hero Body    17      20
+   *   Body         16      18
+   *
+   * Small Body and below stay fixed: 16px is the readability floor for body
+   * copy and 14px for supporting text, and neither should shrink with the
+   * viewport. Label is 12px and is only ever used for section eyebrows and
+   * index markers — never for information a reader needs.
+   */
+  --type-display-xl: clamp(2.125rem, 1.2321rem + 4.4643vw, 5.25rem); /* 34 → 84 */
+  --type-h1: clamp(2.125rem, 1.4464rem + 3.3929vw, 4.5rem); /* 34 → 72 */
+  --type-h2: clamp(1.75rem, 1.25rem + 2.5vw, 3.5rem); /* 28 → 56 */
+  --type-h3: clamp(1.5rem, 1.25rem + 1.25vw, 2.375rem); /* 24 → 38 */
+  --type-h4: clamp(1.25rem, 1.1071rem + 0.7143vw, 1.75rem); /* 20 → 28 */
+  --type-hero-body: clamp(1.0625rem, 1.0089rem + 0.2679vw, 1.25rem); /* 17 → 20 */
+  --type-body: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem); /* 16 → 18 */
+  --type-small-body: 1rem; /* 16 */
+  --type-nav: 0.875rem; /* 14 */
+  --type-caption: 0.875rem; /* 14 */
+  --type-label: 0.875rem; /* 14 — sentence-case kicker since the bento redesign */
+}
+
+/*
+ * Gutter steps. Five tiers, matching the device bands the layout is tested at:
+ *   base      320-375   16   iPhone SE and the small Androids
+ *   23.5rem   376-767   20   standard and large phones
+ *   48rem     768-1023  32   tablets
+ *   64rem     1024-1279 40   small desktop
+ *   80rem     1280+     64   desktop
+ */
+@media (width >= 23.5rem) {
+  :root {
+    --gutter: var(--page-gutter);
+    --page-gutter: 1.25rem; /* 20 */
+    --panel-inset: 0.625rem;
+    --panel-gap: 0.625rem;
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --gutter: var(--page-gutter);
+    --page-gutter: 2rem; /* 32 */
+    --panel-inset: 1rem;
+    --panel-gap: 1rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --gutter: var(--page-gutter);
+    --page-gutter: 2.5rem; /* 40 */
+    --panel-inset: 1.25rem;
+    --panel-gap: 1.25rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --gutter: var(--page-gutter);
+    --page-gutter: 4rem; /* 64 */
+    --panel-inset: 1.5rem;
+    --panel-gap: 1.5rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--chrome);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /*
+   * ---- Horizontal overflow guard ------------------------------------------
+   * `overflow-x: CLIP`, not `hidden`, and this distinction is load-bearing.
+   *
+   * `overflow-x: hidden` forces the computed `overflow-y` to `auto`, which
+   * makes the element a scroll container. Every `position: sticky` descendant
+   * then sticks to THAT container instead of the viewport — which would break
+   * the site header, the construction scrub pin and the product purchase rail
+   * all at once. `clip` suppresses the same overflow without creating a scroll
+   * container, so sticky keeps working.
+   *
+   * This is a safety net, not the fix. Anything that actually overflows is
+   * corrected at the element; the guard only stops a single stray pixel from
+   * producing a scrollbar across the whole document.
+   */
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Inter's contextual alternates and tabular figures: prices and specs
+       must align in columns, and `1` must not be mistaken for `l`. */
+    font-feature-settings:
+      "cv05" 1,
+      "cv11" 1,
+      "ss03" 1;
+  }
+
+  /*
+   * Replaced media never exceeds its box. `height: auto` alongside prevents
+   * the aspect ratio breaking when only one dimension is constrained.
+   */
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video,
+  canvas {
+    height: auto;
+  }
+
+  /*
+   * A grid or flex child's default `min-width: auto` refuses to shrink below
+   * its content, which is the single most common cause of a row pushing wider
+   * than the viewport — one long word or one `tabular` price is enough.
+   * Resetting it lets tracks actually honour `1fr` / `minmax(0, …)`.
+   */
+  :where(.grid, [class*="grid-cols"], .flex, [class*="flex-"]) > * {
+    min-width: 0;
+  }
+
+  /* Long unbroken strings — URLs, emails, product codes — wrap instead of
+     forcing a scrollbar. */
+  p,
+  li,
+  dd,
+  dt,
+  h1,
+  h2,
+  h3,
+  h4,
+  a,
+  span {
+    overflow-wrap: break-word;
+  }
+
+  /* Prices, quantities, measurements — anything that sits in a column. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * Section eyebrow — the spec-sheet voice. Identical to `.type-label`; kept as
+   * a named alias because it reads better at the call site.
+   */
+  .eyebrow {
+    font-size: var(--type-label);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-blue);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  /*
+   * ---- Type scale utilities -----------------------------------------------
+   * One class per step. Each carries size, weight, leading and tracking
+   * together, because those four are what make a step a step — splitting them
+   * across call sites is how a scale drifts back into ad-hoc values.
+   *
+   * These live in the COMPONENTS layer on purpose: any Tailwind utility
+   * (`font-semibold`, `tracking-tight`, `text-blue`) sits in the utilities
+   * layer and therefore overrides them without needing `!important`. Use the
+   * step first, then override only the one property that genuinely differs.
+   */
+  .type-display-xl {
+    font-size: var(--type-display-xl);
+    font-weight: 600;
+    line-height: 1.0476;
+    letter-spacing: -0.04em;
+  }
+  .type-h1 {
+    font-size: var(--type-h1);
+    font-weight: 600;
+    line-height: 1.0556;
+    letter-spacing: -0.035em;
+  }
+  .type-h2 {
+    font-size: var(--type-h2);
+    font-weight: 600;
+    line-height: 1.0714;
+    letter-spacing: -0.03em;
+  }
+  .type-h3 {
+    font-size: var(--type-h3);
+    font-weight: 600;
+    line-height: 1.1579;
+    letter-spacing: -0.022em;
+  }
+  .type-h4 {
+    font-size: var(--type-h4);
+    font-weight: 600;
+    line-height: 1.2143;
+    letter-spacing: -0.015em;
+  }
+  .type-hero-body {
+    font-size: var(--type-hero-body);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: -0.002em;
+  }
+  .type-body {
+    font-size: var(--type-body);
+    font-weight: 400;
+    line-height: 1.6667;
+    letter-spacing: 0;
+  }
+  .type-small-body {
+    font-size: var(--type-small-body);
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+  .type-nav {
+    font-size: var(--type-nav);
+    font-weight: 500;
+    line-height: 1.4286;
+    letter-spacing: 0;
+  }
+  .type-caption {
+    font-size: var(--type-caption);
+    font-weight: 500;
+    line-height: 1.5714;
+    letter-spacing: 0;
+  }
+  .type-label {
+    font-size: var(--type-label);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+
+  /*
+   * Blueprint rule: the 1px hairline that carries the engineering-document
+   * feel across the whole site. Used as borders, dividers and grid lines.
+   */
+  .rule-grid {
+    background-image:
+      linear-gradient(to right, var(--color-hairline) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-hairline) 1px, transparent 1px);
+    background-size: 100% 100%;
+  }
+
+  /*
+   * Scroll reveal. Enters from opacity 0 + a short lift — never from scale(0),
+   * because nothing in the real world appears from nothing. Driven by
+   * `animation-timeline: view()` where supported so it costs no JavaScript,
+   * and degrades to simply being visible where it is not.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /*
+   * ---- Layout shell -------------------------------------------------------
+   * One left edge and one right edge for the whole site. Every section, plus
+   * the announcement bar, the header, the breadcrumb and the footer, is laid
+   * out inside this — which is what makes a heading, a nav item and a footer
+   * column line up down a single axis at every width.
+   *
+   * `.shell` carries the gutters. `.shell-flush` carries the width cap only,
+   * for the two blocks whose content is deliberately edge-to-edge inside it
+   * and applies the gutter to its own children instead: the hero's spec
+   * ribbon (four cells that must divide the full container) and the product
+   * gallery (images that bleed to the container edge, captions that do not).
+   *
+   * Vertical density is NOT set here — that is the `.pace-*` scale below.
+   */
+  .shell,
+  .shell-flush {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--shell-max);
+  }
+
+  /*
+   * Safe areas: on a notched or gesture-bar device held in landscape, the
+   * inset can exceed the gutter, so the larger of the two wins. `env()`
+   * resolves to 0px where there is no inset, which makes this a no-op on
+   * every other device rather than a special case.
+   */
+  .shell {
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  /*
+   * ---- Panel ---------------------------------------------------------------
+   * A section lifted off the white page: inset, rounded, capped at the shell
+   * width. Put the ground on the same element (`panel bg-ink`, `panel
+   * bg-wash`). Consecutive panels stack with --panel-gap between them.
+   */
+  .panel {
+    --gutter: max(calc(var(--page-gutter) - var(--panel-inset)), 1rem);
+    margin-inline: max(var(--panel-inset), calc((100% - var(--shell-max)) / 2));
+    margin-top: var(--panel-gap);
+    border-radius: var(--radius-panel);
+    overflow: clip;
+  }
+
+  /* A card inside a section. Ground is set at the call site. */
+  .tile {
+    border-radius: var(--radius-tile);
+  }
+
+  /*
+   * ---- Touch target -------------------------------------------------------
+   * A standalone text link renders about 20px tall, which is half the 44px
+   * floor every platform guideline lands on (WCAG 2.5.5 AA, Apple HIG 44pt,
+   * Material 48dp). `.tap` grows the hit area to 44px without moving the text:
+   * inline-flex + centred alignment means the box grows symmetrically around
+   * the baseline rather than pushing the line down.
+   *
+   * Scoped below `lg` on purpose. Above it the input is a pointer, 44px of
+   * padding around every inline link would visibly loosen the desktop layout,
+   * and the brief is explicit that desktop does not change.
+   */
+  @media (width < 64rem) {
+    /*
+     * CAUTION — this is `inline-flex`, so a flex container, and it is a
+     * container ONLY below lg because of the query above.
+     *
+     * Flex discards whitespace-only text nodes and trims trailing whitespace on
+     * items, so inside a `.tap` a literal space and a JSX `{" "}` both survive
+     * into the DOM and render as nothing — that is how the announcement bar
+     * shipped "delivery over£34.99". A `gap` fixes it here and does nothing at
+     * desktop, where the element is plain inline and `gap` is inert.
+     *
+     * Separate the children of a multi-child `.tap` with U+00A0 (`&nbsp;`),
+     * which is a character rather than collapsible whitespace and therefore
+     * works on both sides of the breakpoint.
+     */
+    .tap {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+
+  /*
+   * Pacing utilities. See --pace-* above. These set vertical density only;
+   * horizontal gutters stay with `.shell` so the two can vary independently.
+   */
+  .pace-tight {
+    padding-block: var(--pace-tight);
+  }
+  .pace-base {
+    padding-block: var(--pace-base);
+  }
+  .pace-loose {
+    padding-block: var(--pace-loose);
+  }
+  .pace-vast {
+    padding-block: var(--pace-vast);
+  }
+
+  /*
+   * Editorial line reveal. Wipes the line up from behind its own baseline
+   * rather than fading it — the mask reads as typesetting, not as a web
+   * animation, which is the difference between "premium" and "animated".
+   * Requires a wrapping element with overflow hidden; .reveal-line provides it.
+   */
+  .reveal-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal-line > * {
+        animation: line-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 10% entry 70%;
+      }
+
+      /*
+       * Staggered entry for a list of peers. Delay is expressed as a negative
+       * animation-range shift rather than animation-delay, because scroll
+       * timelines are progress-driven — a time delay would never resolve.
+       */
+      .stagger > *:nth-child(1) {
+        animation-range: entry 5% entry 55%;
+      }
+      .stagger > *:nth-child(2) {
+        animation-range: entry 12% entry 62%;
+      }
+      .stagger > *:nth-child(3) {
+        animation-range: entry 19% entry 69%;
+      }
+      .stagger > *:nth-child(4) {
+        animation-range: entry 26% entry 76%;
+      }
+      .stagger > *:nth-child(5) {
+        animation-range: entry 33% entry 83%;
+      }
+    }
+  }
+
+  @keyframes line-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.9em);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /*
+   * ---- Hero entrance ------------------------------------------------------
+   * The page's one authored moment. Everything else on the page enters on
+   * scroll or not at all; this is the only choreographed sequence, and it is
+   * here because the hero is the only section a visitor is guaranteed to see.
+   *
+   * It runs on LOAD, not on `animation-timeline: view()`. A view timeline is
+   * driven by scroll progress, and content that is already on screen at first
+   * paint is past its entry range before it has a frame — so a scroll reveal in
+   * a hero can never play, by construction. The rest of the page keeps the
+   * scroll-driven `.reveal` / `.reveal-line` utilities above, which are correct
+   * for content that genuinely enters.
+   *
+   * `.hero-line` wipes a line of display type up from behind its own baseline.
+   * It animates transform ONLY. The headline is the LCP element, and starting
+   * it at `opacity: 0` would push the metric out by the length of the
+   * animation — a fade here is paid for in Core Web Vitals.
+   */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  /*
+   * Supporting copy may fade, because none of it is the LCP candidate. Stagger
+   * is per-element via an `[animation-delay:*]` utility at the call site, so
+   * the sequence is readable in the markup rather than encoded as nth-child
+   * rules that break the moment an element is inserted.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-line > * {
+      animation: hero-line-rise 700ms var(--ease-out) both;
+    }
+
+    .hero-rise {
+      animation: hero-fade-rise 600ms var(--ease-out) both;
+    }
+
+    /*
+     * The plate settles rather than arrives — it is already at full opacity on
+     * the first frame, so it neither delays nor disqualifies itself as LCP.
+     */
+    .hero-plate img {
+      animation: hero-plate-settle 900ms var(--ease-out) both;
+    }
+  }
+
+  @keyframes hero-line-rise {
+    from {
+      transform: translateY(1.05em);
+    }
+  }
+
+  @keyframes hero-fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes hero-plate-settle {
+    from {
+      transform: scale(1.04);
+    }
+  }
+
+  /*
+   * The spec marquee that lived here has been removed along with the component
+   * that used it. Constant motion carries no meaning and never resolves, and
+   * putting the page's hard specifications on a moving belt made the one thing
+   * a sceptical reader came to check the one thing they had to wait for.
+   */
+}
+
+/*
+ * Reduced motion means fewer and gentler animations, not zero. Opacity and
+ * colour transitions aid comprehension and survive; movement does not.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+ * THEME-ONLY ADDITIONS
+ * Things the Next.js app gets from React or the framework, which a Liquid
+ * theme has to state in CSS.
+ * ========================================================================== */
+@layer base {
+  /* Toggled by JS for disclosure panels and dialogs. */
+  [hidden] {
+    display: none !important;
+  }
+
+  /*
+   * Shopify wraps every section in a div. A sticky element is confined to its
+   * parent, so the header's stickiness lives on its wrapper (the schema's
+   * "class") rather than on <header> inside it. Same for the buy bar.
+   */
+  .section-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  /* Native <details> marker off — the FAQ and folds draw their own chevron. */
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Skip link: visible only when focused by keyboard. */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 200;
+    border-radius: 9999px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.75rem 1.25rem;
+    font-size: var(--type-nav);
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+@layer components {
+  /*
+   * Rich text from the Shopify admin (richtext settings, page and article
+   * bodies) arrives as bare <p>, <a>, <ul>, <strong>. The redesign never had
+   * that problem — its copy is JSX — so these rules give admin HTML the same
+   * link treatment and paragraph rhythm the redesign's inline copy uses. Type
+   * size and colour come from the wrapper's utilities.
+   */
+  .rte > * + * {
+    margin-top: 0.85em;
+  }
+  .rte a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-underline-offset: 4px;
+    transition: color 160ms var(--ease-out, ease-out), text-decoration-color 160ms ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rte a:hover {
+      color: var(--color-blue-deep);
+      text-decoration-color: var(--color-blue-deep);
+    }
+  }
+  .rte strong,
+  .rte b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .rte ul,
+  .rte ol {
+    padding-left: 1.25em;
+  }
+  .rte ul {
+    list-style: disc;
+  }
+  .rte ol {
+    list-style: decimal;
+  }
+  .rte li + li {
+    margin-top: 0.4em;
+  }
+  .rte h2,
+  .rte h3,
+  .rte h4 {
+    color: var(--color-ink);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .rte img {
+    border-radius: var(--radius-tile, 1rem);
+  }
+}

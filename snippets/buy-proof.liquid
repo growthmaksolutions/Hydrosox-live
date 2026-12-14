@@ -1,0 +1,44 @@
+{%- comment -%}
+  Redesign <BuyProof/> — the proof strip under every buy button. The puddle
+  clip from the product film, muted and looping, labelled as our own film: it
+  SHOWS the product in water and claims nothing about the result. Reduced
+  motion: the clip never autoplays; the poster stands in (hs-buy.js removes
+  the autoplay attribute and pauses it before it starts).
+
+  settings  the section's settings: proof_title, proof_facts (one per line),
+            proof_video_file / proof_poster_file (theme assets)
+  class     extra classes (the reference merges a className)
+  ground    'paper' when the strip sits on a grey ground
+{%- endcomment -%}
+{%- liquid
+  assign facts = settings.proof_facts | newline_to_br | split: '<br />'
+  if ground == 'paper'
+    assign bg = 'bg-paper'
+  else
+    assign bg = 'bg-wash'
+  endif
+-%}
+{%- if settings.proof_title != blank or settings.proof_facts != blank -%}
+  <div class="tile flex items-center gap-4 {{ bg }} p-2.5 pr-4 {{ class }}">
+    {%- if settings.proof_video_file != blank -%}
+      <div class="relative aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-inner bg-wash-deep sm:w-16">
+        <video src="{{ settings.proof_video_file | asset_url }}" poster="{{ settings.proof_poster_file | asset_url }}" autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="absolute inset-0 size-full object-cover" data-loop-clip></video>
+      </div>
+    {%- endif -%}
+    <div class="min-w-0">
+      {%- if settings.proof_title != blank -%}
+        <p class="type-caption font-semibold text-ink-60">{{ settings.proof_title }}</p>
+      {%- endif -%}
+      <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
+        {%- for fact in facts -%}
+          {%- assign fact = fact | strip -%}
+          {%- if fact == blank -%}{%- continue -%}{%- endif -%}
+          <li class="type-caption flex items-center gap-1.5 text-ink">
+            {%- render 'icon', name: 'check', class: 'size-3.5 shrink-0 text-blue', stroke: 2.5 -%}
+            {{ fact }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}

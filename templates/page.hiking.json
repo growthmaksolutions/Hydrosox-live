@@ -1,0 +1,644 @@
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "color_scheme": "paper",
+        "home_label": "Home",
+        "parent_label": "HydroSox Waterproof Socks",
+        "parent_url": "/products/hydrosox-waterproof-socks",
+        "current_label": "Hiking",
+        "aria_label": "Breadcrumb"
+      }
+    },
+    "hero": {
+      "type": "activity-hero",
+      "settings": {
+        "index": "01",
+        "eyebrow": "Shop by use",
+        "heading": "Four hours in, the boot gives up.",
+        "lede": "Every waterproof boot wets out eventually — the outer soaks, the membrane stops breathing, and there is nowhere on a hill to dry anything. This is the layer that is still working when that happens.",
+        "image_fallback": "activity-hiking.webp",
+        "image_alt": "Close on a walker's white HydroSox crew socks and low approach shoes on a rocky mountain path, trekking pole planted, a green valley and peaks behind.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "See how it is built",
+        "secondary_link": "/#construction",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns"
+      },
+      "blocks": {
+        "spec_01": {
+          "type": "spec",
+          "settings": {
+            "label": "Waterproof layer",
+            "value": "Porelle® membrane"
+          }
+        },
+        "spec_02": {
+          "type": "spec",
+          "settings": {
+            "label": "Build",
+            "value": "Three layers"
+          }
+        },
+        "spec_03": {
+          "type": "spec",
+          "settings": {
+            "label": "Sizes",
+            "value": "UK 3 to 14"
+          }
+        },
+        "spec_04": {
+          "type": "spec",
+          "settings": {
+            "label": "Price",
+            "value": "From £20 a pair"
+          }
+        }
+      },
+      "block_order": [
+        "spec_01",
+        "spec_02",
+        "spec_03",
+        "spec_04"
+      ]
+    },
+    "problem": {
+      "type": "activity-cards",
+      "settings": {
+        "layout": "problem",
+        "eyebrow": "The problem",
+        "heading": "Four ways a walk gets your feet wet",
+        "body": "Only one of these is the one boots are designed to stop, which is why good boots and wet feet are not a contradiction."
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "title": "Over the top",
+            "detail": "Wet grass, bracken and heather put water onto the boot from above, where the gusset and the laces are. Gaiters help. They do not seal."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "title": "The boot wets out",
+            "detail": "The outer fabric saturates, the membrane can no longer pass vapour, and the boot stops breathing. It is not leaking — it is full. This is the four-hour problem."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "Stream crossings and bog",
+            "detail": "There is a depth beyond which no footwear helps, and on wet British ground you meet it more often than the forecast suggests."
+          }
+        },
+        "point_04": {
+          "type": "point",
+          "settings": {
+            "title": "From the inside",
+            "detail": "Eight hours of walking produces a lot of vapour. Some of it condenses. By the afternoon, plenty of dry-footed walkers are damp anyway."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03",
+        "point_04"
+      ]
+    },
+    "answer": {
+      "type": "activity-answer",
+      "settings": {
+        "eyebrow": "What answers it",
+        "heading": "A layer that does not wet out.",
+        "body": "The membrane sits inside the sock rather than inside the boot, which changes where the waterproof line is drawn — and what happens when the boot fails.",
+        "link_label": "The three layers, in section",
+        "link_url": "/#construction",
+        "video_file": "wet-running.mp4",
+        "poster_file": "wet-running.webp",
+        "caption": "Our own film · Straight through the puddle"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "index": "01",
+            "title": "The boot can be soaked and the foot dry",
+            "detail": "Once the waterproof layer is on the foot, a saturated boot is uncomfortable rather than decisive. You stop planning the route around the puddles."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "index": "02",
+            "title": "It works with any boot, including the wrong one",
+            "detail": "Most people discover waterproof socks because their boots have started leaking. It is the cheapest useful thing to try before spending two hundred pounds."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "index": "03",
+            "title": "It is not a boot replacement",
+            "detail": "Said plainly here and on the homepage. If your footwear is wrong for the ground, this will not fix it. It solves wetness, not support, grip or ankle protection."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "in_use": {
+      "type": "activity-gallery",
+      "settings": {
+        "eyebrow": "In use",
+        "heading": "The same pair, in the conditions this page is about.",
+        "shot_brief": "Wet fell path, low cloud, boots mid-stride through standing water."
+      },
+      "blocks": {
+        "shot_01": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-hiking-01.webp",
+            "alt": "A walker standing on a rock ledge in black and grey HydroSox crew socks and brown hiking boots, a river valley and forested ridges below.",
+            "caption": "Stopped above the valley, boots on rock"
+          }
+        },
+        "shot_02": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-hiking-02.webp",
+            "alt": "Brown leather hiking boots and black HydroSox crew socks on a mossy forest trail, low sun coming through the trees.",
+            "caption": "Mossy trail, mid-step"
+          }
+        },
+        "shot_03": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-hiking-03.webp",
+            "alt": "Hiking boots on broken rock at sunset, black HydroSox crew socks above the boot collar, pines and a ridgeline behind.",
+            "caption": "Broken rock, last of the light"
+          }
+        },
+        "shot_04": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-hiking-04.webp",
+            "alt": "A walker sitting on a log in black HydroSox crew socks with trail shoes set down beside him, pines and hills behind.",
+            "caption": "Boots off at the top"
+          }
+        }
+      },
+      "block_order": [
+        "shot_01",
+        "shot_02",
+        "shot_03",
+        "shot_04"
+      ]
+    },
+    "objection": {
+      "type": "activity-cards",
+      "settings": {
+        "layout": "objection",
+        "eyebrow": "Blisters",
+        "heading": "What a dry foot does and does not prevent.",
+        "body": "Waterproof socks help with blisters. They do not prevent them, and any brand telling you otherwise is selling you something."
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "title": "Wet skin blisters more easily",
+            "detail": "Saturated skin softens and its resistance to friction drops sharply. Keeping the foot dry removes one of the three things a blister needs. That is a real and significant help."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "title": "Friction and fit still matter",
+            "detail": "The other two things are pressure and movement. A boot that rubs will still rub. A sock that bunches will still bunch. No membrane changes that."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "The one nobody mentions",
+            "detail": "On wet ground, fine grit washes in over the cuff and sits under the foot. Rinse both at the end of a wet day."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "fit": {
+      "type": "activity-fit",
+      "settings": {
+        "eyebrow": "Fit",
+        "heading": "Before you order, check the boot.",
+        "body": "This is the question most sellers skip and most returns come from. Waterproof socks are thicker than the socks you are used to.",
+        "link_label": "The size bands in centimetres",
+        "link_url": "/pages/size-guide"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "title": "Roughly a mid-weight sock",
+            "detail": "If your boots are already snug with a thick walking sock, they will be tight with these. If you wear a liner and a thick sock together, these replace both."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "title": "Take the larger band if you are between two",
+            "detail": "A size down grips the toes, which is uncomfortable and puts the membrane under tension at the points where it is stretched hardest."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "Lace pressure over the instep",
+            "detail": "A thicker sock changes where a boot loads. Give the laces one honest adjustment on the first walk rather than assuming the fit is wrong."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "buy": {
+      "type": "buy-block",
+      "settings": {
+        "anchor": "buy",
+        "eyebrow": "Order",
+        "heading": "Choose your colour and size",
+        "standfirst": "One price, whichever page you came in on.",
+        "default_colour": "Black",
+        "default_quantity": 2,
+        "note": "Most people buy two: one on, one drying.",
+        "cta_label": "Preorder",
+        "shipping": "Shipping: As soon as possible",
+        "image_fallback": "activity-hiking.webp",
+        "image_alt": "Close on a walker's white HydroSox crew socks and low approach shoes on a rocky mountain path, trekking pole planted, a green valley and peaks behind.",
+        "proof_title": "Our own film · Straight through the puddle",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns",
+        "proof_video_file": "wet-running.mp4",
+        "proof_poster_file": "wet-running.webp",
+        "guide_label": "Size guide",
+        "guide_heading": "Size guide",
+        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
+        "guide_how": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark.",
+        "guide_between": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane.",
+        "guide_link_label": "The full sizing and fit guide",
+        "guide_link_url": "/pages/size-guide"
+      },
+      "blocks": {
+        "colour_01": {
+          "type": "colour",
+          "settings": {
+            "value": "Black",
+            "swatch": "#111111",
+            "accent": "#111111"
+          }
+        },
+        "colour_02": {
+          "type": "colour",
+          "settings": {
+            "value": "Black / Grey",
+            "swatch": "#111111",
+            "accent": "#9aa1a8"
+          }
+        },
+        "colour_03": {
+          "type": "colour",
+          "settings": {
+            "value": "Black / Navy",
+            "swatch": "#111111",
+            "accent": "#1e3a72"
+          }
+        },
+        "colour_04": {
+          "type": "colour",
+          "settings": {
+            "value": "White",
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea"
+          }
+        },
+        "size_05": {
+          "type": "size",
+          "settings": {
+            "value": "S",
+            "sublabel": "UK 3-5",
+            "foot": "22.0 - 24.0 cm"
+          }
+        },
+        "size_06": {
+          "type": "size",
+          "settings": {
+            "value": "M",
+            "sublabel": "UK 6-8",
+            "foot": "24.5 - 26.5 cm"
+          }
+        },
+        "size_07": {
+          "type": "size",
+          "settings": {
+            "value": "L",
+            "sublabel": "UK 9-11",
+            "foot": "27.0 - 29.0 cm"
+          }
+        },
+        "size_08": {
+          "type": "size",
+          "settings": {
+            "value": "XL",
+            "sublabel": "UK 12-14",
+            "foot": "29.5 - 32.0 cm"
+          }
+        },
+        "tier_09": {
+          "type": "tier",
+          "settings": {
+            "label": "Single pair",
+            "quantity": 1,
+            "discount_pence": 0,
+            "badge": ""
+          }
+        },
+        "tier_10": {
+          "type": "tier",
+          "settings": {
+            "label": "Two pairs",
+            "quantity": 2,
+            "discount_pence": 301,
+            "badge": "Most popular"
+          }
+        },
+        "tier_11": {
+          "type": "tier",
+          "settings": {
+            "label": "Three pairs",
+            "quantity": 3,
+            "discount_pence": 701,
+            "badge": ""
+          }
+        },
+        "tier_12": {
+          "type": "tier",
+          "settings": {
+            "label": "Four pairs",
+            "quantity": 4,
+            "discount_pence": 1201,
+            "badge": ""
+          }
+        },
+        "tier_13": {
+          "type": "tier",
+          "settings": {
+            "label": "Five pairs",
+            "quantity": 5,
+            "discount_pence": 2001,
+            "badge": "Best value"
+          }
+        },
+        "detail_14": {
+          "type": "detail",
+          "settings": {
+            "label": "Delivery",
+            "text": "Free UK delivery on every order"
+          }
+        },
+        "detail_15": {
+          "type": "detail",
+          "settings": {
+            "label": "Sent from",
+            "text": "Our UK warehouse"
+          }
+        },
+        "detail_16": {
+          "type": "detail",
+          "settings": {
+            "label": "Returns",
+            "text": "14 days · free if faulty"
+          }
+        },
+        "detail_17": {
+          "type": "detail",
+          "settings": {
+            "label": "Pay with",
+            "text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
+          }
+        },
+        "link_18": {
+          "type": "link",
+          "settings": {
+            "label": "Full product details",
+            "url": "/products/hydrosox-waterproof-socks"
+          }
+        },
+        "link_19": {
+          "type": "link",
+          "settings": {
+            "label": "How it is built",
+            "url": "/#construction"
+          }
+        },
+        "link_20": {
+          "type": "link",
+          "settings": {
+            "label": "Delivery and sizing",
+            "url": "#hiking-faq"
+          }
+        }
+      },
+      "block_order": [
+        "colour_01",
+        "colour_02",
+        "colour_03",
+        "colour_04",
+        "size_05",
+        "size_06",
+        "size_07",
+        "size_08",
+        "tier_09",
+        "tier_10",
+        "tier_11",
+        "tier_12",
+        "tier_13",
+        "detail_14",
+        "detail_15",
+        "detail_16",
+        "detail_17",
+        "link_18",
+        "link_19",
+        "link_20"
+      ]
+    },
+    "faq": {
+      "type": "faq-accordion",
+      "settings": {
+        "color_scheme": "paper",
+        "anchor_id": "hiking-faq",
+        "source": "blocks",
+        "one_at_a_time": false,
+        "emit_schema": true,
+        "eyebrow": "Questions",
+        "heading": "The things people ask on this page.",
+        "lede": "<p>Answered with the same facts as the rest of this page.</p>",
+        "help_prefix": "Something not here?",
+        "help_label": "Phone or email us",
+        "help_link": "/#about",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "cta_note": ""
+      },
+      "blocks": {
+        "question_01": {
+          "type": "question",
+          "settings": {
+            "question": "Are waterproof socks good for hiking?",
+            "answer": "<p>Yes, and for a specific reason: a boot wets out after a few hours in British weather and there is nowhere on a hill to dry one. A membrane on the foot keeps working after the boot has stopped. They are not a replacement for boots — they do nothing for support, grip or ankle protection.</p>"
+          }
+        },
+        "question_02": {
+          "type": "question",
+          "settings": {
+            "question": "Do waterproof socks stop blisters?",
+            "answer": "<p>They remove one of the three things a blister needs. Wet skin softens and its resistance to friction drops sharply, so keeping the foot dry helps significantly — but pressure and movement are the other two, and a boot that rubs will still rub.</p>"
+          }
+        },
+        "question_03": {
+          "type": "question",
+          "settings": {
+            "question": "Can you wear waterproof socks with walking boots?",
+            "answer": "<p>Yes, and that is the intended use. Check the fit first: they sit at roughly the bulk of a mid-weight sock, so boots that are already snug with a thick walking sock will be tight with these. If you currently wear a liner and a thick sock together, these replace both.</p>"
+          }
+        },
+        "question_04": {
+          "type": "question",
+          "settings": {
+            "question": "Are waterproof socks better than waterproof boots?",
+            "answer": "<p>They are not a substitute. A boot carries you over the ground; a sock keeps the water off your foot. The useful comparison is what happens after four hours — a wet-out boot has stopped being waterproof, and the sock inside it has not.</p>"
+          }
+        },
+        "question_05": {
+          "type": "question",
+          "settings": {
+            "question": "What socks should I wear for hiking in the rain?",
+            "answer": "<p>Something that keeps working once your boots are soaked, which on a long British day they will be. Wear these next to the skin with nothing underneath — a liner sock beneath them fills the space the boot was fitted for.</p>"
+          }
+        },
+        "question_06": {
+          "type": "question",
+          "settings": {
+            "question": "Will my feet get sweaty on a long walk?",
+            "answer": "<p>Walking pace in British weather sits comfortably inside what the membrane can move. A steep sustained climb in mild air will exceed it, and then you will feel damp from the inside. That is arithmetic rather than a fault, and it is why the technology page publishes the limit.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_01",
+        "question_02",
+        "question_03",
+        "question_04",
+        "question_05",
+        "question_06"
+      ]
+    },
+    "limit": {
+      "type": "activity-limit",
+      "settings": {
+        "eyebrow": "What it will not do",
+        "heading": "Where it stops.",
+        "body": "Go in deeper than the cuff and water comes over the top, and no waterproof sock behaves otherwise. On a crossing that is above the ankle this buys you nothing — that is a gaiter and a boot problem, not a sock one.",
+        "note": "Every limit we know about is published, not only this one.",
+        "link_label": "Read the rest",
+        "link_url": "/#limits"
+      }
+    },
+    "siblings": {
+      "type": "activity-siblings",
+      "settings": {
+        "eyebrow": "Other ways people wear them",
+        "heading": "Same sock, different day."
+      },
+      "blocks": {
+        "activity_01": {
+          "type": "activity",
+          "settings": {
+            "title": "Walking",
+            "condition": "Wet grass at eight in the morning, in shoes that were never waterproof.",
+            "url": "/pages/walking"
+          }
+        },
+        "activity_02": {
+          "type": "activity",
+          "settings": {
+            "title": "All Day in Boots",
+            "condition": "Boots that keep the rain out and then seal the sweat in.",
+            "url": "/pages/all-day-in-boots"
+          }
+        },
+        "activity_03": {
+          "type": "activity",
+          "settings": {
+            "title": "Cycling & Commuting",
+            "condition": "Overshoes that leak at the ankle, and shoes still wet at home time.",
+            "url": "/pages/cycling-and-commuting"
+          }
+        },
+        "activity_04": {
+          "type": "activity",
+          "settings": {
+            "title": "Running & Trail",
+            "condition": "Cold, soaked feet on long winter runs and wet trails.",
+            "url": "/pages/running-and-trail"
+          }
+        }
+      },
+      "block_order": [
+        "activity_01",
+        "activity_02",
+        "activity_03",
+        "activity_04"
+      ]
+    },
+    "close": {
+      "type": "activity-close",
+      "settings": {
+        "heading": "One sock. Long days, wet ground.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "How it compares",
+        "secondary_link": "/#comparison",
+        "trade_prefix": "Buying for a team?",
+        "trade_label": "",
+        "trade_link": "/pages/partner-with-us"
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "hero",
+    "problem",
+    "answer",
+    "in_use",
+    "objection",
+    "fit",
+    "buy",
+    "faq",
+    "limit",
+    "siblings",
+    "close"
+  ]
+}

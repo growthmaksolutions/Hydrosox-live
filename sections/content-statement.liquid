@@ -1,0 +1,67 @@
+{%- comment -%}
+  Statement — redesign <Statement/> (content/sections.tsx): one thing, given a
+  whole block.
+
+  For the blocks whose entire content is a refusal: "we publish no test
+  figures yet", "we do not publish a figure for this". Setting those as a list
+  item would file the site's most unusual position under housekeeping. Do not
+  demote either to a caption to tighten a page.
+{%- endcomment -%}
+{%- assign ground = section.settings.ground -%}
+<section
+  {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+  class="{% render 'content-tone', ground: ground, part: 'panel' %}{% if section.settings.anchor != blank %} scroll-mt-28{% endif %}"
+  {{ section.shopify_attributes }}
+>
+  <div class="shell {{ section.settings.pace }}">
+    <div class="mx-auto max-w-[50rem] text-center">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow {% render 'content-tone', ground: ground, part: 'eyebrow' %}">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="type-h3 mt-3 text-balance">{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="type-body mx-auto mt-6 max-w-[58ch] text-pretty {% render 'content-tone', ground: ground, part: 'body' %}">
+          {{- section.settings.body -}}
+        </p>
+      {%- endif -%}
+      {%- if section.settings.note != blank -%}
+        <p class="type-caption mx-auto mt-8 max-w-[54ch] font-normal text-pretty {% render 'content-tone', ground: ground, part: 'body' %}">
+          {{- section.settings.note -}}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement",
+  "settings": [
+    {
+      "type": "select", "id": "ground", "label": "Ground",
+      "options": [
+        { "value": "paper", "label": "White" },
+        { "value": "wash", "label": "Grey panel" },
+        { "value": "blue-wash", "label": "Pale blue panel" },
+        { "value": "ink", "label": "Dark panel" }
+      ],
+      "default": "blue-wash"
+    },
+    {
+      "type": "select", "id": "pace", "label": "Spacing",
+      "options": [
+        { "value": "pace-tight", "label": "Tight" },
+        { "value": "pace-base", "label": "Standard" },
+        { "value": "pace-loose", "label": "Loose" }
+      ],
+      "default": "pace-loose"
+    },
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "body", "label": "Body" },
+    { "type": "textarea", "id": "note", "label": "Note" }
+  ],
+  "presets": [{ "name": "Statement" }]
+}
+{% endschema %}

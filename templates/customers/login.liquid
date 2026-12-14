@@ -1,31 +1,50 @@
-<section class="hs-scheme-paper">
-  <div class="hs-shell hs-pace-base hs-auth">
-    <h1 class="hs-h2 hs-balance hs-page__title">{{ 'customer.login.title' | t }}</h1>
-    <p class="hs-caption hs-muted">{{ 'customer.login.guest_note' | t }}</p>
-    {%- form 'customer_login', class: 'hs-auth__form' -%}
-      {%- if form.errors -%}
-        <p class="hs-form-error" role="alert">{{ form.errors | default_errors }}</p>
-      {%- endif -%}
-      <label class="hs-eyebrow hs-muted" for="hs-login-email">{{ 'customer.login.email' | t }}</label>
-      <input class="hs-field" id="hs-login-email" type="email" name="customer[email]" autocomplete="email" required>
-      <label class="hs-eyebrow hs-muted" for="hs-login-password">{{ 'customer.login.password' | t }}</label>
-      <input class="hs-field" id="hs-login-password" type="password" name="customer[password]" autocomplete="current-password">
-      {% render 'hs-button', label: 'customer.login.submit', style: 'primary', type: 'submit', full: true %}
-    {%- endform -%}
-    <p class="hs-caption">
-      <a class="hs-link" href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a>
-    </p>
+{%- comment -%}
+  Log in, plus the password-recovery form Shopify routes to the same page
+  (#recover). A centred grey tile — the account pages are utilities, not
+  statements, so they stay quiet.
+{%- endcomment -%}
+<section>
+  <div class="shell pace-base">
+    <div class="tile mx-auto max-w-[30rem] bg-wash px-6 py-8 sm:px-10 sm:py-10">
+      <div id="login" class="[&:has(~#recover:target)]:hidden">
+        <h1 class="type-h3 text-balance">{{ 'customer.login.title' | t }}</h1>
+        <p class="type-small-body mt-2 text-pretty text-ink-60">{{ 'customer.login.guest_note' | t }}</p>
+        {%- form 'customer_login', class: 'mt-8 flex flex-col gap-5' -%}
+          {% render 'form-errors', form: form %}
+          {%- assign l_email = 'customer.login.email' | t -%}
+          {%- assign l_password = 'customer.login.password' | t -%}
+          {% render 'form-field', id: 'login-email', label: l_email, name: 'customer[email]', type: 'email', autocomplete: 'email', required: true %}
+          {% render 'form-field', id: 'login-password', label: l_password, name: 'customer[password]', type: 'password', autocomplete: 'current-password' %}
+          <a href="#recover" class="tap type-caption -mt-2 w-fit font-medium text-ink-60 underline decoration-hairline-strong underline-offset-4 hover:text-ink">{{ 'customer.login.forgot' | t }}</a>
+          <button type="submit" class="mt-2 {% render 'btn', size: 'lg', class: 'w-full' %}">{{ 'customer.login.submit' | t }}</button>
+        {%- endform -%}
+        <p class="type-small-body mt-6 text-center">
+          <a href="{{ routes.account_register_url }}" class="tap font-medium text-blue-deep underline decoration-blue-deep/40 underline-offset-[6px] hover:decoration-blue-deep">{{ 'customer.login.create' | t }}</a>
+        </p>
+      </div>
+
+      {%- comment -%} Shown when the URL ends in #recover, or after a recover post. {%- endcomment -%}
+      <div id="recover" class="hidden target:block">
+        <h2 class="type-h3 text-balance">{{ 'customer.recover_password.title' | t }}</h2>
+        {%- form 'recover_customer_password', class: 'mt-8 flex flex-col gap-5' -%}
+          {%- if form.posted_successfully? -%}
+            <p role="status" class="type-small-body flex items-center gap-2 font-medium">
+              {% render 'icon', name: 'check', class: 'size-4 shrink-0 text-blue', stroke: 2.5 %}
+              {{ 'customer.recover_password.success' | t }}
+            </p>
+          {%- endif -%}
+          {% render 'form-errors', form: form %}
+          {%- assign l_email = 'customer.recover_password.email' | t -%}
+          {% render 'form-field', id: 'recover-email', label: l_email, name: 'email', type: 'email', autocomplete: 'email', required: true %}
+          <button type="submit" class="mt-2 {% render 'btn', size: 'lg', class: 'w-full' %}">{{ 'customer.recover_password.submit' | t }}</button>
+          {%- if form.posted_successfully? or form.errors -%}
+            <script>if (location.hash !== '#recover') location.hash = 'recover';</script>
+          {%- endif -%}
+        {%- endform -%}
+        <p class="type-small-body mt-6 text-center">
+          <a href="#login" class="tap font-medium text-ink-60 underline decoration-hairline-strong underline-offset-4 hover:text-ink">{{ 'customer.recover_password.cancel' | t }}</a>
+        </p>
+      </div>
+    </div>
   </div>
 </section>
-{% comment %}
-
-This file has been rewritten to preserve the original behavior.
-
----
-Changes:
-- from: "{% render 'hs-button', label: 'customer.login.submit' | t, style: 'primary',
-    type: 'submit', full: true %}"
-  to: "{% render 'hs-button', label: 'customer.login.submit', style: 'primary', type:
-    'submit', full: true %}"
-  position: 898..1000
-{% endcomment %}

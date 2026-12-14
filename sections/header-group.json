@@ -8,135 +8,92 @@
  * ------------------------------------------------------------
  */
 {
-  "name": "t:section_groups.header",
   "type": "header",
+  "name": "Header",
   "sections": {
     "announcement": {
       "type": "announcement-bar",
-      "blocks": {
-        "delivery": {
-          "type": "message",
-          "settings": {
-            "text": "Exclusive offer: free UK delivery — even on a single pair",
-            "link": "shopify://products/hydrosox-waterproof-socks",
-            "hide_on_mobile": false
-          }
-        },
-        "shop": {
-          "type": "message",
-          "settings": {
-            "text": "Shop the socks",
-            "link": "/#buy",
-            "hide_on_mobile": true
-          }
-        }
-      },
-      "block_order": [
-        "delivery",
-        "shop"
-      ],
       "settings": {
-        "color_scheme": "ink",
-        "divider": "/"
+        "text": "Free UK delivery on every order · 14-day returns"
       }
     },
     "header": {
       "type": "header",
+      "settings": {
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "/products/hydrosox-waterproof-socks",
+        "phone": ""
+      },
       "blocks": {
-        "shop": {
-          "type": "link",
-          "settings": {
-            "label": "Shop",
-            "link": "/products/hydrosox-waterproof-socks"
-          }
-        },
-        "activity": {
-          "type": "dropdown",
+        "nav1": {
+          "type": "menu",
           "settings": {
             "label": "Shop by Use",
             "link": "/#activity"
           }
         },
-        "act_wudu": {
-          "type": "dropdown_item",
+        "nav2": {
+          "type": "menu_item",
           "settings": {
-            "label": "Wudu & Masah",
-            "description": "Wudu at work, five times a day, without taking your socks off.",
-            "link": "/pages/wudu-socks",
-            "image_fallback": "activity-wudu-masah.webp",
-            "image_alt": "Pulling on a pair of white HydroSox while seated",
-            "focal_point": "50% 60%",
-            "full_width": true,
-            "image_zoom": 100
+            "label": "Hiking",
+            "link": "/pages/hiking",
+            "condition": "Boots that wet out four hours into a long day in the hills."
           }
         },
-        "act_hiking": {
-          "type": "dropdown_item",
+        "nav3": {
+          "type": "menu_item",
           "settings": {
-            "label": "Hiking & Walking",
-            "description": "Boots that wet out four hours into a long day in the hills.",
-            "link": "/pages/hiking-and-walking",
-            "image_fallback": "activity-hiking.webp",
-            "image_alt": "Hiking on a wet hillside in HydroSox waterproof socks",
-            "focal_point": "66% 52%",
-            "full_width": false,
-            "image_zoom": 210
+            "label": "Walking",
+            "link": "/pages/walking",
+            "condition": "Wet grass at eight in the morning, in shoes that were never waterproof."
           }
         },
-        "act_boots": {
-          "type": "dropdown_item",
+        "nav4": {
+          "type": "menu_item",
           "settings": {
             "label": "All Day in Boots",
-            "description": "Boots that keep the rain out and then seal the sweat in.",
             "link": "/pages/all-day-in-boots",
-            "image_fallback": "activity-all-day-in-boots.webp",
-            "image_alt": "A long shift in work boots wearing HydroSox waterproof socks",
-            "focal_point": "63% 45%",
-            "full_width": false,
-            "image_zoom": 150
+            "condition": "Boots that keep the rain out and then seal the sweat in."
           }
         },
-        "act_cycling": {
-          "type": "dropdown_item",
+        "nav5": {
+          "type": "menu_item",
           "settings": {
             "label": "Cycling & Commuting",
-            "description": "Overshoes that leak at the ankle, and shoes still wet at home time.",
             "link": "/pages/cycling-and-commuting",
-            "image_fallback": "activity-cycling-and-commuting.webp",
-            "image_alt": "Riding on a city road in HydroSox waterproof socks",
-            "focal_point": "52% 66%",
-            "full_width": false,
-            "image_zoom": 200
+            "condition": "Overshoes that leak at the ankle, and shoes still wet at home time."
           }
         },
-        "act_running": {
-          "type": "dropdown_item",
+        "nav6": {
+          "type": "menu_item",
           "settings": {
             "label": "Running & Trail",
-            "description": "Cold, soaked feet on winter miles, and blisters in a wet race.",
             "link": "/pages/running-and-trail",
-            "image_fallback": "activity-running-and-trail.webp",
-            "image_alt": "Running a wet winter trail in HydroSox waterproof socks",
-            "focal_point": "45% 56%",
-            "full_width": false,
-            "image_zoom": 180
+            "condition": "Cold, soaked feet on long winter runs and wet trails."
           }
         },
-        "technology": {
+        "nav7": {
+          "type": "link",
+          "settings": {
+            "label": "Wudu socks",
+            "link": "/pages/wudu-socks"
+          }
+        },
+        "nav8": {
           "type": "link",
           "settings": {
             "label": "Technology",
             "link": "/pages/technology"
           }
         },
-        "guides": {
+        "nav9": {
           "type": "link",
           "settings": {
             "label": "Guides",
             "link": "/blogs/guides"
           }
         },
-        "about": {
+        "nav10": {
           "type": "link",
           "settings": {
             "label": "About",
@@ -145,26 +102,17 @@
         }
       },
       "block_order": [
-        "shop",
-        "activity",
-        "act_wudu",
-        "act_hiking",
-        "act_boots",
-        "act_cycling",
-        "act_running",
-        "technology",
-        "guides",
-        "about"
-      ],
-      "settings": {
-        "color_scheme": "paper",
-        "nav_label": "Primary",
-        "show_search": true,
-        "mobile_breakpoint": "64",
-        "cta_label": "Shop HydroSox",
-        "cta_link": "/products/hydrosox-waterproof-socks",
-        "drawer_heading": "Menu"
-      }
+        "nav1",
+        "nav2",
+        "nav3",
+        "nav4",
+        "nav5",
+        "nav6",
+        "nav7",
+        "nav8",
+        "nav9",
+        "nav10"
+      ]
     }
   },
   "order": [

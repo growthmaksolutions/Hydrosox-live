@@ -1,0 +1,13 @@
+{%- comment -%}
+  Redesign <ArrowLink/> (content/sections.tsx): a text link with a trailing
+  arrow, for the one onward route a section offers.
+
+    {% render 'content-arrow-link', label: …, href: … %}
+{%- endcomment -%}
+<a
+  href="{{ href }}"
+  class="tap type-small-body inline-flex items-center gap-2 font-medium text-blue-deep transition-colors duration-160 ease-out hover:text-blue"
+>
+  {{- label -}}
+  {% render 'icon', name: 'arrow-right', class: 'size-4 shrink-0' %}
+</a>

@@ -1,0 +1,53 @@
+{%- comment -%}
+  Sitemap 2.3 — redesign <Breadcrumb/> on the product page: position for the
+  search-arriving visitor, and BreadcrumbList schema for the crawler.
+
+  Two levels: Home → the product. The collection is held out of navigation
+  until three or more products exist (and is noindexed), so a visible trail
+  through it would send a real visitor to a one-tile store. The schema matches
+  what is on screen — a BreadcrumbList claiming a level the page does not show
+  is a structured-data mismatch.
+
+  On white, no rule under it: the page's first object does the separating.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  if p == blank
+    assign p = section.settings.product
+  endif
+  assign current_label = section.settings.current_label | default: p.title
+  assign current_url = p.url | default: request.path
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ section.settings.home_label | json }}, "item": "{{ shop.url }}{{ routes.root_url }}" },
+      { "@type": "ListItem", "position": 2, "name": {{ current_label | json }}, "item": "{{ shop.url }}{{ current_url }}" }
+    ]
+  }
+</script>
+
+<nav aria-label="Breadcrumb" {{ section.shopify_attributes }}>
+  <ol class="type-caption shell flex flex-wrap items-center gap-x-2 gap-y-1 py-3 text-grey">
+    <li class="flex items-center gap-2">
+      <a href="{{ routes.root_url }}" class="tap -mx-1.5 px-1.5 font-normal transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue">{{ section.settings.home_label }}</a>
+      <span aria-hidden="true" class="text-hairline-strong">/</span>
+    </li>
+    <li class="flex items-center gap-2">
+      <span aria-current="page" class="font-normal text-ink">{{ current_label }}</span>
+    </li>
+  </ol>
+</nav>
+
+{% schema %}
+{
+  "name": "Product — breadcrumb",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Only used outside the product template." },
+    { "type": "text", "id": "home_label", "label": "Home label", "default": "Home" },
+    { "type": "text", "id": "current_label", "label": "Current page label", "info": "Leave empty to use the product title." }
+  ]
+}
+{% endschema %}

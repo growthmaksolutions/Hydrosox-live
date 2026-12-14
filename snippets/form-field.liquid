@@ -1,0 +1,20 @@
+{%- comment -%}
+  A labelled text field in the redesign's form language — the pill field of
+  the email capture, white on a grey tile (or grey on white with on_paper).
+
+  id, label, name, type (default text), autocomplete, value, required,
+  on_paper (bool: the field sits on white, so it takes the grey ground)
+{%- endcomment -%}
+<div class="flex flex-col gap-2">
+  <label for="{{ id }}" class="type-caption font-medium text-ink-60">{{ label }}</label>
+  <input
+    id="{{ id }}"
+    type="{{ type | default: 'text' }}"
+    name="{{ name }}"
+    {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+    {% if value != blank %}value="{{ value | escape }}"{% endif %}
+    {% if required %}required{% endif %}
+    {% if type == 'email' %}inputmode="email" autocapitalize="off" spellcheck="false"{% endif %}
+    class="type-small-body h-12 w-full rounded-full {% if on_paper %}bg-wash{% else %}bg-paper{% endif %} px-5 text-ink ring-1 ring-transparent outline-none placeholder:text-ink-60 focus-visible:ring-2 focus-visible:ring-blue sm:h-13"
+  >
+</div>

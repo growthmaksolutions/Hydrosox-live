@@ -1,31 +1,38 @@
 {%- comment -%}
-  Floating WhatsApp button.
+  Floating WhatsApp link — redesign <WhatsAppButton/>. A plain link, not a
+  widget: no third-party script, nothing loads until it is tapped.
 
-  Sits in the bottom-right corner on every page and opens a chat with the
-  number already filled in, carrying a message the visitor can send or edit.
-  wa.me wants the number as digits with the country code and no plus or
-  spaces, which is why the value is stripped rather than printed.
+  Placement rules from the 9 Dec CRO audit (§9), driven by hs-chrome.js:
+    - hidden over the first screen (until 60% of a viewport has scrolled),
+      where it sat on top of the full-width hero CTA on a 390px phone;
+    - lifts clear of the sticky buy bar only while the bar is showing (the bar
+      sets data-sticky-bar on <html>). From lg the bar is a narrow centred pill
+      that never reaches the corner, so the button stays put.
 
-  The number falls back to the one the footer already publishes, so there is a
-  single place to change it. Renders nothing without a number — an empty
-  bubble that opens WhatsApp with no recipient is worse than no bubble.
+  The redesign renders it on the homepage only; "Show on every page" restores
+  the live site's sitewide button.
+
+  The number falls back to the one the footer publishes, so there is a single
+  place to change it, and an optional message is prefilled. wa.me wants digits
+  with the country code and no plus. Renders nothing without a number.
+
+  [CONFIRM] The audit asks for reply hours ("usually replies within X hours,
+  Mon–Sat"). Add them to the accessible label when they are known.
 {%- endcomment -%}
-
 {%- liquid
   assign number = section.settings.number | default: settings.whatsapp_number
-  assign digits = number | replace: ' ', '' | replace: '+', '' | replace: '-', '' | replace: '(', '' | replace: ')', ''
+  assign digits = number | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')'
   assign show = false
   if section.settings.enabled and digits != blank
-    assign show = true
+    if template.name == 'index' or section.settings.everywhere
+      assign show = true
+    endif
   endif
 -%}
-
 {%- if show -%}
   {%- liquid
-    # The message is encoded on its own line. Liquid chains filters left to
-    # right, so `... | append: message | url_encode` encodes the whole string
-    # it has built by then — the scheme and the slashes included — and WhatsApp
-    # gets one long escaped blob instead of a link.
+    # Encoded on its own line: chaining `| url_encode` after the appends would
+    # escape the scheme and slashes as well.
     assign href = 'https://wa.me/' | append: digits
     if section.settings.message != blank
       assign encoded = section.settings.message | url_encode
@@ -33,64 +40,52 @@
     endif
   -%}
   <a
-    class="hs-wa"
     href="{{ href }}"
     target="_blank"
-    rel="noopener"
-    aria-label="{{ section.settings.aria_label | default: 'Message us on WhatsApp' | escape }}"
+    rel="noopener noreferrer"
+    aria-label="{{ section.settings.aria_label | default: 'Message HydroSox on WhatsApp' | escape }}"
+    tabindex="-1"
+    data-whatsapp
+    data-shown="false"
+    class="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-13 place-items-center rounded-full bg-whatsapp text-paper shadow-float sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] transition-[opacity,scale,translate] duration-200 ease-out active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.04] [html[data-sticky-bar=true]_&]:-translate-y-[5.75rem] sm:[html[data-sticky-bar=true]_&]:-translate-y-[4.75rem] lg:[html[data-sticky-bar=true]_&]:translate-y-0 opacity-100 data-[shown=false]:pointer-events-none data-[shown=false]:scale-95 data-[shown=false]:opacity-0"
     {{ section.shopify_attributes }}
   >
-    {%- comment -%}
-      The mark is inline rather than an image file: it has to sit on a coloured
-      disc at any size and it must not wait on a second request to appear.
-    {%- endcomment -%}
-    <svg class="hs-wa__glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
-      <path
-        fill="currentColor"
-        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.898 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
-      />
+    {%- comment -%} WhatsApp glyph (Simple Icons, CC0). {%- endcomment -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="size-7 fill-current">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
     </svg>
-    {%- if section.settings.label != blank -%}
-      <span class="hs-wa__label hs-caption">{{ section.settings.label }}</span>
-    {%- endif -%}
   </a>
 {%- endif -%}
 
 {% schema %}
 {
-  "name": "t:sections.whatsapp.name",
-  "class": "hs-wa-section",
+  "name": "WhatsApp button",
   "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show the button", "default": true },
     {
       "type": "checkbox",
-      "id": "enabled",
-      "label": "t:sections.whatsapp.enabled",
-      "default": true
+      "id": "everywhere",
+      "label": "Show on every page",
+      "info": "Off: homepage only, as in the redesign.",
+      "default": false
     },
     {
       "type": "text",
       "id": "number",
-      "label": "t:sections.whatsapp.number",
-      "info": "t:sections.whatsapp.number_info"
+      "label": "WhatsApp number",
+      "info": "Leave empty to use the number in Theme settings → Brand."
     },
     {
       "type": "textarea",
       "id": "message",
-      "label": "t:sections.whatsapp.message",
-      "info": "t:sections.whatsapp.message_info",
+      "label": "Prefilled message",
       "default": "Hi HydroSox — I have a question about your waterproof socks."
     },
     {
       "type": "text",
-      "id": "label",
-      "label": "t:sections.whatsapp.label",
-      "info": "t:sections.whatsapp.label_info"
-    },
-    {
-      "type": "text",
       "id": "aria_label",
-      "label": "t:sections.whatsapp.aria_label",
-      "default": "Message us on WhatsApp"
+      "label": "Accessible label",
+      "default": "Message HydroSox on WhatsApp"
     }
   ]
 }

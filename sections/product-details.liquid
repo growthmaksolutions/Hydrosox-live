@@ -1,0 +1,192 @@
+{%- comment -%}
+  Sitemap 2.10 - 2.14 — redesign <ProductDetails/>: the description and the
+  accordions.
+
+  LAYOUT — a bento: the description and its four headline facts in one large
+  wash tile, the two diagrams stacked beside it (moved down from the purchase
+  block, where they pushed the price off the first screen), then the
+  accordions in a tile of their own. mix-blend-multiply lets each drawing's
+  white ground take the tile's grey so only the drawing reads.
+
+  The accordions are native <details>: no JavaScript, correct semantics, and
+  they survive with the styles off. A Panel block opens an accordion; the Row
+  blocks directly after it are its rows. "Not published yet" is set apart, not
+  buried, so a buyer scanning for a missing term finds the answer as fast as a
+  number.
+
+  Closes with a buy CTA (CRO pass): the accordions are where doubt is
+  resolved, and the page's only other add-to-cart is a screen above.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  if p == blank
+    assign p = section.settings.product
+  endif
+  assign facts = section.blocks | where: 'type', 'fact'
+  assign figures = section.blocks | where: 'type', 'figure'
+  assign panels = section.blocks | where: 'type', 'panel'
+-%}
+<section id="{{ section.settings.anchor | default: 'details' }}" class="scroll-mt-28" {{ section.shopify_attributes }}>
+  <div class="shell pace-base">
+    <div class="grid gap-[var(--panel-gap)] sm:grid-cols-2 lg:grid-cols-12">
+      <div class="tile flex flex-col justify-between gap-10 bg-wash p-6 sm:col-span-2 sm:p-10 lg:col-span-7 lg:row-span-2 lg:p-14">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          <h2 class="type-h2 mt-4 max-w-[16ch] text-balance">{{ section.settings.heading }}</h2>
+          <div class="mt-6 space-y-5 lg:mt-8 type-body text-pretty text-ink-60 [&>*]:max-w-[56ch]">
+            {%- if section.settings.body != blank -%}
+              {{ section.settings.body }}
+            {%- else -%}
+              {{ p.description }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if facts.size > 0 -%}
+          <dl class="grid grid-cols-2 gap-3">
+            {%- for spec in facts -%}
+              <div class="rounded-inner bg-paper p-4 sm:p-5" {{ spec.shopify_attributes }}>
+                <dt class="type-caption text-ink-60">{{ spec.settings.label }}</dt>
+                <dd class="type-small-body mt-1 font-semibold text-ink">{{ spec.settings.value }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+      </div>
+
+      {%- for figure in figures -%}
+        <figure class="tile relative flex flex-col overflow-hidden bg-wash lg:col-span-5" {{ figure.shopify_attributes }}>
+          <div class="relative aspect-[4/3] w-full">
+            {%- render 'media',
+              image: figure.settings.image,
+              fallback: figure.settings.image_fallback,
+              alt: figure.settings.alt,
+              sizes: '(min-width: 1024px) 38vw, (min-width: 640px) 48vw, 100vw',
+              class: 'object-contain object-center p-5 mix-blend-multiply sm:p-8',
+              fill: true
+            -%}
+          </div>
+          {%- if figure.settings.caption != blank -%}
+            <figcaption class="type-caption px-6 pb-5 text-pretty text-ink-60 sm:px-8 sm:pb-6">{{ figure.settings.caption }}</figcaption>
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+
+    {%- if panels.size > 0 -%}
+      <div class="tile mt-[var(--panel-gap)] bg-wash px-5 sm:px-8 lg:px-10">
+        {%- for block in section.blocks -%}
+          {%- unless block.type == 'panel' -%}{%- continue -%}{%- endunless -%}
+          <details
+            {% if block.settings.anchor != blank %}id="{{ block.settings.anchor }}"{% endif %}
+            class="group scroll-mt-28 border-b border-hairline-strong/70 last:border-0"
+            {{ block.shopify_attributes }}
+          >
+            <summary class="type-h4 flex min-h-11 cursor-pointer list-none items-center gap-6 py-6 transition-colors duration-160 ease-out sm:py-7 [&::-webkit-details-marker]:hidden [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue">
+              <span class="flex-1 text-balance">{{ block.settings.summary }}</span>
+              {%- comment -%}
+                `transition-[rotate]`: Tailwind v4 compiles rotate-45 to the
+                individual `rotate` property, so the reference's
+                transition-transform names nothing that changes and the glyph
+                snaps (the redesign's own Faq notes and fixes this trap).
+              {%- endcomment -%}
+              <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-paper transition-[rotate] duration-250 ease-out group-open:rotate-45">
+                {%- render 'icon', name: 'plus', class: 'size-4' -%}
+              </span>
+            </summary>
+
+            <div class="grid gap-x-16 gap-y-6 pb-8 lg:grid-cols-12 lg:pb-10">
+              <p class="type-small-body text-pretty text-grey lg:col-span-4">{{ block.settings.lede }}</p>
+
+              <dl class="lg:col-span-8">
+                {%- for row in section.blocks offset: forloop.index -%}
+                  {%- if row.type != 'row' -%}{%- break -%}{%- endif -%}
+                  <div class="border-t border-hairline-strong/70 py-5 first:border-t-0 first:pt-0" {{ row.shopify_attributes }}>
+                    <dt class="type-small-body font-semibold">{{ row.settings.term }}</dt>
+                    <dd class="type-small-body mt-1.5 max-w-[62ch] text-pretty text-grey">{{ row.settings.detail }}</dd>
+                  </div>
+                {%- endfor -%}
+
+                {%- if block.settings.unpublished != blank -%}
+                  <div class="mt-4 rounded-inner bg-paper p-5">
+                    <dt class="eyebrow text-blue-deep">{{ section.settings.unpublished_label }}</dt>
+                    <dd class="type-small-body mt-2 max-w-[62ch] text-pretty text-grey">{{ block.settings.unpublished }}</dd>
+                  </div>
+                {%- endif -%}
+              </dl>
+            </div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-12">
+        <a href="{{ section.settings.cta_link | default: '#buy' }}" class="{% render 'btn', size: 'lg' %}">{{ section.settings.cta_label }}</a>
+        {%- if section.settings.cta_note != blank -%}
+          <p class="type-small-body max-w-[34ch] text-pretty text-grey">{{ section.settings.cta_note }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product — details",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Only used outside the product template, for the description fallback." },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "details" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What it is" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A membrane, sealed inside a knitted sock." },
+    { "type": "richtext", "id": "body", "label": "Description", "info": "Leave empty to use the product description." },
+    { "type": "text", "id": "unpublished_label", "label": "Label for unpublished terms", "default": "Not published yet" },
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Buy a pair — £20" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#buy" },
+    { "type": "text", "id": "cta_note", "label": "Note beside the button", "default": "Back to the top of the page — size, colour and quantity are all there." }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "value", "label": "Value" }
+      ]
+    },
+    {
+      "type": "figure",
+      "name": "Diagram",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_fallback", "label": "Bundled image file" },
+        { "type": "textarea", "id": "alt", "label": "Description (alt text)" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    },
+    {
+      "type": "panel",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "summary", "label": "Title" },
+        { "type": "text", "id": "anchor", "label": "Anchor id" },
+        { "type": "textarea", "id": "lede", "label": "Lede" },
+        { "type": "textarea", "id": "unpublished", "label": "Not published yet", "info": "Optional. States a term that is not set yet." },
+        { "type": "paragraph", "content": "Row blocks placed directly after this block appear inside it." }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Accordion row",
+      "settings": [
+        { "type": "text", "id": "term", "label": "Term" },
+        { "type": "textarea", "id": "detail", "label": "Detail" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product — details" }]
+}
+{% endschema %}

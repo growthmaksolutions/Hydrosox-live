@@ -94,13 +94,13 @@
 
     if heading_text != blank
       assign toc_count = toc_count | plus: 1
-      assign toc_items = toc_items | append: '<li><a class="hs-article__toc-link" href="#' | append: heading_id | append: '">' | append: heading_text | append: '</a></li>'
+      assign toc_items = toc_items | append: '<li><a class="tap block border-l-2 border-transparent py-1.5 pl-4 text-ink-60 transition-colors duration-160 ease-out hover:border-blue hover:text-ink" href="#' | append: heading_id | append: '">' | append: heading_text | append: '</a></li>'
     endif
   endfor
 
   if has_faq and section.settings.lift_faq and section.settings.faq_toc_label != blank
     assign faq_toc_text = section.settings.faq_toc_label | escape
-    assign toc_items = toc_items | append: '<li><a class="hs-article__toc-link" href="#faq">' | append: faq_toc_text | append: '</a></li>'
+    assign toc_items = toc_items | append: '<li><a class="tap block border-l-2 border-transparent py-1.5 pl-4 text-ink-60 transition-colors duration-160 ease-out hover:border-blue hover:text-ink" href="#faq">' | append: faq_toc_text | append: '</a></li>'
     assign toc_count = toc_count | plus: 1
   endif
 
@@ -109,7 +109,7 @@
   # Blank lines the editor leaves behind (a paragraph holding only a line
   # break) would add a second gap on top of the normal spacing.
   assign body_html = body_html | remove: '<p><b><br></b></p>' | remove: '<p><br></p>' | remove: '<p><strong><br></strong></p>' | remove: '<p><span><br></span></p>' | remove: '<p>&nbsp;</p>'
-  assign body_html = body_html | replace: '<table', '<div class="hs-table-wrap"><table' | replace: '</table>', '</table></div>'
+  assign body_html = body_html | replace: '<table', '<div class="overflow-x-auto"><table' | replace: '</table>', '</table></div>'
 
   assign show_toc = false
   if section.settings.show_toc and toc_count >= section.settings.toc_min
@@ -124,33 +124,28 @@
   endif
 -%}
 
-<section class="hs-scheme-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
-  <div class="hs-shell hs-pace-base">
-    <article class="hs-article">
-      {%- comment -%} Article header {%- endcomment -%}
-      <header class="hs-article__head">
-        <p class="hs-eyebrow hs-article__kicker">
+{%- assign scheme = section.settings.color_scheme -%}
+<section class="{% render 'scheme', scheme: scheme, part: 'panel' %}" {{ section.shopify_attributes }}>
+  <div class="shell pace-base">
+    <article>
+      {%- comment -%} Article header: kicker, title, standfirst — centred, as a statement. {%- endcomment -%}
+      <header class="mx-auto flex max-w-[52rem] flex-col items-center text-center">
+        <p class="eyebrow flex flex-wrap items-center justify-center gap-x-2 gap-y-1 {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">
           <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
             {{- article.published_at | date: format: 'date' -}}
           </time>
           {%- if section.settings.show_read_time and section.settings.read_time_label != blank -%}
-            <span class="hs-article__kicker-sep" aria-hidden="true">
-              {{- section.settings.kicker_divider -}}
-            </span>
-            <span>{{ read_minutes }} {{ section.settings.read_time_label }}</span>
+            <span aria-hidden="true" class="text-grey">{{ section.settings.kicker_divider }}</span>
+            <span class="tabular">{{ read_minutes }} {{ section.settings.read_time_label }}</span>
           {%- endif -%}
           {%- if section.settings.show_author and article.author != blank -%}
-            <span class="hs-article__kicker-sep" aria-hidden="true">
-              {{- section.settings.kicker_divider -}}
-            </span>
+            <span aria-hidden="true" class="text-grey">{{ section.settings.kicker_divider }}</span>
             <span>{{ 'blogs.article.by' | t: author: article.author }}</span>
           {%- endif -%}
         </p>
-
-        <h1 class="hs-h1 hs-article__title hs-balance">{{ article.title }}</h1>
-
+        <h1 class="type-h1 mt-4 max-w-[20ch] text-balance">{{ article.title }}</h1>
         {%- if article.excerpt != blank -%}
-          <div class="hs-hero-body hs-article__standfirst hs-pretty hs-muted">
+          <div class="rte type-hero-body mt-6 max-w-[46ch] text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">
             {{ article.excerpt }}
           </div>
         {%- endif -%}
@@ -165,75 +160,66 @@
             assign hero_aspect = article.image.width | append: ' / ' | append: article.image.height
           endif
         -%}
-        {% render 'hs-image',
-          image: article.image,
-          alt: hero_alt,
-          aspect: hero_aspect,
-          eager: true,
-          sizes: '(min-width: 80rem) 72rem, 100vw',
-          wrapper_class: 'hs-article__hero'
-        %}
+        <div class="relative mt-10 overflow-hidden rounded-panel bg-wash lg:mt-14" style="aspect-ratio: {{ hero_aspect }}">
+          {{ article.image | image_url: width: 2400 | image_tag: widths: '640,828,1080,1440,1920,2400', sizes: '(min-width: 80rem) 76rem, 100vw', alt: hero_alt, loading: 'eager', fetchpriority: 'high', class: 'absolute inset-0 size-full object-cover' }}
+        </div>
       {%- endif -%}
 
-      <div class="hs-article__layout{% if show_toc %} hs-article__layout--toc{% endif %}">
+      <div class="mt-10 grid gap-x-16 lg:mt-16 {% if show_toc %}lg:grid-cols-12{% endif %}">
         {%- if show_toc -%}
-          <aside class="hs-article__aside">
-            <nav class="hs-article__toc" aria-label="{{ section.settings.toc_label | escape }}">
-              <p class="hs-eyebrow hs-article__toc-title">{{ section.settings.toc_label }}</p>
-              <ol class="hs-article__toc-list" role="list">
+          <aside class="hidden lg:col-span-3 lg:block">
+            <nav aria-label="{{ section.settings.toc_label | escape }}" class="sticky top-[calc(var(--chrome)+2rem)]">
+              <p class="eyebrow text-grey">{{ section.settings.toc_label }}</p>
+              <ol role="list" class="type-small-body mt-4 border-l border-hairline">
                 {{- toc_items -}}
               </ol>
             </nav>
           </aside>
         {%- endif -%}
 
-        <div class="hs-article__main">
+        <div class="min-w-0 {% if show_toc %}lg:col-span-8 lg:col-start-5{% else %}mx-auto w-full max-w-[68ch]{% endif %}">
           {%- if show_toc -%}
-            <details class="hs-article__toc-fold">
-              <summary class="hs-article__toc-summary">
-                <span class="hs-eyebrow">{{ section.settings.toc_label }}</span>
-                {% render 'hs-icon', icon: 'chevron-down', size: 18, class: 'hs-article__toc-chevron' %}
+            <details class="group tile mb-10 bg-wash lg:hidden">
+              <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-5">
+                <span class="eyebrow text-grey">{{ section.settings.toc_label }}</span>
+                {%- render 'icon', name: 'chevron-down', class: 'size-5 text-grey transition-transform duration-250 ease-out group-open:rotate-180' -%}
               </summary>
-              <ol class="hs-article__toc-list" role="list">
+              <ol role="list" class="type-small-body mx-5 mb-5 border-l border-hairline">
                 {{- toc_items -}}
               </ol>
             </details>
           {%- endif -%}
 
           {%- comment -%} Article body {%- endcomment -%}
-          <div class="hs-body hs-rte hs-article__body hs-pretty">
+          <div class="{% render 'prose-class' %} type-body max-w-[68ch] text-pretty [&_h2]:scroll-mt-28 {% render 'scheme', scheme: scheme, part: 'muted' %}">
             {{ body_html }}
           </div>
 
-          {%- comment -%} Mandatory activity link {%- endcomment -%}
+          {%- comment -%} Mandatory activity link: no article is a dead end. {%- endcomment -%}
           {%- if activity_label != blank and activity_url != blank -%}
-            <aside class="hs-article__route">
+            <aside class="tile mt-14 max-w-[68ch] bg-blue-wash px-5 py-6 sm:px-7 sm:py-7">
               {%- if section.settings.route_eyebrow != blank -%}
-                <p class="hs-eyebrow">{{ section.settings.route_eyebrow }}</p>
+                <p class="eyebrow text-blue-deep">{{ section.settings.route_eyebrow }}</p>
               {%- endif -%}
-              <a class="hs-h4 hs-article__route-link" href="{{ activity_url }}">
+              <a href="{{ activity_url }}" class="group type-h4 mt-2 inline-flex items-center gap-2 text-ink transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:text-blue-deep">
                 {{ activity_label }}
-                {% render 'hs-icon', icon: 'arrow-right', size: 18 %}
+                {% render 'icon', name: 'arrow-right', class: 'size-5 transition-transform duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5' %}
               </a>
               {%- if activity_note != blank -%}
-                <p class="hs-small-body hs-article__route-note hs-measure-54 hs-pretty hs-muted">
-                  {{ activity_note }}
-                </p>
+                <p class="type-small-body mt-2 max-w-[54ch] text-pretty text-ink-60">{{ activity_note }}</p>
               {%- endif -%}
             </aside>
           {%- elsif request.design_mode -%}
-            {%- comment -%}
-              Editor only. The storefront shows nothing rather than an empty band.
-            {%- endcomment -%}
-            <aside class="hs-article__route hs-article__route--unset">
-              <p class="hs-small-body">{{ section.settings.route_missing_note }}</p>
+            {%- comment -%} Editor only. The storefront shows nothing rather than an empty band. {%- endcomment -%}
+            <aside class="tile mt-14 max-w-[68ch] border border-dashed border-hairline-strong px-5 py-5">
+              <p class="type-small-body text-ink-60">{{ section.settings.route_missing_note }}</p>
             </aside>
           {%- endif -%}
 
           {%- if section.settings.back_label != blank -%}
-            <p class="hs-article__back">
-              <a class="hs-guides__all hs-link" href="{{ blog.url }}">
-                {% render 'hs-icon', icon: 'arrow-right', size: 16, class: 'hs-article__back-icon' %}
+            <p class="mt-10">
+              <a href="{{ blog.url }}" class="tap type-small-body inline-flex items-center gap-1.5 font-medium text-blue-deep underline decoration-blue-deep/40 underline-offset-[6px] transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-blue-deep">
+                {%- render 'icon', name: 'arrow-right', class: 'size-4 rotate-180' -%}
                 {{ section.settings.back_label }}
               </a>
             </p>

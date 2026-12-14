@@ -1,102 +1,59 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "crumb": {
-      "type": "breadcrumb",
+    "hero": {
+      "type": "content-hero",
       "settings": {
-        "color_scheme": "paper",
-        "home_label": "Home",
-        "parent_label": "Help",
-        "parent_url": "/pages/faq",
-        "current_label": "Size guide",
-        "aria_label": "Breadcrumb"
-      }
-    },
-    "intro": {
-      "type": "centre-note",
-      "settings": {
-        "color_scheme": "paper",
-        "hide_rule": false,
-        "anchor_id": "",
-        "max_width": 46,
         "eyebrow": "Size guide",
-        "heading": "Sock size guide",
-        "heading_tag": "h1",
-        "heading_size": "h2",
-        "lead_first_para": false,
-        "body": "<p>Shoe sizes aren’t consistent between brands, and it’s your foot that has to fit. Four sizes cover UK 3 to UK 14.</p>",
-        "footnote": "",
-        "pointer_label": "",
-        "pointer_link_label": "",
-        "pointer_url": "",
-        "cta_label": "",
-        "cta_url": "",
-        "link_label": "",
-        "link_url": "",
-        "tail_note": ""
+        "heading": "Measure the foot, not the shoe.",
+        "body": "Shoe sizing is not consistent between brands, and the foot length is what actually has to fit. Four bands cover UK 3 to UK 14."
       }
     },
-    "chart": {
-      "type": "data-table",
+    "bands": {
+      "type": "content-size-table",
       "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "bands",
-        "eyebrow": "The sizes",
-        "heading": "The four sizes",
-        "head_note": "<p>The same measurements appear in the size guide that opens over the buy widget. They are read from one place, so the two cannot disagree.</p>",
-        "col1": "Band",
-        "col2": "Foot length",
-        "col3": "UK",
-        "col4": "EU",
-        "col5": "US"
+        "eyebrow": "The four bands",
+        "heading": "The four bands",
+        "standfirst": "The same measurements appear in the size guide that opens over the buy widget. They are read from one place, so the two cannot disagree."
       },
       "blocks": {
         "b1": {
-          "type": "row",
+          "type": "band",
           "settings": {
-            "cell1": "S",
-            "cell2": "22.0 - 24.0 cm",
-            "cell3": "UK 3-5",
-            "cell4": "EU 36-38",
-            "cell5": "US 4-6"
+            "label": "S",
+            "foot": "22.0 - 24.0 cm",
+            "uk": "UK 3-5",
+            "eu": "EU 36-38",
+            "us": "US 4-6"
           }
         },
         "b2": {
-          "type": "row",
+          "type": "band",
           "settings": {
-            "cell1": "M",
-            "cell2": "24.5 - 26.5 cm",
-            "cell3": "UK 6-8",
-            "cell4": "EU 39-42",
-            "cell5": "US 6.5-9"
+            "label": "M",
+            "foot": "24.5 - 26.5 cm",
+            "uk": "UK 6-8",
+            "eu": "EU 39-42",
+            "us": "US 6.5-9"
           }
         },
         "b3": {
-          "type": "row",
+          "type": "band",
           "settings": {
-            "cell1": "L",
-            "cell2": "27.0 - 29.0 cm",
-            "cell3": "UK 9-11",
-            "cell4": "EU 43-46",
-            "cell5": "US 9.5-12"
+            "label": "L",
+            "foot": "27.0 - 29.0 cm",
+            "uk": "UK 9-11",
+            "eu": "EU 43-46",
+            "us": "US 9.5-12"
           }
         },
         "b4": {
-          "type": "row",
+          "type": "band",
           "settings": {
-            "cell1": "XL",
-            "cell2": "29.5 - 32.0 cm",
-            "cell3": "UK 12-14",
-            "cell4": "EU 47-49",
-            "cell5": "US 12.5-14.5"
+            "label": "XL",
+            "foot": "29.5 - 32.0 cm",
+            "uk": "UK 12-14",
+            "eu": "EU 47-49",
+            "us": "US 12.5-14.5"
           }
         }
       },
@@ -107,387 +64,169 @@
         "b4"
       ]
     },
-    "howto": {
-      "type": "content-columns",
+    "measuring": {
+      "type": "content-cards",
       "settings": {
-        "color_scheme": "wash",
-        "layout": "band",
-        "numbered": false,
-        "anchor_id": "measuring",
-        "eyebrow": "How to measure",
-        "heading": "How to measure and choose",
-        "card_columns": "two"
+        "ground": "wash",
+        "pace": "pace-base",
+        "columns": "2",
+        "eyebrow": "Measuring and choosing",
+        "heading": "Measuring and choosing"
       },
       "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "card",
           "settings": {
             "title": "How to measure",
-            "body": "<p>Stand on a sheet of paper with your heel against a wall, mark where your longest toe ends, and measure from the wall to the mark. Do it in the afternoon — feet are slightly bigger later in the day.</p>"
+            "detail": "Stand on a sheet of paper with your heel against a wall, mark the tip of your longest toe, and measure from the wall to the mark. Do it in the afternoon — feet are slightly larger later in the day."
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "card",
           "settings": {
             "title": "Between two sizes",
-            "body": "<p>Take the bigger one. These are a close, stretchy fit, and going down grips your toes and shortens the life of the waterproof layer.</p>"
+            "detail": "Take the larger one. These are a close, stretchy fit, and a size down grips the toes and shortens the life of the membrane."
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "card",
           "settings": {
             "title": "Measure both feet",
-            "body": "<p>Most people have one foot slightly bigger than the other. Size to the bigger one. It’s a small thing and it’s why a lot of socks feel right on one foot and tight on the other.</p>"
+            "detail": "Most people have one foot slightly larger than the other. Size to the larger one. It is a small thing and it is the reason a lot of socks feel right on one foot and tight on the other."
           }
         },
-        "i4": {
-          "type": "item",
+        "b4": {
+          "type": "card",
           "settings": {
-            "title": "In boots and cycling shoes",
-            "body": "<p>They’re about the bulk of a mid-weight sock. Snug walking boots and race-fit cycling shoes are where that matters most — the use-case pages cover each of them.</p>"
+            "title": "Inside boots and cycling shoes",
+            "detail": "They sit at roughly the bulk of a mid-weight sock. Snug walking boots and race-fit cycling shoes are where that matters — the use-case pages cover each in more detail."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
     "faq": {
       "type": "faq-accordion",
       "settings": {
         "color_scheme": "paper",
-        "anchor_id": "questions",
+        "anchor_id": "size-faq",
+        "source": "blocks",
         "one_at_a_time": false,
         "emit_schema": true,
         "eyebrow": "Questions",
-        "heading": "Common questions",
+        "heading": "Before you choose a band.",
+        "lede": "<p>Answered with the same facts as the rest of this page.</p>",
+        "help_prefix": "Something not here?",
+        "help_label": "Phone or email us",
+        "help_link": "/#about",
+        "cta_label": "Buy a pair — £20",
         "cta_link": "/products/hydrosox-waterproof-socks",
-        "help_link": "/pages/contact",
-        "cta_label": "Buy a pair"
+        "cta_note": ""
       },
       "blocks": {
-        "q1": {
+        "b1": {
           "type": "question",
           "settings": {
-            "question": "What if I’m between two sizes?",
-            "answer": "<p>Take the bigger one. A sock that grips across your toes is uncomfortable over a full day and puts constant tension on the waterproof layer. The fit is stretchy enough that the bigger size won’t feel loose.</p>"
+            "question": "What if I am between two size bands?",
+            "answer": "<p>Take the larger band. The knit is close and stretchy, so the larger one settles onto the foot; the smaller one grips the toes, and a sock held under tension wears its membrane faster at the points where it is stretched hardest.</p>"
           }
         },
-        "q2": {
+        "b2": {
           "type": "question",
           "settings": {
-            "question": "Are the sizes the same for everyone?",
-            "answer": "<p>Yes. One range from UK 3 to 14, set by foot length rather than a men’s or women’s scale. Take the size your measurement falls into and ignore the label you’re used to.</p>"
+            "question": "Are the sizes unisex?",
+            "answer": "<p>Yes. The bands are set by foot length rather than by gender, and they run from UK 3 to UK 14 — so it is a measurement rather than a category. Convert from the band table above rather than from your usual shoe size.</p>"
           }
         },
-        "q3": {
+        "b3": {
           "type": "question",
           "settings": {
             "question": "Do they fit the same as my normal socks?",
-            "answer": "<p>Closer. They’re shaped rather than loose-knit, so they feel more fitted at the same nominal size. That’s deliberate — it’s what keeps them in place.</p>"
+            "answer": "<p>Close, but not identical. Three bonded layers sit at roughly the bulk of a mid-weight sock, so they are thicker than a thin cotton or technical sock and about the same as a cushioned walking one. If your footwear is already tight over the instep, that is where you will notice it.</p>"
           }
         },
-        "q4": {
+        "b4": {
           "type": "question",
           "settings": {
             "question": "What if I order the wrong size?",
-            "answer": "<p>Return the unworn pair within fourteen days and order the right one. Get in touch first and we’ll tell you exactly what to do — it’s quicker than guessing.</p>"
+            "answer": "<p>Get in touch and we will sort it out. The returns terms are not published yet — they are not settled, and inventing them here is exactly the thing this site does not do — so for now the honest answer is the phone number and the email address at the foot of this page.</p>"
           }
         }
       },
       "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
-    "buy": {
-      "type": "buy-widget",
+    "close": {
+      "type": "content-close",
+      "settings": {
+        "scale": "standard",
+        "eyebrow": "The product",
+        "heading": "Measured, and ready to order.",
+        "body": "",
+        "size_intro": "I measured, and I’m a…",
+        "size_product_url": "/products/hydrosox-waterproof-socks",
+        "primary_label": "Buy a pair — £20",
+        "primary_link": "/products/hydrosox-waterproof-socks",
+        "secondary_label": "Care and washing",
+        "secondary_link": "/pages/care-and-washing",
+        "caption": "Free UK delivery on every order · 14-day returns · Guest checkout"
+      },
       "blocks": {
-        "c1": {
-          "type": "colour",
-          "settings": {
-            "value": "Black",
-            "colour_one": "#111111",
-            "colour_two": ""
-          }
-        },
-        "c2": {
-          "type": "colour",
-          "settings": {
-            "value": "Black / Grey",
-            "colour_one": "#111111",
-            "colour_two": "#8b9096"
-          }
-        },
-        "c3": {
-          "type": "colour",
-          "settings": {
-            "value": "Black / Navy",
-            "colour_one": "#111111",
-            "colour_two": "#1f3160"
-          }
-        },
-        "c4": {
-          "type": "colour",
-          "settings": {
-            "value": "White",
-            "colour_one": "#f4f6f8",
-            "colour_two": ""
-          }
-        },
-        "z1": {
+        "b1": {
           "type": "size",
           "settings": {
-            "value": "S",
-            "sublabel": "UK 3-5"
+            "label": "S",
+            "sub": "UK 3-5",
+            "id": "s"
           }
         },
-        "z2": {
+        "b2": {
           "type": "size",
           "settings": {
-            "value": "M",
-            "sublabel": "UK 6-8"
+            "label": "M",
+            "sub": "UK 6-8",
+            "id": "m"
           }
         },
-        "z3": {
+        "b3": {
           "type": "size",
           "settings": {
-            "value": "L",
-            "sublabel": "UK 9-11"
+            "label": "L",
+            "sub": "UK 9-11",
+            "id": "l"
           }
         },
-        "z4": {
+        "b4": {
           "type": "size",
           "settings": {
-            "value": "XL",
-            "sublabel": "UK 12-14"
-          }
-        },
-        "t1": {
-          "type": "tier",
-          "settings": {
-            "label": "Single pair",
-            "quantity": 1,
-            "discount_pence": 0
-          }
-        },
-        "t2": {
-          "type": "tier",
-          "settings": {
-            "label": "Two pairs",
-            "quantity": 2,
-            "discount_pence": 301
-          }
-        },
-        "t3": {
-          "type": "tier",
-          "settings": {
-            "label": "Three pairs",
-            "quantity": 3,
-            "discount_pence": 701
-          }
-        },
-        "t4": {
-          "type": "tier",
-          "settings": {
-            "label": "Four pairs",
-            "quantity": 4,
-            "discount_pence": 1201
-          }
-        },
-        "t5": {
-          "type": "tier",
-          "settings": {
-            "label": "Five pairs",
-            "quantity": 5,
-            "discount_pence": 2001
-          }
-        },
-        "r1": {
-          "type": "trust",
-          "settings": {
-            "label": "Delivery",
-            "value": "Free UK delivery on every order — single pairs included, as an exclusive offer"
-          }
-        },
-        "r2": {
-          "type": "trust",
-          "settings": {
-            "label": "Dispatch",
-            "value": "UK company, UK warehouse"
-          }
-        },
-        "r3": {
-          "type": "trust",
-          "settings": {
-            "label": "Checkout",
-            "value": "Guest — no account required"
-          }
-        },
-        "r4": {
-          "type": "trust",
-          "settings": {
-            "label": "Payment",
-            "value": "Visa · Mastercard · American Express · Apple Pay · Google Pay · Shop Pay"
-          }
-        },
-        "l1": {
-          "type": "link",
-          "settings": {
-            "label": "Full product details",
-            "link": "",
-            "use_product_url": true
-          }
-        },
-        "l2": {
-          "type": "link",
-          "settings": {
-            "label": "How it is built",
-            "link": "/#construction",
-            "use_product_url": false
-          }
-        },
-        "l3": {
-          "type": "link",
-          "settings": {
-            "label": "Delivery and sizing",
-            "link": "/#faq",
-            "use_product_url": false
-          }
-        },
-        "g1": {
-          "type": "guide_row",
-          "settings": {
-            "size": "S",
-            "foot_length": "22.0 - 24.0 cm",
-            "uk_shoe": "UK 3-5"
-          }
-        },
-        "g2": {
-          "type": "guide_row",
-          "settings": {
-            "size": "M",
-            "foot_length": "24.5 - 26.5 cm",
-            "uk_shoe": "UK 6-8"
-          }
-        },
-        "g3": {
-          "type": "guide_row",
-          "settings": {
-            "size": "L",
-            "foot_length": "27.0 - 29.0 cm",
-            "uk_shoe": "UK 9-11"
-          }
-        },
-        "g4": {
-          "type": "guide_row",
-          "settings": {
-            "size": "XL",
-            "foot_length": "29.5 - 32.0 cm",
-            "uk_shoe": "UK 12-14"
-          }
-        },
-        "n1": {
-          "type": "guide_note",
-          "settings": {
-            "label": "How to measure",
-            "body": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark."
-          }
-        },
-        "n2": {
-          "type": "guide_note",
-          "settings": {
-            "label": "Between two sizes",
-            "body": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
+            "label": "XL",
+            "sub": "UK 12-14",
+            "id": "xl"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "z1",
-        "z2",
-        "z3",
-        "z4",
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "l1",
-        "l2",
-        "l3",
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "n1",
-        "n2"
-      ],
-      "disabled": true,
-      "settings": {
-        "product": "hydrosox-waterproof-socks",
-        "color_scheme": "paper",
-        "anchor_id": "buy",
-        "eyebrow": "Order",
-        "heading": "Two decisions and a quantity.",
-        "lede": "<p>One product, one page, one price that does not change depending on how you found us.</p>",
-        "image_alt": "The four HydroSox colourways side by side: black with grey, white, black with navy and black.",
-        "colour_option_name": "Colour",
-        "size_option_name": "Size",
-        "delivery_charge_pence": 499,
-        "delivery_label": "delivery",
-        "total_label": "total",
-        "quantity_label": "Quantity",
-        "default_quantity": 3,
-        "add_label": "Add to cart",
-        "save_label": "Save",
-        "per_unit_label": "per pair",
-        "empty_help": "Choose a product for this section in the theme editor.",
-        "guide_label": "Size guide",
-        "guide_heading": "Size guide",
-        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
-        "guide_col_size": "Size",
-        "guide_col_length": "Foot length",
-        "guide_col_shoe": "UK shoe",
-        "guide_link_label": "The full sizing and fit guide",
-        "guide_link_url": "/pages/size-guide",
-        "guide_close_label": "Close",
-        "offer_label": "Exclusive offer — free UK delivery on a single pair"
-      }
-    },
-    "close": {
-      "type": "closing-cta",
-      "settings": {
-        "color_scheme": "ink",
-        "anchor_id": "close",
-        "eyebrow": "The product",
-        "heading": "Measured, and ready to order.",
-        "cta_label": "Buy a pair",
-        "cta_url": "/products/hydrosox-waterproof-socks",
-        "alt_label": "Care and washing",
-        "alt_url": "/pages/care-and-washing"
-      }
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
     }
   },
   "order": [
-    "crumb",
-    "intro",
-    "chart",
-    "howto",
+    "hero",
+    "bands",
+    "measuring",
     "faq",
-    "buy",
     "close"
   ]
 }

@@ -1,0 +1,510 @@
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "color_scheme": "paper",
+        "home_label": "Home",
+        "parent_label": "HydroSox Waterproof Socks",
+        "parent_url": "/products/hydrosox-waterproof-socks",
+        "current_label": "Walking",
+        "aria_label": "Breadcrumb"
+      }
+    },
+    "hero": {
+      "type": "activity-hero",
+      "settings": {
+        "index": "02",
+        "eyebrow": "Shop by use",
+        "heading": "Most wet feet are not earned on a mountain.",
+        "lede": "A dog walk across wet grass, the school run, twenty minutes to the station and back. Ordinary trainers are not waterproof, and nobody buys hiking boots to walk to work.",
+        "image_fallback": "activity-walking.webp",
+        "image_alt": "A walker mid-stride on a tree-lined park path in white HydroSox crew socks and black trainers, dappled sunlight across the tarmac.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "See how it is built",
+        "secondary_link": "/#construction",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns"
+      },
+      "blocks": {
+        "spec_01": {
+          "type": "spec",
+          "settings": {
+            "label": "Waterproof layer",
+            "value": "Porelle® membrane"
+          }
+        },
+        "spec_02": {
+          "type": "spec",
+          "settings": {
+            "label": "Build",
+            "value": "Three layers"
+          }
+        },
+        "spec_03": {
+          "type": "spec",
+          "settings": {
+            "label": "Sizes",
+            "value": "UK 3 to 14"
+          }
+        },
+        "spec_04": {
+          "type": "spec",
+          "settings": {
+            "label": "Price",
+            "value": "From £20 a pair"
+          }
+        }
+      },
+      "block_order": [
+        "spec_01",
+        "spec_02",
+        "spec_03",
+        "spec_04"
+      ]
+    },
+    "problem": {
+      "type": "activity-cards",
+      "settings": {
+        "layout": "problem",
+        "eyebrow": "The problem",
+        "heading": "The gap nobody buys footwear for.",
+        "body": "There is a whole category of wet feet that no one treats as a kit problem, because the obvious fix — owning waterproof shoes for the walk to the shops — is absurd. So the shoes stay wrong and the feet stay wet."
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "title": "Grass holds more water than rain does",
+            "detail": "Twenty minutes across a wet field in mesh trainers soaks a foot more thoroughly than an hour of walking in drizzle."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "title": "Trainers are built to breathe, not to seal",
+            "detail": "The mesh that stops your feet cooking in July is an open door in November. It is doing exactly what it was designed to do."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "It is the same pair every day",
+            "detail": "A hill walker's boots get a day off to dry out. The shoes you wear every morning do not."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "answer": {
+      "type": "activity-answer",
+      "settings": {
+        "eyebrow": "What answers it",
+        "heading": "The layer that moves between shoes.",
+        "body": "You wear them under the trainers, shoes or boots you already own. The waterproofing travels with your feet rather than living in one pair of footwear.",
+        "link_label": "The three layers, in section",
+        "link_url": "/#construction",
+        "video_file": "wet-running.mp4",
+        "poster_file": "wet-running.webp",
+        "caption": "Our own film · Straight through the puddle"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "index": "01",
+            "title": "It works in the shoes you have",
+            "detail": "There is nothing to buy twice. The same pair goes under trainers on Monday and under boots on Saturday."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "index": "02",
+            "title": "Porelle®, named on the label",
+            "detail": "A licensed third-party membrane rather than an unnamed laminate — the one specification in this category you can look up without taking our word for it."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "index": "03",
+            "title": "Crew height, unisex sizing",
+            "detail": "One height, sized in bands rather than by gender, so a household can share a size between them."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "in_use": {
+      "type": "activity-gallery",
+      "settings": {
+        "eyebrow": "In use",
+        "heading": "The same pair, in the conditions this page is about.",
+        "shot_brief": "Suburban or park path in real rain. Trainers, not boots. Ordinary clothes."
+      },
+      "blocks": {
+        "shot_01": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-walking-01.webp",
+            "alt": "Brown lace-up boots and black HydroSox crew socks on concrete steps, chinos turned up at the ankle, a flask and a canvas bag alongside.",
+            "caption": "Sat on the steps, chinos turned up"
+          }
+        },
+        "shot_02": {
+          "type": "shot",
+          "settings": {
+            "image_file": "activity-walking-02.webp",
+            "alt": "Black leather shoes and black HydroSox crew socks below grey trousers, seated on a train with a bag on the floor.",
+            "caption": "The commute, in the shoes you already wear"
+          }
+        }
+      },
+      "block_order": [
+        "shot_01",
+        "shot_02"
+      ]
+    },
+    "buy": {
+      "type": "buy-block",
+      "settings": {
+        "anchor": "buy",
+        "eyebrow": "Order",
+        "heading": "Choose your colour and size",
+        "standfirst": "One price, whichever page you came in on.",
+        "default_colour": "Black",
+        "default_quantity": 2,
+        "note": "Most people buy two: one on, one drying.",
+        "cta_label": "Preorder",
+        "shipping": "Shipping: As soon as possible",
+        "image_fallback": "activity-walking.webp",
+        "image_alt": "A walker mid-stride on a tree-lined park path in white HydroSox crew socks and black trainers, dappled sunlight across the tarmac.",
+        "proof_title": "Our own film · Straight through the puddle",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns",
+        "proof_video_file": "wet-running.mp4",
+        "proof_poster_file": "wet-running.webp",
+        "guide_label": "Size guide",
+        "guide_heading": "Size guide",
+        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
+        "guide_how": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark.",
+        "guide_between": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane.",
+        "guide_link_label": "The full sizing and fit guide",
+        "guide_link_url": "/pages/size-guide"
+      },
+      "blocks": {
+        "colour_01": {
+          "type": "colour",
+          "settings": {
+            "value": "Black",
+            "swatch": "#111111",
+            "accent": "#111111"
+          }
+        },
+        "colour_02": {
+          "type": "colour",
+          "settings": {
+            "value": "Black / Grey",
+            "swatch": "#111111",
+            "accent": "#9aa1a8"
+          }
+        },
+        "colour_03": {
+          "type": "colour",
+          "settings": {
+            "value": "Black / Navy",
+            "swatch": "#111111",
+            "accent": "#1e3a72"
+          }
+        },
+        "colour_04": {
+          "type": "colour",
+          "settings": {
+            "value": "White",
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea"
+          }
+        },
+        "size_05": {
+          "type": "size",
+          "settings": {
+            "value": "S",
+            "sublabel": "UK 3-5",
+            "foot": "22.0 - 24.0 cm"
+          }
+        },
+        "size_06": {
+          "type": "size",
+          "settings": {
+            "value": "M",
+            "sublabel": "UK 6-8",
+            "foot": "24.5 - 26.5 cm"
+          }
+        },
+        "size_07": {
+          "type": "size",
+          "settings": {
+            "value": "L",
+            "sublabel": "UK 9-11",
+            "foot": "27.0 - 29.0 cm"
+          }
+        },
+        "size_08": {
+          "type": "size",
+          "settings": {
+            "value": "XL",
+            "sublabel": "UK 12-14",
+            "foot": "29.5 - 32.0 cm"
+          }
+        },
+        "tier_09": {
+          "type": "tier",
+          "settings": {
+            "label": "Single pair",
+            "quantity": 1,
+            "discount_pence": 0,
+            "badge": ""
+          }
+        },
+        "tier_10": {
+          "type": "tier",
+          "settings": {
+            "label": "Two pairs",
+            "quantity": 2,
+            "discount_pence": 301,
+            "badge": "Most popular"
+          }
+        },
+        "tier_11": {
+          "type": "tier",
+          "settings": {
+            "label": "Three pairs",
+            "quantity": 3,
+            "discount_pence": 701,
+            "badge": ""
+          }
+        },
+        "tier_12": {
+          "type": "tier",
+          "settings": {
+            "label": "Four pairs",
+            "quantity": 4,
+            "discount_pence": 1201,
+            "badge": ""
+          }
+        },
+        "tier_13": {
+          "type": "tier",
+          "settings": {
+            "label": "Five pairs",
+            "quantity": 5,
+            "discount_pence": 2001,
+            "badge": "Best value"
+          }
+        },
+        "detail_14": {
+          "type": "detail",
+          "settings": {
+            "label": "Delivery",
+            "text": "Free UK delivery on every order"
+          }
+        },
+        "detail_15": {
+          "type": "detail",
+          "settings": {
+            "label": "Sent from",
+            "text": "Our UK warehouse"
+          }
+        },
+        "detail_16": {
+          "type": "detail",
+          "settings": {
+            "label": "Returns",
+            "text": "14 days · free if faulty"
+          }
+        },
+        "detail_17": {
+          "type": "detail",
+          "settings": {
+            "label": "Pay with",
+            "text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
+          }
+        },
+        "link_18": {
+          "type": "link",
+          "settings": {
+            "label": "Full product details",
+            "url": "/products/hydrosox-waterproof-socks"
+          }
+        },
+        "link_19": {
+          "type": "link",
+          "settings": {
+            "label": "How it is built",
+            "url": "/#construction"
+          }
+        },
+        "link_20": {
+          "type": "link",
+          "settings": {
+            "label": "Delivery and sizing",
+            "url": "/#faq"
+          }
+        }
+      },
+      "block_order": [
+        "colour_01",
+        "colour_02",
+        "colour_03",
+        "colour_04",
+        "size_05",
+        "size_06",
+        "size_07",
+        "size_08",
+        "tier_09",
+        "tier_10",
+        "tier_11",
+        "tier_12",
+        "tier_13",
+        "detail_14",
+        "detail_15",
+        "detail_16",
+        "detail_17",
+        "link_18",
+        "link_19",
+        "link_20"
+      ]
+    },
+    "notes": {
+      "type": "activity-cards",
+      "settings": {
+        "layout": "notes",
+        "eyebrow": "In practice",
+        "heading": "For everyday wear.",
+        "button_1_label": "Size guide",
+        "button_1_link": "/pages/size-guide",
+        "button_2_label": "Care & washing",
+        "button_2_link": "/pages/care-and-washing"
+      },
+      "blocks": {
+        "point_01": {
+          "type": "point",
+          "settings": {
+            "title": "They are not a winter-only sock",
+            "detail": "Because the membrane breathes, they are wearable when it is not raining. Plenty of people wear them as their normal sock and stop checking the forecast."
+          }
+        },
+        "point_02": {
+          "type": "point",
+          "settings": {
+            "title": "Two pairs is the honest number",
+            "detail": "One on, one in the wash. Anything beyond that is preference, not requirement."
+          }
+        },
+        "point_03": {
+          "type": "point",
+          "settings": {
+            "title": "Cool wash, no conditioner, no dryer",
+            "detail": "The same care as any technical layer. Fabric conditioner coats a membrane and heat is what finishes one off."
+          }
+        }
+      },
+      "block_order": [
+        "point_01",
+        "point_02",
+        "point_03"
+      ]
+    },
+    "limit": {
+      "type": "activity-limit",
+      "settings": {
+        "eyebrow": "What it will not do",
+        "heading": "What it will not fix.",
+        "body": "If your shoes are wrong for the ground, this does not repair that. A soaked trainer around a dry foot is still a soaked trainer — heavier, colder, and no quicker to dry by the door.",
+        "note": "Every limit we know about is published, not only this one.",
+        "link_label": "Read the rest",
+        "link_url": "/#limits"
+      }
+    },
+    "siblings": {
+      "type": "activity-siblings",
+      "settings": {
+        "eyebrow": "Other ways people wear them",
+        "heading": "Same sock, different day."
+      },
+      "blocks": {
+        "activity_01": {
+          "type": "activity",
+          "settings": {
+            "title": "Hiking",
+            "condition": "Boots that wet out four hours into a long day in the hills.",
+            "url": "/pages/hiking"
+          }
+        },
+        "activity_02": {
+          "type": "activity",
+          "settings": {
+            "title": "All Day in Boots",
+            "condition": "Boots that keep the rain out and then seal the sweat in.",
+            "url": "/pages/all-day-in-boots"
+          }
+        },
+        "activity_03": {
+          "type": "activity",
+          "settings": {
+            "title": "Cycling & Commuting",
+            "condition": "Overshoes that leak at the ankle, and shoes still wet at home time.",
+            "url": "/pages/cycling-and-commuting"
+          }
+        },
+        "activity_04": {
+          "type": "activity",
+          "settings": {
+            "title": "Running & Trail",
+            "condition": "Cold, soaked feet on long winter runs and wet trails.",
+            "url": "/pages/running-and-trail"
+          }
+        }
+      },
+      "block_order": [
+        "activity_01",
+        "activity_02",
+        "activity_03",
+        "activity_04"
+      ]
+    },
+    "close": {
+      "type": "activity-close",
+      "settings": {
+        "heading": "One sock. Everyday miles, all year.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "How it compares",
+        "secondary_link": "/#comparison",
+        "trade_prefix": "Buying for a team?",
+        "trade_label": "",
+        "trade_link": "/pages/partner-with-us"
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "hero",
+    "problem",
+    "answer",
+    "in_use",
+    "buy",
+    "notes",
+    "limit",
+    "siblings",
+    "close"
+  ]
+}

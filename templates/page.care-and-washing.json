@@ -1,293 +1,264 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
-/* Composed by scripts/build-sitemap-templates.py from the sitemap.
-   Re-run that script rather than hand-editing this file; section
-   content itself is editable in the Shopify theme editor. */
 {
   "sections": {
-    "crumb": {
-      "type": "breadcrumb",
+    "hero": {
+      "type": "content-hero",
       "settings": {
-        "color_scheme": "paper",
-        "home_label": "Home",
-        "parent_label": "Help",
-        "parent_url": "/pages/faq",
-        "current_label": "Care and washing",
-        "aria_label": "Breadcrumb"
+        "eyebrow": "Care and washing",
+        "heading": "What shortens the life of a membrane.",
+        "body": "These are washable and meant to be washed. Almost everything that ends a waterproof sock early is heat, softener or abrasion — not wear."
       }
     },
-    "intro": {
-      "type": "centre-note",
+    "washing": {
+      "type": "content-ledger",
       "settings": {
-        "color_scheme": "paper",
-        "heading_tag": "h1",
-        "heading_size": "h2",
-        "eyebrow": "Care & washing",
-        "heading": "How to wash waterproof socks",
-        "body": "<p>They’re washable and meant to be washed. Almost everything that finishes a waterproof sock off early is heat, softener or rubbing — not wear.</p>"
-      }
-    },
-    "wash": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "list",
-        "numbered": false,
-        "anchor_id": "washing",
+        "ground": "paper",
+        "pace": "pace-base",
         "eyebrow": "Washing instructions",
-        "heading": "Washing them"
+        "heading": "Washing instructions"
       },
       "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "row",
           "settings": {
             "title": "Wash cool",
-            "body": "<p>A waterproof layer gives up from heat long before it gives up from age. Cool wash, gentle cycle.</p>"
+            "detail": "A laminate fails from heat long before it fails from age. Cool wash, gentle cycle."
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "row",
           "settings": {
             "title": "Turn them inside out",
-            "body": "<p>It puts the outer knit, not the lining, against the drum.</p>"
+            "detail": "It puts the knit face, not the lining, against the drum."
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "row",
           "settings": {
             "title": "No fabric softener",
-            "body": "<p>Softener coats the holes the layer breathes through. Once they’re clogged the sock still keeps water out but stops letting sweat out, which is the worst of both.</p>"
+            "detail": "Softener coats the pores the membrane breathes through. Once they are clogged the sock still keeps water out, but it stops moving vapour — which is the worst of both."
           }
         },
-        "i4": {
-          "type": "item",
+        "b4": {
+          "type": "row",
           "settings": {
             "title": "No bleach",
-            "body": "<p>It attacks the waterproof layer, not just the colour.</p>"
+            "detail": "It attacks the laminate, not just the colour."
           }
         },
-        "i5": {
-          "type": "item",
+        "b5": {
+          "type": "row",
           "settings": {
             "title": "Air dry",
-            "body": "<p>Away from a radiator. A waterproof layer doesn’t need heat to dry, and heat is the thing most likely to end it.</p>"
+            "detail": "Away from a radiator. A membrane does not need heat to dry, and heat is the thing most likely to end it."
           }
         },
-        "i6": {
-          "type": "item",
+        "b6": {
+          "type": "row",
           "settings": {
             "title": "Never tumble dry or iron",
-            "body": "<p>Both are heat, straight onto the layer.</p>"
+            "detail": "Both are heat, applied directly."
           }
         },
-        "i7": {
-          "type": "item",
+        "b7": {
+          "type": "row",
           "settings": {
             "title": "Rinse the grit out first",
-            "body": "<p>After a muddy walk or a wet ride, rinse under a cold tap before washing. Fine grit trapped in the knit rubs against the waterproof layer from the inside, and does more damage than the mud.</p>"
+            "detail": "After a muddy walk or a wet ride, rinse under a cold tap before washing. Fine grit trapped in the knit is abrasive against the membrane from the inside, and it does more damage than the mud does."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4",
-        "i5",
-        "i6",
-        "i7"
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
       ]
     },
     "damage": {
-      "type": "content-columns",
+      "type": "content-cards",
       "settings": {
-        "color_scheme": "wash",
-        "layout": "band",
-        "numbered": false,
-        "anchor_id": "damage",
-        "eyebrow": "What damages them",
-        "heading": "What damages them",
-        "card_columns": "two"
+        "ground": "wash",
+        "pace": "pace-base",
+        "columns": "2",
+        "eyebrow": "What damages the membrane",
+        "heading": "What damages the membrane"
       },
       "blocks": {
-        "i1": {
-          "type": "item",
+        "b1": {
+          "type": "card",
           "settings": {
-            "title": "They aren’t indestructible",
-            "body": "<p>A waterproof layer is a thin sheet. Rubbing, toenails and the wrong wash cycle will eventually end one.</p>"
+            "title": "They are not indestructible",
+            "detail": "A membrane is a membrane. Abrasion, toenails and the wrong wash cycle will eventually end one."
           }
         },
-        "i2": {
-          "type": "item",
+        "b2": {
+          "type": "card",
           "settings": {
-            "title": "Breathable doesn’t mean dry inside",
-            "body": "<p>Work hard enough and you’ll sweat faster than the layer can move it. It slows that down. It doesn’t stop it.</p>"
+            "title": "Breathable does not mean dry inside",
+            "detail": "Work hard enough and you will sweat faster than any membrane can move vapour. Breathability slows that. It does not repeal it."
           }
         },
-        "i3": {
-          "type": "item",
+        "b3": {
+          "type": "card",
           "settings": {
             "title": "Keep your toenails short",
-            "body": "<p>The least glamorous advice on this site and one of the most useful. A long toenail inside a close-fitting sock is a hole waiting to happen, and a hole can’t be repaired.</p>"
+            "detail": "The least glamorous advice on this site and one of the most useful. A long toenail inside a close-fitting sock is a puncture waiting to happen, and a punctured membrane cannot be repaired."
           }
         },
-        "i4": {
-          "type": "item",
+        "b4": {
+          "type": "card",
           "settings": {
-            "title": "Don’t leave them damp in a bag",
-            "body": "<p>A wet sock left in a kit bag or a boot overnight is where odour starts, and prolonged damp does the knit no good either. Air dry them the same day.</p>"
+            "title": "Do not leave them damp in a bag",
+            "detail": "A wet sock left in a kit bag or a boot overnight is where odour starts, and prolonged damp does the knit no good either. Air dry them the same day."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ]
     },
-    "life": {
-      "type": "centre-note",
+    "stops": {
+      "type": "content-split",
       "settings": {
-        "color_scheme": "blue",
-        "heading_size": "h3",
-        "eyebrow": "Expected lifespan",
-        "heading": "We do not publish a figure for this.",
-        "body": "<p>We have no wear-test data yet, and a number with nothing behind it is worth nothing. What we can tell you is the mechanism: a membrane ends through abrasion, heat and clogged pores. Wash it cool, keep softener away from it and keep your toenails short, and you are addressing all three.</p>",
-        "footnote": "<p>When there is real wear-test data it will be published here, including the results that do not flatter us.</p>"
-      }
-    },
-    "tail": {
-      "type": "centre-note",
-      "settings": {
-        "color_scheme": "ink",
-        "hide_rule": true,
-        "max_width": 44,
-        "heading_size": "h3",
-        "heading": "Worn one out?",
-        "body": "<p>A membrane does not last forever, and washing it wrongly ends it sooner. If yours has reached the end, the replacement is the same sock at the same price.</p>",
-        "link_label": "HydroSox Waterproof Socks",
-        "link_url": "/products/hydrosox-waterproof-socks"
-      }
-    },
-    "failing": {
-      "type": "content-columns",
-      "settings": {
-        "color_scheme": "paper",
-        "layout": "band",
-        "numbered": false,
-        "anchor_id": "if-it-changes",
+        "ground": "paper",
+        "pace": "pace-base",
         "eyebrow": "If something changes",
         "heading": "If a pair stops keeping water out.",
-        "lede": "<p>There are three usual explanations, and they need different responses.</p>",
-        "link_label": "Where you stand if it’s a fault",
-        "link_url": "/pages/returns-and-refunds",
-        "mirror": false,
-        "divided": true
+        "standfirst": "There are three usual explanations, and they need different responses.",
+        "link_label": "Where you stand if it is a fault",
+        "link_url": "/pages/returns-and-refunds"
       },
       "blocks": {
-        "i1": {
+        "b1": {
           "type": "item",
           "settings": {
-            "title": "Water came in over the top",
-            "body": "<p>The most common one, and not a fault. If the water was deeper than the sock is tall, it went in the top. Nothing is wrong with the sock.</p>"
+            "title": "Water came in over the cuff",
+            "detail": "The most common one, and not a fault. The water was deeper than the sock is tall, it went in the top. Nothing is wrong with the sock."
           }
         },
-        "i2": {
+        "b2": {
           "type": "item",
           "settings": {
-            "title": "It’s clogged rather than failed",
-            "body": "<p>If they feel clammy but still keep water out, that’s usually fabric softener build-up. A cool wash with no detergent residue sometimes recovers it. Sometimes it doesn’t.</p>"
+            "title": "The membrane is clogged rather than failed",
+            "detail": "If they feel clammy but still keep water out, that is usually fabric softener build-up. A cool wash with no detergent residue sometimes recovers it. Sometimes it does not."
           }
         },
-        "i3": {
+        "b3": {
           "type": "item",
           "settings": {
-            "title": "There’s a hole in it",
-            "body": "<p>If water comes through the body of the sock, the waterproof layer has been pierced. That can’t be repaired or reproofed. If it happened in the first few weeks of normal use, that’s a fault and we want to hear about it.</p>"
+            "title": "The membrane is punctured",
+            "detail": "If water comes through the body of the sock, the laminate has been pierced. That cannot be repaired or reproofed. If it happened within the first weeks of normal use, that is a fault and we want to hear about it."
           }
         }
       },
       "block_order": [
-        "i1",
-        "i2",
-        "i3"
+        "b1",
+        "b2",
+        "b3"
       ]
+    },
+    "lifespan": {
+      "type": "content-statement",
+      "settings": {
+        "ground": "blue-wash",
+        "pace": "pace-loose",
+        "eyebrow": "Expected lifespan",
+        "heading": "We do not publish a figure for this.",
+        "body": "We have no wear-test data yet, and a number with nothing behind it is worth nothing. What we can tell you is the mechanism: a membrane ends through abrasion, heat and clogged pores. Wash it cool, keep softener away from it and keep your toenails short, and you are addressing all three.",
+        "note": "When there is real wear-test data it will be published here, including the results that do not flatter us."
+      }
     },
     "faq": {
       "type": "faq-accordion",
       "settings": {
         "color_scheme": "paper",
-        "anchor_id": "questions",
+        "anchor_id": "care-faq",
+        "source": "blocks",
         "one_at_a_time": false,
         "emit_schema": true,
         "eyebrow": "Questions",
-        "heading": "Common questions",
+        "heading": "About washing them.",
+        "lede": "<p>Answered with the same facts as the rest of this page.</p>",
+        "help_prefix": "Something not here?",
+        "help_label": "Phone or email us",
+        "help_link": "/#about",
+        "cta_label": "Buy a pair — £20",
         "cta_link": "/products/hydrosox-waterproof-socks",
-        "help_link": "/pages/contact",
-        "cta_label": "Buy a pair"
+        "cta_note": ""
       },
       "blocks": {
-        "q1": {
+        "b1": {
           "type": "question",
           "settings": {
             "question": "How often should I wash them?",
-            "answer": "<p>After every wet or muddy outing, and otherwise as often as you’d wash any sock. Washing them properly does no harm. Leaving grit and sweat in them does.</p>"
+            "answer": "<p>After each wear, the same as any other sock. Nothing about a membrane asks you to wash them less — it asks you to wash them cool, without softener, and to air dry them.</p>"
           }
         },
-        "q2": {
+        "b2": {
           "type": "question",
           "settings": {
             "question": "Can I wash them by hand?",
-            "answer": "<p>Yes, and for one muddy pair it’s often quicker. Cool water, a little detergent, no softener, rinse thoroughly and air dry.</p>"
+            "answer": "<p>Yes, and it is gentler than a machine. Cool water, ordinary detergent, no softener. Squeeze the water out rather than wringing them, which twists the laminate against itself, and air dry away from heat.</p>"
           }
         },
-        "q3": {
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "What detergent should I use?",
+            "answer": "<p>An ordinary liquid detergent is fine. Avoid anything with a built-in softener or conditioner, and avoid bleach — the first clogs the pores the membrane breathes through and the second attacks the laminate itself.</p>"
+          }
+        },
+        "b4": {
           "type": "question",
           "settings": {
             "question": "Can I put them on a radiator to dry?",
-            "answer": "<p>No. Direct heat is the fastest way to end a waterproof layer, and a radiator is the most common culprit precisely because it’s the most tempting after a wet day.</p>"
+            "answer": "<p>No. Direct heat is the fastest way to end a laminate, and a radiator is the most common version of it in a British house. Air dry them somewhere with moving air instead; a membrane does not need heat to dry.</p>"
           }
         },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "Can I use a waterproofing spray on them?",
-            "answer": "<p>No, and it wouldn’t help. Sprays work on the outside of a fabric. They can’t reach or repair a layer sealed inside a sock.</p>"
-          }
-        },
-        "q5": {
+        "b5": {
           "type": "question",
           "settings": {
             "question": "How long should a pair last?",
-            "answer": "<p>We do not publish a figure yet, because we do not have one we could stand behind. What we can tell you is what decides it: abrasion inside footwear, and heat or softener in the wash. Those end a membrane far sooner than elapsed time does, and three of the four are in your control.</p>"
+            "answer": "<p>We do not publish a figure, because we have no independent wear-test data and a number with nothing behind it is worth nothing. What determines it is abrasion, heat and clogged pores — all three are in your hands, and the section above sets out how.</p>"
           }
         }
       },
       "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4",
-        "q5"
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
       ]
+    },
+    "close": {
+      "type": "content-close",
+      "settings": {
+        "scale": "standard",
+        "eyebrow": "What it will not do",
+        "heading": "Worn one out?",
+        "body": "A membrane does not last forever, and washing it wrongly ends it sooner. If yours has reached the end, the replacement is the same sock at the same price.",
+        "primary_label": "Replace a pair — £20",
+        "primary_link": "/products/hydrosox-waterproof-socks",
+        "secondary_label": "How a membrane works",
+        "secondary_link": "/pages/technology",
+        "caption": ""
+      }
     }
   },
   "order": [
-    "crumb",
-    "intro",
-    "wash",
+    "hero",
+    "washing",
     "damage",
-    "failing",
-    "life",
+    "stops",
+    "lifespan",
     "faq",
-    "tail"
+    "close"
   ]
 }

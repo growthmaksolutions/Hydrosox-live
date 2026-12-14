@@ -1,0 +1,37 @@
+{%- comment -%}
+  The delivery line under the cart subtotal, shared by the drawer and the cart
+  page so the rule exists once. Driven by the same theme settings as the
+  progress strip: minimum item count and the charge in whole pence. Below the
+  minimum it shows the charge and the grand total including it (the sum, not
+  just the parts); at or above it the line reads Free. Renders nothing when
+  the rule is off or the cart is empty. Checkout stays the authority.
+
+  Output is <div> rows of a definition list — render it inside a <dl>.
+{%- endcomment -%}
+{%- liquid
+  assign dl_min = settings.free_delivery_min_items | plus: 0
+  assign dl_charge = settings.delivery_charge_pence | plus: 0
+  assign dl_show = false
+  if dl_min > 0 and dl_charge > 0 and cart.item_count > 0
+    assign dl_show = true
+  endif
+  assign dl_free = false
+  if cart.item_count >= dl_min
+    assign dl_free = true
+  endif
+-%}
+{%- if dl_show -%}
+  <div class="flex items-baseline justify-between gap-4 py-2">
+    <dt class="type-small-body text-ink-60">{{ 'cart.general.delivery' | t }}</dt>
+    <dd class="type-small-body tabular font-medium">
+      {%- if dl_free -%}{{ 'cart.general.delivery_free' | t }}{%- else -%}{{ dl_charge | money }}{%- endif -%}
+    </dd>
+  </div>
+  {%- unless dl_free -%}
+    {%- assign dl_total = cart.total_price | plus: dl_charge -%}
+    <div class="flex items-baseline justify-between gap-4 border-t border-hairline pt-3 pb-1">
+      <dt class="type-body font-semibold">{{ 'cart.general.estimated_total' | t }}</dt>
+      <dd class="type-body tabular font-semibold">{{ dl_total | money }}</dd>
+    </div>
+  {%- endunless -%}
+{%- endif -%}

@@ -2,9 +2,10 @@
   Review module.
 
   The sitemap is explicit that this block is omitted rather than fabricated if
-  real review volume is not there at launch, so that rule is enforced here
-  instead of being left to whoever configures the page: with no review blocks
-  and no app embed, the section renders nothing at all.
+  real review volume is not there at launch (the redesign's <ProofStrip/>
+  renders null behind launchGates.reviews for the same reason), so that rule is
+  enforced here: with no review blocks and no app embed, the section renders
+  nothing at all.
 
   The aggregate figures are computed from the reviews actually present, so the
   headline number cannot drift from the reviews under it, and the
@@ -16,12 +17,17 @@
   is called "embed" rather than "app_embed" because Shopify reads a type
   beginning with "app" as one of its own app blocks and then rejects the
   settings and limit on it.
+
+  Look: the aggregate is the redesign's ProofStrip line (blue stars, tabular
+  caption, a link to the reviews); each review is a soft tile. "Strip" sets
+  the reviews three-up, "Feed" as one readable column with filter chips
+  (assets/hs-legacy.js; without it every review stays visible).
 {%- endcomment -%}
 
 {%- liquid
   comment
     rating_max is a select, so it arrives as a string. It is coerced once here
-    because a string breaks the (1..max) loop that draws the filter chips.
+    because a string breaks the (1..max) loops.
   endcomment
   assign rating_max = section.settings.rating_max | plus: 0
 
@@ -52,25 +58,37 @@
   if count > 0 or has_embed
     assign render_section = true
   endif
+
+  assign scheme = section.settings.color_scheme
+  if scheme == 'ink'
+    assign body_tone = 'text-paper-70'
+    assign eyebrow_class = 'text-blue'
+  else
+    assign body_tone = 'text-grey'
+    assign eyebrow_class = 'text-blue-deep'
+  endif
+  assign is_feed = false
+  if section.settings.layout == 'feed'
+    assign is_feed = true
+  endif
+  assign average_round = average | round
 -%}
 
 {%- if render_section -%}
   <section
-    class="hs-scheme-{{ section.settings.color_scheme }} hs-reviews hs-reviews--{{ section.settings.layout }}"
+    class="{% render 'scheme', scheme: scheme, part: 'panel' %}{% if section.settings.anchor_id != blank %} scroll-mt-28{% endif %}"
     {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
     {{ section.shopify_attributes }}
   >
-    <div class="hs-shell hs-pace-{{ section.settings.pace }}">
-      {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
-        <header class="hs-reviews__head">
-          {%- if section.settings.eyebrow != blank -%}
-            <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
-          {%- endif -%}
+    <div class="shell {% case section.settings.pace %}{% when 'tight' %}pace-tight{% when 'loose' %}pace-loose{% else %}pace-base{% endcase %}">
+      {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.lede != blank -%}
+        <header class="mx-auto max-w-[46rem] text-center">
+          {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: eyebrow_class %}
           {%- if section.settings.heading != blank -%}
-            <h2 class="hs-h3 hs-measure-19 hs-balance hs-reviews__heading">{{ section.settings.heading }}</h2>
+            <h2 class="type-h3 mt-3 text-balance">{{ section.settings.heading }}</h2>
           {%- endif -%}
           {%- if section.settings.lede != blank -%}
-            <div class="hs-small-body hs-measure-46 hs-pretty hs-muted hs-reviews__lede">
+            <div class="rte type-small-body mx-auto mt-5 max-w-[46ch] text-pretty {{ body_tone }}">
               {{ section.settings.lede }}
             </div>
           {%- endif -%}
@@ -80,34 +98,39 @@
       {%- if has_embed -%}
         {%- comment -%} The app owns the rendering from here. {%- endcomment -%}
         {%- for block in embeds -%}
-          <div class="hs-reviews__embed" {{ block.shopify_attributes }}>
+          <div class="mt-10 lg:mt-12" {{ block.shopify_attributes }}>
             {{ block.settings.embed }}
           </div>
         {%- endfor -%}
       {%- else -%}
         {%- comment -%} Aggregate, computed from the reviews below it. {%- endcomment -%}
         {%- if section.settings.show_aggregate -%}
-          <div class="hs-reviews__aggregate">
-            <p class="hs-reviews__score">
-              <span class="hs-h1 hs-tnum hs-reviews__score-value">{{ average }}</span>
-              <span class="hs-caption hs-muted hs-reviews__score-of">
-                {{- 'reviews.out_of' | t: max: rating_max -}}
-              </span>
-            </p>
-            {% render 'hs-stars', rating: average, max: rating_max %}
-            <p class="hs-caption hs-muted hs-reviews__count">
-              {{- 'reviews.count' | t: count: count -}}
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <span role="img" class="flex items-center gap-1" aria-label="{{ 'reviews.stars_label' | t: rating: average, max: rating_max | escape }}">
+              {%- for i in (1..rating_max) -%}
+                {%- if i <= average_round -%}
+                  {% render 'icon', name: 'star', class: 'size-4 fill-blue text-blue' %}
+                {%- else -%}
+                  {% render 'icon', name: 'star', class: 'size-4 fill-blue text-blue opacity-25' %}
+                {%- endif -%}
+              {%- endfor -%}
+            </span>
+            <p class="tabular type-caption font-medium">
+              {{ average }} {{ 'reviews.out_of' | t: max: rating_max }} · {{ 'reviews.count' | t: count: count }}
             </p>
             {%- if section.settings.aggregate_link_label != blank and section.settings.aggregate_link_url != blank -%}
-              <a class="hs-link hs-caption hs-reviews__all" href="{{ section.settings.aggregate_link_url }}">
+              <a
+                href="{{ section.settings.aggregate_link_url }}"
+                class="tap type-caption font-medium underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline {% if scheme == 'ink' %}text-blue{% else %}text-blue-deep{% endif %}"
+              >
                 {{- section.settings.aggregate_link_label -}}
               </a>
             {%- endif -%}
           </div>
         {%- endif -%}
 
-        <hs-reviews class="hs-reviews__body">
-          {%- if section.settings.show_filters and section.settings.layout == 'feed' -%}
+        <hs-review-feed class="mt-10 block lg:mt-12{% if is_feed %} mx-auto max-w-[48rem]{% endif %}">
+          {%- if section.settings.show_filters and is_feed -%}
             {%- comment -%}
               Filter values are taken from the reviews present, so a filter can
               never point at an empty set.
@@ -119,58 +142,69 @@
               {%- endif -%}
             {%- endfor -%}
             {%- assign tags = tag_bag | split: '~~' | uniq | sort -%}
+            {%- capture chip_class -%}
+              tap type-caption inline-flex h-9 items-center rounded-full px-4 font-medium transition-[scale,background-color,color] duration-160 ease-out active:scale-[0.97] aria-pressed:bg-ink aria-pressed:text-paper {% if scheme == 'paper' %}bg-wash [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep{% elsif scheme == 'ink' %}bg-paper/10 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/15 aria-pressed:bg-paper aria-pressed:text-ink{% else %}bg-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/70{% endif %}
+            {%- endcapture -%}
 
-            <div class="hs-reviews__filters" role="group" aria-label="{{ section.settings.filter_label | escape }}">
-              <button class="hs-chip hs-caption is-active" type="button" data-hs-review-filter="all">
+            <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="{{ section.settings.filter_label | escape }}">
+              <button type="button" class="{{ chip_class | strip }}" aria-pressed="true" data-review-filter="all">
                 {{- 'reviews.filter_all' | t -}}
               </button>
               {%- for rating in (1..rating_max) -%}
                 {%- assign r = rating_max | minus: forloop.index0 -%}
                 {%- assign matches = reviews | where: 'settings.rating', r -%}
                 {%- if matches.size > 0 -%}
-                  <button class="hs-chip hs-caption" type="button" data-hs-review-filter="rating:{{ r }}">
+                  <button type="button" class="{{ chip_class | strip }}" aria-pressed="false" data-review-filter="rating:{{ r }}">
                     {{- 'reviews.filter_rating' | t: rating: r, count: matches.size -}}
                   </button>
                 {%- endif -%}
               {%- endfor -%}
               {%- for tag in tags -%}
-                <button class="hs-chip hs-caption" type="button" data-hs-review-filter="tag:{{ tag | handleize }}">
+                <button type="button" class="{{ chip_class | strip }}" aria-pressed="false" data-review-filter="tag:{{ tag | handleize }}">
                   {{- tag -}}
                 </button>
               {%- endfor -%}
             </div>
           {%- endif -%}
 
-          <ul class="hs-reviews__list" role="list" data-hs-review-list>
+          <ul role="list" data-review-list class="grid gap-3 lg:gap-4{% unless is_feed %} sm:grid-cols-2 lg:grid-cols-3{% endunless %}">
             {%- for block in reviews -%}
+              {%- assign stars = block.settings.rating | plus: 0 -%}
               <li
-                class="hs-reviews__item"
                 data-rating="{{ block.settings.rating }}"
                 data-tag="{{ block.settings.tag | handleize }}"
                 {{ block.shopify_attributes }}
               >
-                <article class="hs-reviews__card">
-                  {% render 'hs-stars', rating: block.settings.rating, max: rating_max %}
+                <article class="tile flex h-full flex-col p-6 sm:p-7 {% render 'scheme', scheme: scheme, part: 'tile' %}">
+                  <span role="img" class="flex items-center gap-1" aria-label="{{ 'reviews.stars_label' | t: rating: stars, max: rating_max | escape }}">
+                    {%- for i in (1..rating_max) -%}
+                      {%- if i <= stars -%}
+                        {% render 'icon', name: 'star', class: 'size-4 fill-blue text-blue' %}
+                      {%- else -%}
+                        {% render 'icon', name: 'star', class: 'size-4 fill-blue text-blue opacity-25' %}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </span>
                   {%- if block.settings.title != blank -%}
-                    <h3 class="hs-h4 hs-reviews__item-title">{{ block.settings.title }}</h3>
+                    <h3 class="type-h4 mt-4 text-pretty">{{ block.settings.title }}</h3>
                   {%- endif -%}
                   {%- if block.settings.body != blank -%}
-                    <div class="hs-small-body hs-pretty hs-measure-46 hs-reviews__item-body">
+                    <div class="rte type-small-body mt-3 max-w-[60ch] text-pretty {{ body_tone }}">
                       {{ block.settings.body }}
                     </div>
                   {%- endif -%}
-                  <footer class="hs-reviews__meta">
+                  <footer class="type-caption mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-5">
                     {%- if block.settings.author != blank -%}
-                      <span class="hs-caption hs-reviews__author">{{ block.settings.author }}</span>
+                      <span class="font-semibold">{{ block.settings.author }}</span>
                     {%- endif -%}
                     {%- if block.settings.verified -%}
-                      <span class="hs-caption hs-reviews__verified">
-                        {% render 'hs-icon', icon: 'check', size: 13 %}
+                      <span class="inline-flex items-center gap-1 font-medium {% if scheme == 'ink' %}text-blue{% else %}text-blue-deep{% endif %}">
+                        {% render 'icon', name: 'check', class: 'size-3.5', stroke: 2.5 %}
                         {{ 'reviews.verified' | t }}
                       </span>
                     {%- endif -%}
                     {%- if block.settings.date != blank -%}
-                      <span class="hs-caption hs-faint hs-reviews__date">{{ block.settings.date }}</span>
+                      <span class="tabular font-normal {{ body_tone }}">{{ block.settings.date }}</span>
                     {%- endif -%}
                   </footer>
                 </article>
@@ -178,10 +212,10 @@
             {%- endfor -%}
           </ul>
 
-          <p class="hs-small-body hs-muted hs-reviews__empty" data-hs-review-empty hidden>
+          <p class="type-small-body mt-6 {{ body_tone }}" data-review-empty hidden>
             {{- 'reviews.filter_empty' | t -}}
           </p>
-        </hs-reviews>
+        </hs-review-feed>
 
         {%- comment -%}
           Schema only where there are real reviews to justify it, and only when
@@ -206,8 +240,8 @@
     </div>
   </section>
 
-  {%- if section.settings.show_filters and section.settings.layout == 'feed' -%}
-    <script src="{{ 'hs-reviews.js' | asset_url }}" defer></script>
+  {%- if section.settings.show_filters and is_feed -%}
+    <script src="{{ 'hs-legacy.js' | asset_url }}" defer></script>
   {%- endif -%}
 {%- endif -%}
 

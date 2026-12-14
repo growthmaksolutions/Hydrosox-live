@@ -1,61 +1,64 @@
-/* Composed by scripts/build-sitemap-templates.py from the sitemap.
-   Re-run that script rather than hand-editing this file; section
-   content itself is editable in the Shopify theme editor. */
 {
   "sections": {
     "main": {
       "type": "main-404",
       "settings": {
-        "show_search": true
+        "eyebrow": "404",
+        "heading": "This page has moved, or never existed.",
+        "body": "The link may be out of date. Everything below still works.",
+        "primary_label": "Shop HydroSox",
+        "primary_link": "/products/hydrosox-waterproof-socks",
+        "secondary_label": "Browse guides",
+        "secondary_link": "/blogs/guides"
       },
       "blocks": {
-        "r1": {
+        "b1": {
           "type": "route",
           "settings": {
-            "label": "Shop HydroSox",
-            "note": "One product, four colourways",
-            "link": "/products/hydrosox-waterproof-socks"
+            "label": "Hiking",
+            "index": "01",
+            "link": "/pages/hiking"
           }
         },
-        "r2": {
+        "b2": {
           "type": "route",
           "settings": {
-            "label": "Shop by activity",
-            "note": "Hiking, boots, cycling, running",
-            "link": "/pages/hiking-and-walking"
+            "label": "Walking",
+            "index": "02",
+            "link": "/pages/walking"
           }
         },
-        "r3": {
+        "b3": {
           "type": "route",
           "settings": {
-            "label": "How they are built",
-            "note": "The membrane and the three layers",
-            "link": "/pages/technology"
+            "label": "All Day in Boots",
+            "index": "03",
+            "link": "/pages/all-day-in-boots"
           }
         },
-        "r4": {
+        "b4": {
           "type": "route",
           "settings": {
-            "label": "Guides",
-            "note": "Sizing, care, masah, conditions",
-            "link": "/blogs/guides"
+            "label": "Cycling & Commuting",
+            "index": "04",
+            "link": "/pages/cycling-and-commuting"
           }
         },
-        "r5": {
+        "b5": {
           "type": "route",
           "settings": {
-            "label": "Common questions",
-            "note": "Delivery, returns, warranty",
-            "link": "/pages/faq"
+            "label": "Running & Trail",
+            "index": "05",
+            "link": "/pages/running-and-trail"
           }
         }
       },
       "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5"
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
       ]
     }
   },

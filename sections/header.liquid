@@ -1,465 +1,257 @@
 {%- comment -%}
-  Sticky header.
+  Sitemap 1.2 — redesign <SiteHeader/>. Five navigation slots, search and
+  cart, and nothing else. No social icons (Decision 1 lock).
 
-  Navigation is built from blocks so the merchant controls the order. A
-  "dropdown" block owns every "dropdown item" block that follows it, until the
-  next link or dropdown — which lets a mega menu carry its own descriptions
-  without nesting blocks.
+  Nav is built from blocks:
+    link       a top-level link
+    menu       a top-level slot that opens a menu (the activity slot)
+    menu_item  an entry in the menu block above it — label, link and the
+               reader's condition ("Boots that wet out four hours in…")
+
+  THE DRAWER IS A SIBLING OF <header>, NOT A CHILD. The header carries a
+  backdrop-filter, which makes it the containing block for position: fixed
+  descendants; nested inside, the drawer's inset-0 resolved against the
+  header's own 64px box. Do not move it back inside for neatness.
+
+  Behaviour (open/close, body lock, Escape, the activity disclosure) is in
+  assets/hs-chrome.js. Desktop menu needs no JS: group-hover + focus-within.
 {%- endcomment -%}
+{%- liquid
+  assign cta_label = section.settings.cta_label
+  assign cta_link = section.settings.cta_link | default: routes.root_url
+  assign phone = section.settings.phone | default: settings.phone
+  assign phone_href = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
+  # UK numbers are written nationally ("0203 …") and dialled internationally.
+  assign lead = phone_href | slice: 0
+  if lead == '0'
+    assign phone_href = phone_href | remove_first: '0' | prepend: '+44'
+  endif
+-%}
 
-{%- comment -%}
-  A media query cannot read a custom property, so the breakpoint at which the
-  desktop nav replaces the burger is emitted here from the section setting.
-{%- endcomment -%}
-{%- assign bp = section.settings.mobile_breakpoint | plus: 0 -%}
-{% style %}
-  #shopify-section-{{ section.id }} .hs-header {
-    --hs-bar-bg: {{ settings.color_paper | color_modify: 'alpha', 0.85 }};
-  }
-
-  {%- if section.settings.color_scheme == 'ink' %}
-  #shopify-section-{{ section.id }} .hs-header {
-    --hs-bar-bg: {{ settings.color_ink | color_modify: 'alpha', 0.85 }};
-  }
-  {%- elsif section.settings.color_scheme == 'wash' %}
-  #shopify-section-{{ section.id }} .hs-header {
-    --hs-bar-bg: {{ settings.color_wash | color_modify: 'alpha', 0.85 }};
-  }
-  {%- endif %}
-
-  @media (min-width: {{ bp }}rem) {
-    #shopify-section-{{ section.id }} .hs-header__nav {
-      display: flex;
-    }
-
-    #shopify-section-{{ section.id }} .hs-header__cta {
-      display: inline-flex;
-    }
-
-    #shopify-section-{{ section.id }} .hs-header__burger {
-      display: none;
-    }
-  }
-{% endstyle %}
-
-<hs-nav
-  class="hs-header hs-scheme-{{ section.settings.color_scheme }}"
-  role="banner"
-  data-breakpoint="{{ section.settings.mobile_breakpoint }}"
-  {{ section.shopify_attributes }}
->
-  <div class="hs-shell hs-header__bar">
-    {%- comment -%} Logo {%- endcomment -%}
-    <a
-      class="hs-header__logo"
-      href="{{ routes.root_url }}"
-      aria-label="{{ shop.name | escape }} — {{ 'general.accessibility.skip_to_content' | t | downcase }}"
-    >
-      {% render 'hs-logo', class: 'hs-header__logo-img', eager: true %}
+<header class="border-b border-hairline/70 bg-paper/80 backdrop-blur-xl backdrop-saturate-150">
+  <div class="shell flex h-16 items-center gap-4 sm:gap-6 lg:h-[4.25rem]">
+    <a href="{{ routes.root_url }}" class="-m-2 flex min-h-12 shrink-0 items-center p-2" aria-label="{{ shop.name | escape }} home">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'h-5 w-auto sm:h-[1.375rem]', loading: 'eager', fetchpriority: 'high', widths: '200,300,400,600' }}
+      {%- else -%}
+        <img src="{{ 'HydroSox.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1000" height="265" fetchpriority="high" class="h-5 w-auto sm:h-[1.375rem]">
+      {%- endif -%}
     </a>
 
-    {%- comment -%} Desktop navigation {%- endcomment -%}
-    {%- if section.blocks.size > 0 -%}
-      <nav class="hs-header__nav" aria-label="{{ section.settings.nav_label | escape }}">
+    {%- comment -%}
+      CRO audit §2: the activity slot is a menu carrying every activity page,
+      not a single link to one of them. group-hover for a pointer,
+      focus-within for a keyboard — a hover-only menu is unreachable by Tab.
+      The parent stays a real link, so the slot still works if the menu never
+      opens.
+    {%- endcomment -%}
+    <nav aria-label="Primary" class="hidden lg:flex lg:items-center lg:gap-8">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'link' -%}
+            <a href="{{ block.settings.link }}" class="type-caption relative py-2 font-medium tracking-[-0.01em] text-ink transition-colors duration-160 ease-out hover:text-blue" {{ block.shopify_attributes }}>
+              {{- block.settings.label -}}
+            </a>
+          {%- when 'menu' -%}
+            <div class="group relative" {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link }}" class="type-caption relative flex items-center gap-1.5 py-2 font-medium tracking-[-0.01em] text-ink transition-colors duration-160 ease-out group-focus-within:text-blue group-hover:text-blue">
+                {{- block.settings.label -}}
+                {%- render 'icon', name: 'chevron-down', class: 'size-3.5 transition-transform duration-250 ease-out group-focus-within:rotate-180 group-hover:rotate-180' -%}
+              </a>
+              <div class="invisible absolute top-full left-0 pt-2 opacity-0 transition-[opacity,visibility] duration-160 ease-out group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <ul class="w-[22rem] rounded-tile bg-paper p-2 shadow-float ring-1 ring-hairline/60">
+                  {%- for child in section.blocks offset: forloop.index -%}
+                    {%- if child.type != 'menu_item' -%}{%- break -%}{%- endif -%}
+                    <li {{ child.shopify_attributes }}>
+                      <a href="{{ child.settings.link }}" class="block rounded-inner px-3 py-2.5 transition-colors duration-160 ease-out hover:bg-wash">
+                        <span class="type-small-body block font-semibold text-ink">{{ child.settings.label }}</span>
+                        {%- if child.settings.condition != blank -%}
+                          <span class="type-caption mt-0.5 block font-normal text-pretty text-grey">{{ child.settings.condition }}</span>
+                        {%- endif -%}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </nav>
+
+    <div class="ml-auto flex items-center">
+      <a href="{{ routes.search_url }}" aria-label="Search" class="grid size-12 place-items-center rounded-full text-ink transition-[background-color,scale] duration-160 ease-out hover:bg-wash active:scale-[0.94] lg:size-10">
+        {%- render 'icon', name: 'search', class: 'size-5 lg:size-[1.125rem]', stroke: 1.75 -%}
+      </a>
+
+      {%- comment -%}
+        The count badge is the theme's one addition to the redesign's header:
+        a live store has a cart that persists between visits, and an icon that
+        gives no sign of it reads as an empty cart.
+      {%- endcomment -%}
+      <a href="{{ routes.cart_url }}" aria-label="Cart{% if cart.item_count > 0 %}, {{ cart.item_count }} item{% if cart.item_count != 1 %}s{% endif %}{% endif %}" class="relative grid size-12 place-items-center rounded-full text-ink transition-[background-color,scale] duration-160 ease-out hover:bg-wash active:scale-[0.94] lg:size-10" data-cart-link>
+        {%- render 'icon', name: 'shopping-bag', class: 'size-5 lg:size-[1.125rem]', stroke: 1.75 -%}
+        <span class="tabular absolute top-1.5 right-1 grid min-w-[1.125rem] place-items-center rounded-full bg-blue px-1 text-[0.6875rem] leading-[1.125rem] font-semibold text-paper lg:top-0.5 lg:right-0{% if cart.item_count == 0 %} hidden{% endif %}" data-cart-count aria-hidden="true">
+          {{- cart.item_count -}}
+        </span>
+      </a>
+
+      {%- comment -%}
+        A route, not the /#buy anchor: the header renders on every page, and a
+        root-relative fragment sent a buyer standing on the product page back to
+        the homepage. Hidden below lg because the drawer carries it there.
+      {%- endcomment -%}
+      {%- if cta_label != blank -%}
+        <a href="{{ cta_link }}" class="type-caption ml-3 hidden h-10 items-center rounded-full bg-blue px-5 font-semibold text-paper transition-[scale,background-color] duration-160 ease-out active:scale-[0.97] lg:inline-flex [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6]">
+          {{- cta_label -}}
+        </a>
+      {%- endif -%}
+
+      <button type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" class="-mr-3 grid size-12 place-items-center rounded-full text-ink transition-[background-color,scale] duration-160 ease-out hover:bg-wash active:scale-[0.94] lg:hidden" data-drawer-open>
+        {%- render 'icon', name: 'menu', class: 'size-6', stroke: 1.75 -%}
+      </button>
+    </div>
+  </div>
+</header>
+
+{%- comment -%}
+  Mobile drawer. `invisible` when closed, not just translated off-screen: a
+  drawer that is only moved out of view keeps every link in the tab order.
+  visibility removes them from focus and still animates, because it flips at
+  the end of the transition on the way out and the start on the way in.
+{%- endcomment -%}
+<div class="invisible fixed inset-0 z-[100] transition-[visibility] duration-250 lg:hidden" aria-hidden="true" data-drawer>
+  <button type="button" tabindex="-1" aria-hidden="true" class="absolute inset-0 bg-ink/40 opacity-0 backdrop-blur-sm transition-opacity duration-250 ease-out" data-drawer-close data-drawer-overlay></button>
+
+  <div id="mobile-nav" role="dialog" aria-label="Site menu" class="absolute inset-y-0 right-0 flex w-full max-w-[22rem] translate-x-full flex-col bg-paper shadow-2xl transition-transform duration-250 ease-drawer" style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); padding-right: env(safe-area-inset-right);" data-drawer-panel>
+    <div class="flex h-16 shrink-0 items-center justify-between border-b border-hairline pr-1 pl-[var(--gutter)]">
+      <span class="eyebrow text-grey">Menu</span>
+      <button type="button" aria-label="Close menu" class="grid size-12 place-items-center rounded-full text-ink transition-[background-color,scale] duration-160 ease-out hover:bg-wash active:scale-[0.94]" data-drawer-close>
+        {%- render 'icon', name: 'x', class: 'size-6', stroke: 1.75 -%}
+      </button>
+    </div>
+
+    {%- comment -%}
+      The activity slot is a disclosure, closed by default: five always-open
+      sub-items push the rest of the menu below the fold on a 667px phone. The
+      label stays a real link; the chevron is a separate 48px control.
+    {%- endcomment -%}
+    <nav aria-label="Primary mobile" class="min-h-0 flex-1 overflow-y-auto px-[var(--gutter)] py-2">
+      <ul>
         {%- for block in section.blocks -%}
-          {%- case block.type -%}
-            {%- when 'link' -%}
-              <a
-                class="hs-header__nav-link hs-caption"
-                href="{{ block.settings.link | default: '#' }}"
-                {{ block.shopify_attributes }}
-              >
+          {%- if block.type == 'menu_item' -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign child_count = 0
+            if block.type == 'menu'
+              for child in section.blocks offset: forloop.index
+                if child.type != 'menu_item'
+                  break
+                endif
+                assign child_count = child_count | plus: 1
+              endfor
+            endif
+            assign panel_id = 'mobile-nav-' | append: block.id
+          -%}
+          <li class="border-b border-hairline last:border-b-0">
+            <div class="flex items-center gap-2">
+              <a href="{{ block.settings.link }}" class="type-h4 flex min-h-[3.5rem] flex-1 items-center py-2 text-ink transition-colors duration-160 ease-out active:text-blue" data-drawer-link>
                 {{- block.settings.label -}}
               </a>
-
-            {%- when 'dropdown' -%}
-              <div class="hs-header__group" {{ block.shopify_attributes }}>
-                <a
-                  class="hs-header__nav-link hs-header__nav-link--trigger hs-caption"
-                  href="{{ block.settings.link | default: '#' }}"
-                  aria-expanded="false"
-                  data-hs-dropdown-trigger
-                >
-                  {{ block.settings.label }}
-                  {% render 'hs-icon', icon: 'chevron-down', size: 14, class: 'hs-header__chevron' %}
-                </a>
-                {%- liquid
-                  # Does any item in this dropdown carry a picture? If so the
-                  # panel is laid out as picture cards; if not it stays the plain
-                  # text list, so a merchant who adds a dropdown and no images
-                  # still gets something sensible.
-                  assign panel_has_media = false
-                  for item in section.blocks offset: forloop.index
-                    unless item.type == 'dropdown_item'
-                      break
-                    endunless
-                    if item.settings.image != blank or item.settings.image_fallback != blank
-                      assign panel_has_media = true
-                      break
-                    endif
-                  endfor
-                -%}
-                <div class="hs-header__panel">
-                  <ul
-                    class="hs-header__panel-list{% if panel_has_media %} hs-header__panel-list--media{% endif %}"
-                    role="list"
-                  >
-                    {%- for item in section.blocks offset: forloop.index -%}
-                      {%- unless item.type == 'dropdown_item' -%}
-                        {%- break -%}
-                      {%- endunless -%}
-                      <li
-                        class="hs-header__panel-item{% if item.settings.full_width %} hs-header__panel-item--wide{% endif %}"
-                        {{ item.shopify_attributes }}
-                      >
-                        <a
-                          class="hs-header__panel-link"
-                          href="{{ item.settings.link | default: '#' }}"
-                          {%- if panel_has_media -%}
-                            {%- assign zoom = item.settings.image_zoom | default: 100 | divided_by: 100.0 -%}
-                            style="--hs-panel-zoom: {{ zoom }}; --hs-panel-focus: {{ item.settings.focal_point | default: 'center' }};"
-                          {%- endif -%}
-                        >
-                          {%- if panel_has_media -%}
-                            {% render 'hs-image',
-                              image: item.settings.image,
-                              fallback: item.settings.image_fallback,
-                              alt: item.settings.image_alt,
-                              aspect: '4 / 3',
-                              sizes: '15rem',
-                              position: item.settings.focal_point,
-                              wrapper_class: 'hs-header__panel-media',
-                              class: 'hs-header__panel-img'
-                            %}
-                          {%- endif -%}
-                          <span class="hs-header__panel-text">
-                            <span class="hs-small-body hs-header__panel-title">
-                              {{- item.settings.label -}}
-                            </span>
-                            {%- comment -%}
-                              The supporting line belongs to the plain text list. On a
-                              picture card the name alone is the label — the sentence
-                              covered the sock, which is the thing worth showing.
-                            {%- endcomment -%}
-                            {%- if item.settings.description != blank and panel_has_media == false -%}
-                              <span class="hs-caption hs-header__panel-desc hs-pretty">
-                                {{- item.settings.description -}}
-                              </span>
-                            {%- endif -%}
-                          </span>
+              {%- if child_count > 0 -%}
+                <button type="button" aria-expanded="false" aria-controls="{{ panel_id }}" aria-label="Show {{ child_count }} {{ block.settings.label | escape }} links" data-label-show="Show {{ child_count }} {{ block.settings.label | escape }} links" data-label-hide="Hide {{ child_count }} {{ block.settings.label | escape }} links" class="-mr-2 grid size-12 shrink-0 place-items-center rounded-full text-grey transition-[background-color,scale] duration-160 ease-out hover:bg-wash active:scale-[0.94]" data-disclosure>
+                  {%- render 'icon', name: 'chevron-down', class: 'size-5 transition-transform duration-250 ease-out', stroke: 1.75 -%}
+                </button>
+              {%- endif -%}
+            </div>
+            {%- if child_count > 0 -%}
+              <div id="{{ panel_id }}" class="invisible grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-250 ease-out" data-disclosure-panel>
+                <div class="overflow-hidden">
+                  <ul class="mb-3 border-l border-hairline pl-4">
+                    {%- for child in section.blocks offset: forloop.index -%}
+                      {%- if child.type != 'menu_item' -%}{%- break -%}{%- endif -%}
+                      <li>
+                        <a href="{{ child.settings.link }}" tabindex="-1" class="type-small-body flex min-h-12 items-center py-1 font-medium text-grey transition-colors duration-160 ease-out active:text-blue" data-drawer-link>
+                          {{- child.settings.label -}}
                         </a>
                       </li>
                     {%- endfor -%}
                   </ul>
                 </div>
               </div>
-          {%- endcase -%}
+            {%- endif -%}
+          </li>
         {%- endfor -%}
-      </nav>
-    {%- endif -%}
-
-    {%- comment -%} Actions {%- endcomment -%}
-    <div class="hs-header__actions">
-      {%- comment -%}
-        A real link to /search, upgraded to open the overlay by hs-search.js.
-        With the script absent it navigates to the results page.
-      {%- endcomment -%}
-      {%- if section.settings.show_search -%}
-        <a
-          class="hs-header__icon-btn"
-          href="{{ routes.search_url }}"
-          aria-label="{{ 'general.accessibility.search' | t }}"
-          data-hs-search-open
-        >
-          {% render 'hs-icon', icon: 'search', size: 20, class: 'hs-header__icon' %}
-        </a>
-      {%- endif -%}
-
-      {%- comment -%}
-        Still a real link to /cart. The cart script upgrades it to open the
-        drawer; with the script absent it navigates, which is why the badge is
-        rendered by Liquid and only relabelled by the script.
-      {%- endcomment -%}
-      <a
-        class="hs-header__icon-btn"
-        href="{{ routes.cart_url }}"
-        aria-label="{{ 'general.accessibility.cart' | t }}"
-      >
-        {% render 'hs-icon', icon: 'bag', size: 20, class: 'hs-header__icon' %}
-        <span
-          class="hs-header__cart-count"
-          aria-hidden="true"
-          data-hs-cart-count
-          {% if cart.item_count == 0 %}hidden{% endif %}
-        >
-          {{- cart.item_count -}}
-        </span>
-        <span class="hs-visually-hidden" data-hs-cart-count-label>
-          {{- 'cart.general.item_count' | t: count: cart.item_count -}}
-        </span>
-      </a>
-
-      {%- if section.settings.cta_label != blank -%}
-        <a class="hs-header__cta hs-caption" href="{{ section.settings.cta_link | default: '#' }}">
-          {{- section.settings.cta_label -}}
-        </a>
-      {%- endif -%}
-
-      <button
-        class="hs-header__icon-btn hs-header__burger"
-        type="button"
-        aria-label="{{ 'general.accessibility.menu' | t }}"
-        aria-expanded="false"
-        aria-controls="hs-drawer"
-        data-hs-nav-open
-      >
-        {% render 'hs-icon', icon: 'menu', size: 24, class: 'hs-header__icon' %}
-      </button>
-    </div>
-  </div>
-
-</hs-nav>
-
-{%- comment -%}
-  The drawer sits outside <hs-nav> on purpose. The header carries a
-  backdrop-filter, and a filtered element becomes the containing block for any
-  position: fixed descendant — which would trap the drawer inside the 64px
-  header bar and push the panel off the side of the document.
-{%- endcomment -%}
-{%- if section.settings.show_search -%}
-  {% render 'hs-search-overlay' %}
-{%- endif -%}
-
-<div class="hs-drawer" id="hs-drawer" hidden>
-  <div class="hs-drawer__scrim" data-hs-nav-close></div>
-  <div class="hs-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ section.settings.nav_label | escape }}">
-    <div class="hs-drawer__head">
-      <span class="hs-eyebrow">{{ section.settings.drawer_heading }}</span>
-      <button
-        class="hs-header__icon-btn"
-        type="button"
-        aria-label="{{ 'general.accessibility.close' | t }}"
-        data-hs-nav-close
-      >
-        {% render 'hs-icon', icon: 'close', size: 24, class: 'hs-header__icon' %}
-      </button>
-    </div>
-
-    <nav class="hs-drawer__nav" aria-label="{{ section.settings.nav_label | escape }}">
-      {%- for block in section.blocks -%}
-        {%- case block.type -%}
-          {%- when 'link' -%}
-            <a class="hs-drawer__link hs-body" href="{{ block.settings.link | default: '#' }}">
-              {{- block.settings.label -}}
-            </a>
-
-          {%- when 'dropdown' -%}
-            <a class="hs-drawer__link hs-body" href="{{ block.settings.link | default: '#' }}">
-              {{- block.settings.label -}}
-            </a>
-            <ul class="hs-drawer__sublist" role="list">
-              {%- for item in section.blocks offset: forloop.index -%}
-                {%- unless item.type == 'dropdown_item' -%}
-                  {%- break -%}
-                {%- endunless -%}
-                <li>
-                  <a class="hs-drawer__sublink hs-nav" href="{{ item.settings.link | default: '#' }}">
-                    {{- item.settings.label -}}
-                  </a>
-                </li>
-              {%- endfor -%}
-            </ul>
-        {%- endcase -%}
-      {%- endfor -%}
+      </ul>
     </nav>
 
-    <div class="hs-drawer__foot">
-      {%- if section.settings.cta_label != blank -%}
-        {% render 'hs-button',
-          label: section.settings.cta_label,
-          href: section.settings.cta_link,
-          style: 'primary',
-          full: true
-        %}
-      {%- endif -%}
-      {%- if settings.phone != blank -%}
-        <a class="hs-drawer__phone hs-small-body" href="tel:{{ settings.phone | replace: ' ', '' }}">
-          {% render 'hs-icon', icon: 'phone', size: 16 %}
-          {{ settings.phone }}
+    <div class="shrink-0 border-t border-hairline px-[var(--gutter)] pt-4 pb-6">
+      {%- if cta_label != blank -%}
+        <a href="{{ cta_link }}" class="type-small-body flex h-13 w-full items-center justify-center rounded-full bg-blue font-semibold text-paper transition-[scale,background-color] duration-160 ease-out active:scale-[0.98]" data-drawer-link>
+          {{- cta_label -}}
         </a>
+      {%- endif -%}
+      {%- if phone != blank -%}
+        <a href="tel:{{ phone_href }}" class="type-caption mt-4 flex min-h-12 items-center justify-center font-normal text-grey">{{ phone }}</a>
       {%- endif -%}
     </div>
   </div>
 </div>
 
-<script src="{{ 'hs-nav.js' | asset_url }}" defer></script>
-
 {% schema %}
 {
-  "name": "t:sections.header.name",
-  "class": "hs-header-section",
+  "name": "Header",
+  "class": "section-site-header",
+  "enabled_on": { "groups": ["header"] },
   "settings": [
     {
-      "type": "select",
-      "id": "color_scheme",
-      "label": "t:common.color_scheme",
-      "options": [
-        { "value": "paper", "label": "t:common.scheme_paper" },
-        { "value": "wash", "label": "t:common.scheme_wash" },
-        { "value": "ink", "label": "t:common.scheme_ink" }
-      ],
-      "default": "paper"
-    },
-    {
-      "type": "text",
-      "id": "nav_label",
-      "label": "t:sections.header.nav_label",
-      "default": "Primary"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_search",
-      "label": "t:sections.header.show_search",
-      "default": true
-    },
-    {
-      "type": "select",
-      "id": "mobile_breakpoint",
-      "label": "t:sections.header.mobile_breakpoint",
-      "info": "t:sections.header.mobile_breakpoint_info",
-      "options": [
-        { "value": "48", "label": "768px" },
-        { "value": "64", "label": "1024px" },
-        { "value": "80", "label": "1280px" }
-      ],
-      "default": "64"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.header.cta_group"
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Empty uses the bundled HydroSox wordmark."
     },
     {
       "type": "text",
       "id": "cta_label",
-      "label": "t:common.button_label",
-      "default": "Shop HydroSox"
+      "label": "Button label",
+      "default": "Buy a pair — £20"
     },
     {
       "type": "url",
       "id": "cta_link",
-      "label": "t:common.button_link"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.header.drawer_group"
+      "label": "Button link",
+      "info": "Empty links to the product page."
     },
     {
       "type": "text",
-      "id": "drawer_heading",
-      "label": "t:sections.header.drawer_heading",
-      "default": "Menu"
+      "id": "phone",
+      "label": "Phone in the mobile menu",
+      "info": "Empty uses the phone number in Theme settings › Brand."
     }
   ],
   "blocks": [
     {
       "type": "link",
-      "name": "t:sections.header.block_link",
+      "name": "Link",
       "settings": [
-        {
-          "type": "text",
-          "id": "label",
-          "label": "t:common.label",
-          "default": "Shop"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "t:common.link"
-        }
+        { "type": "text", "id": "label", "label": "Label", "default": "Technology" },
+        { "type": "url", "id": "link", "label": "Link" }
       ]
     },
     {
-      "type": "dropdown",
-      "name": "t:sections.header.block_dropdown",
+      "type": "menu",
+      "name": "Menu",
       "settings": [
-        {
-          "type": "paragraph",
-          "content": "t:sections.header.block_dropdown_info"
-        },
-        {
-          "type": "text",
-          "id": "label",
-          "label": "t:common.label",
-          "default": "Shop by Activity"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "t:common.link"
-        }
+        { "type": "paragraph", "content": "The menu items directly after this block are its entries." },
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop by Use" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Where the label itself goes." }
       ]
     },
     {
-      "type": "dropdown_item",
-      "name": "t:sections.header.block_dropdown_item",
+      "type": "menu_item",
+      "name": "Menu item",
       "settings": [
-        {
-          "type": "text",
-          "id": "label",
-          "label": "t:common.label",
-          "default": "Hiking"
-        },
-        {
-          "type": "text",
-          "id": "description",
-          "label": "t:common.description"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "t:common.link"
-        },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "t:common.image"
-        },
-        {
-          "type": "text",
-          "id": "image_fallback",
-          "label": "t:sections.cols.image_fallback",
-          "info": "t:sections.cols.image_fallback_info"
-        },
-        {
-          "type": "text",
-          "id": "image_alt",
-          "label": "t:common.image_alt"
-        },
-        {
-          "type": "text",
-          "id": "focal_point",
-          "label": "t:sections.header.item_focal",
-          "info": "t:sections.header.item_focal_info",
-          "default": "center"
-        },
-        {
-          "type": "checkbox",
-          "id": "full_width",
-          "label": "t:sections.header.item_full_width",
-          "info": "t:sections.header.item_full_width_info",
-          "default": false
-        },
-        {
-          "type": "range",
-          "id": "image_zoom",
-          "label": "t:sections.header.item_zoom",
-          "info": "t:sections.header.item_zoom_info",
-          "min": 100,
-          "max": 260,
-          "step": 10,
-          "unit": "%",
-          "default": 100
-        }
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "condition", "label": "Condition", "info": "The reader's problem, not the page name twice." }
       ]
     }
   ]

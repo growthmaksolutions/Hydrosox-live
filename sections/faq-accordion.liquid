@@ -5,7 +5,8 @@
   that never set one renders `hs-button` without an href — and that is a real
   <button> that looks completely normal and does nothing when clicked. Neither
   theme check nor the settings validator looks at a label and its URL together,
-  so it stays invisible until someone taps it.
+  so it stays invisible until someone taps it. (An <a> with no href is just as
+  dead, so the fallback still matters.)
 
   Falling back to the product named in theme settings means the worst case is a
   link to the thing being sold rather than a dead control. A URL set on the
@@ -18,7 +19,7 @@
 
   Two columns: the heading, lede and help prompt sit in a sticky left column;
   the questions run down the right as native <details>, so every answer is
-  readable, findable in-page, and expandable before any JavaScript runs. The
+  readable, findable in-page, and expandable without any JavaScript. The
   call to action closes the right column.
 {%- endcomment -%}
 
@@ -118,118 +119,112 @@
   endif
 -%}
 
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign help_href = section.settings.help_link | default: '/#about'
+  if section.settings.one_at_a_time
+    assign group_name = 'faq-' | append: section.id
+  endif
+-%}
+{%- capture tile_class -%}
+  group tile transition-colors duration-160 ease-out {% render 'scheme', scheme: scheme, part: 'tile' %} {% render 'scheme', scheme: scheme, part: 'details-hover' %}
+{%- endcapture -%}
 {%- if use_article and question_count == 0 -%}
   {%- if request.design_mode -%}
-    <section class="hs-faq hs-scheme-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
-      <div class="hs-shell hs-pace-tight">
-        <p class="hs-small-body hs-muted">{{ section.settings.article_empty_note }}</p>
+    <section {{ section.shopify_attributes }}>
+      <div class="shell pace-tight">
+        <p class="type-small-body text-grey">{{ section.settings.article_empty_note }}</p>
       </div>
     </section>
   {%- endif -%}
 {%- else -%}
 
+{%- comment -%}
+  Redesign <Faq/>: native <details>, one soft tile per question, a sticky left
+  rail with the framing and the route to a person, and the close under the
+  accordion — arriving exactly when the questions run out. Height is not
+  animated; only the plus turns into a cross. "One at a time" uses the native
+  exclusive-accordion `name` attribute rather than script.
+{%- endcomment -%}
 <section
-  class="hs-faq hs-scheme-{{ section.settings.color_scheme }} hs-border-b hs-anchor"
-  {% if section.settings.anchor_id != blank %}
-    id="{{ section.settings.anchor_id }}"
-  {% endif %}
+  class="scroll-mt-28 {% render 'scheme', scheme: scheme, part: 'panel' %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
   {{ section.shopify_attributes }}
 >
-  <div class="hs-shell hs-pace-base">
-    <div class="hs-faq__grid">
-      {%- comment -%} Sticky lead column {%- endcomment -%}
-      <div class="hs-faq__lead">
+  <div class="shell pace-base">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+      <div class="lg:sticky lg:top-[calc(var(--chrome)+2.5rem)] lg:col-span-4 lg:self-start">
         {%- if section.settings.eyebrow != blank -%}
-          <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
+          <p class="eyebrow {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">{{ section.settings.eyebrow }}</p>
         {%- endif -%}
         {%- if section.settings.heading != blank -%}
-          <h2 class="hs-h3 hs-faq__heading hs-measure-15 hs-balance">{{ section.settings.heading }}</h2>
+          <h2 class="type-h3 mt-3 max-w-[15ch] text-balance">{{ section.settings.heading }}</h2>
         {%- endif -%}
         {%- if section.settings.lede != blank -%}
-          <div class="hs-small-body hs-faq__lede hs-measure-36 hs-pretty hs-muted">
+          <div class="rte type-small-body mt-5 max-w-[36ch] text-pretty {% if scheme == 'ink' %}text-paper-70{% else %}text-grey{% endif %}">
             {{ section.settings.lede }}
           </div>
         {%- endif -%}
         {%- if section.settings.help_label != blank -%}
-          <p class="hs-small-body hs-faq__help hs-measure-34 hs-pretty hs-muted">
+          <p class="type-small-body mt-8 max-w-[34ch] text-pretty {% if scheme == 'ink' %}text-paper-70{% else %}text-grey{% endif %}">
             {{ section.settings.help_prefix }}
-            <a class="hs-tap hs-faq__help-link" href="{{ section.settings.help_link | default: '#' }}">
+            <a
+              href="{{ help_href }}"
+              class="tap font-medium underline underline-offset-[6px] transition-colors duration-160 ease-out {% if scheme == 'ink' %}text-paper decoration-paper-45 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-paper{% else %}text-blue-deep decoration-blue-deep/40 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-blue-deep{% endif %}"
+            >
               {{- section.settings.help_label -}}
-            </a>
+            </a>.
           </p>
         {%- endif -%}
       </div>
 
-      {%- comment -%} Questions column {%- endcomment -%}
       {%- if question_count > 0 -%}
-        {%- comment -%}
-          A list of eight closed questions is the densest-looking block on these
-          pages, and the one most likely to read as a wall. Staggering the rows
-          in gives it a rhythm as it arrives; the answers themselves still open
-          instantly, and the whole thing renders open and static under
-          prefers-reduced-motion.
-        {%- endcomment -%}
-        <hs-accordion
-          class="hs-faq__list hs-stagger"
-          {% if section.settings.one_at_a_time %}
-            data-single
-          {% endif %}
-        >
+        <div class="space-y-2 lg:col-span-8">
           {%- if use_article -%}
             {%- for q_text in faq_questions -%}
-              <details class="hs-faq__item hs-reveal">
-                <summary class="hs-faq__summary">
-                  <span class="hs-h4 hs-faq__question hs-measure-30 hs-pretty">
+              <details class="{{ tile_class | strip }}" {% if group_name %}name="{{ group_name }}"{% endif %}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-tile px-5 py-5 sm:px-7 sm:py-6">
+                  <span class="type-body max-w-[46ch] font-semibold tracking-[-0.01em] text-pretty transition-colors duration-160 ease-out {% if scheme == 'ink' %}group-open:text-blue{% else %}group-open:text-blue-deep{% endif %}">
                     {{- q_text -}}
                   </span>
-                  <span class="hs-faq__marker" aria-hidden="true">
-                    {% render 'hs-icon', icon: 'plus', size: 20 %}
+                  <span aria-hidden="true" class="grid size-8 shrink-0 place-items-center rounded-full transition-colors duration-160 ease-out {% if scheme == 'ink' %}bg-paper/10 text-paper-70 group-open:text-paper{% else %}bg-paper text-ink-60 group-open:text-ink{% endif %}">
+                    {% render 'icon', name: 'plus', class: 'size-4 transition-[rotate] duration-160 ease-out group-open:rotate-45' %}
                   </span>
                 </summary>
-                <div class="hs-faq__answer-wrap">
-                  <div class="hs-small-body hs-rte hs-faq__answer hs-measure-62 hs-pretty hs-muted">
-                    {{ faq_answers[forloop.index0] }}
-                  </div>
+                <div class="rte type-small-body max-w-[62ch] px-5 pb-6 text-pretty sm:px-7 sm:pr-16 sm:pb-7 {% render 'scheme', scheme: scheme, part: 'muted' %}">
+                  {{ faq_answers[forloop.index0] }}
                 </div>
               </details>
             {%- endfor -%}
           {%- else -%}
-          {%- for block in questions -%}
-            <details class="hs-faq__item hs-reveal" {{ block.shopify_attributes }}>
-              <summary class="hs-faq__summary">
-                <span class="hs-h4 hs-faq__question hs-measure-30 hs-pretty">
-                  {{- block.settings.question -}}
-                </span>
-                <span class="hs-faq__marker" aria-hidden="true">
-                  {% render 'hs-icon', icon: 'plus', size: 20 %}
-                </span>
-              </summary>
-              <div class="hs-faq__answer-wrap">
-                <div class="hs-small-body hs-faq__answer hs-measure-62 hs-pretty hs-muted">
+            {%- for block in questions -%}
+              <details class="{{ tile_class | strip }}" {% if group_name %}name="{{ group_name }}"{% endif %} {{ block.shopify_attributes }}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-tile px-5 py-5 sm:px-7 sm:py-6">
+                  <span class="type-body max-w-[46ch] font-semibold tracking-[-0.01em] text-pretty transition-colors duration-160 ease-out {% if scheme == 'ink' %}group-open:text-blue{% else %}group-open:text-blue-deep{% endif %}">
+                    {{- block.settings.question -}}
+                  </span>
+                  <span aria-hidden="true" class="grid size-8 shrink-0 place-items-center rounded-full transition-colors duration-160 ease-out {% if scheme == 'ink' %}bg-paper/10 text-paper-70 group-open:text-paper{% else %}bg-paper text-ink-60 group-open:text-ink{% endif %}">
+                    {% render 'icon', name: 'plus', class: 'size-4 transition-[rotate] duration-160 ease-out group-open:rotate-45' %}
+                  </span>
+                </summary>
+                <div class="rte type-small-body max-w-[62ch] px-5 pb-6 text-pretty sm:px-7 sm:pr-16 sm:pb-7 {% render 'scheme', scheme: scheme, part: 'muted' %}">
                   {{ block.settings.answer }}
                 </div>
-              </div>
-            </details>
-          {%- endfor -%}
+              </details>
+            {%- endfor -%}
           {%- endif -%}
 
           {%- if section.settings.cta_label != blank -%}
-            <div class="hs-faq__foot">
-              {% render 'hs-button',
-                label: section.settings.cta_label,
-                href: hs_cta_href,
-                style: 'primary'
-              %}
+            <div class="flex flex-wrap items-center gap-x-8 gap-y-4 pt-8">
+              <a href="{{ hs_cta_href }}" class="{% render 'btn', size: 'lg' %}">{{ section.settings.cta_label }}</a>
               {%- if section.settings.cta_note != blank -%}
-                <p class="hs-caption hs-faq__foot-note hs-measure-30 hs-pretty hs-muted">
+                <p class="type-caption max-w-[30ch] font-normal text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">
                   {{ section.settings.cta_note }}
                 </p>
               {%- endif -%}
             </div>
           {%- endif -%}
-        </hs-accordion>
-
-        <script src="{{ 'hs-accordion.js' | asset_url }}" defer></script>
+        </div>
       {%- endif -%}
     </div>
   </div>

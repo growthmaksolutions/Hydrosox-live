@@ -10,30 +10,59 @@
 {
   "sections": {
     "hero": {
-      "type": "hero-split",
+      "type": "home-hero",
+      "settings": {
+        "eyebrow": "Waterproof socks",
+        "heading_line_1": "Dry feet on the hill,",
+        "heading_line_2": "at work and for wudu.",
+        "body": "One sock for hiking, work, cycling, running and everyday wear — and made to meet the conditions for masah. From £20 a pair.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "See how they work",
+        "secondary_link": "/#construction",
+        "image_alt": "Four HydroSox colourways shown together — black with grey, white, black with navy, and plain black — each with a woven HydroSox label at the cuff."
+      },
       "blocks": {
-        "s1": {
+        "proof1": {
+          "type": "proof",
+          "settings": {
+            "text": "Porelle® membrane"
+          }
+        },
+        "proof2": {
+          "type": "proof",
+          "settings": {
+            "text": "Free UK delivery on every order"
+          }
+        },
+        "proof3": {
+          "type": "proof",
+          "settings": {
+            "text": "14-day returns"
+          }
+        },
+        "spec1": {
           "type": "spec",
           "settings": {
             "label": "Waterproof layer",
             "value": "Porelle® membrane"
           }
         },
-        "s2": {
+        "spec2": {
           "type": "spec",
           "settings": {
             "label": "Build",
             "value": "Three layers"
           }
         },
-        "s3": {
+        "spec3": {
           "type": "spec",
           "settings": {
             "label": "Sizes",
             "value": "UK 3 to 14"
           }
         },
-        "s4": {
+        "spec4": {
           "type": "spec",
           "settings": {
             "label": "Price",
@@ -42,824 +71,657 @@
         }
       },
       "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "settings": {
-        "color_scheme": "ink",
-        "full_height": true,
-        "anchor_id": "",
-        "eyebrow": "Waterproof socks",
-        "heading": "Waterproof socks for every terrain.\nAnd for wudu.",
-        "body": "<p>One sock for hiking, work, cycling, running and everyday wear — and made to meet the conditions for masah. From £20 a pair.</p>",
-        "cta_label": "Buy a pair",
-        "cta_link": "/#buy",
-        "link_label": "See how they work",
-        "offer_tag": "Exclusive offer",
-        "offer_text": "Free UK delivery on every order — even a single pair.",
-        "link_url": "/#construction",
-        "image_fallback": "",
-        "image_alt": "Four pairs of HydroSox waterproof socks in black, white, navy and grey, stood upright",
-        "image_aspect": "9 / 8",
-        "image_position": "50% 41%",
-        "line_stagger": 90,
-        "body_delay": 260,
-        "actions_delay": 420
-      }
+        "proof1",
+        "proof2",
+        "proof3",
+        "spec1",
+        "spec2",
+        "spec3",
+        "spec4"
+      ]
     },
-    "summary": {
-      "type": "content-columns",
-      "blocks": {
-        "p1": {
-          "type": "item",
-          "settings": {
-            "title": "From £20 a pair",
-            "body": "<p>Free UK delivery on every order. Buying more than one brings the per-pair price down to £16.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
-          }
-        },
-        "p2": {
-          "type": "item",
-          "settings": {
-            "title": "Sized by actual foot length, not just shoe size.",
-            "body": "<p>Four carefully calibrated size bands cover UK sizes 3–14. Measure your foot in centimetres and use our sizing chart to find your best fit. Designed for a more accurate, comfortable fit.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
-          }
-        },
-        "p3": {
-          "type": "item",
-          "settings": {
-            "title": "Fourteen days to change your mind",
-            "body": "<p>No reason needed, and no form to find. Your statutory rights are the floor here, not the ceiling.</p>",
-            "flag": "",
-            "link_label": "",
-            "link_url": "",
-            "link_title": false,
-            "image_fallback": "",
-            "image_alt": ""
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3"
-      ],
+    "product": {
+      "type": "home-product-intro",
       "settings": {
-        "color_scheme": "paper",
-        "layout": "band",
-        "mirror": false,
-        "numbered": true,
-        "row_density": "standard",
-        "row_scale": "standard",
-        "wide_head": false,
-        "card_columns": "auto",
-        "divided": false,
-        "outlined": false,
-        "hide_rule": false,
-        "anchor_id": "product",
+        "anchor": "product",
         "eyebrow": "The product",
         "heading": "One sock, four colours, four sizes",
-        "head_note": "",
-        "link_label": "",
-        "link_url": "",
-        "link2_label": "",
-        "link2_url": "",
-        "lede": "<p>A crew-height waterproof sock in UK 3 to UK 14, from £20 a pair. The same sock and the same price whichever page you arrived on.</p>",
-        "lead_first_para": false,
-        "prose": "",
-        "gallery_aspect": "4 / 5",
-        "footnote": "",
+        "standfirst": "A crew-height waterproof sock in UK 3 to UK 14, from £20 a pair. The same sock and the same price whichever page you arrived on.",
         "cta_label": "Choose a size",
-        "cta_url": "/#buy",
-        "media_fallback": "",
-        "media_alt": "",
-        "media_caption": ""
-      }
+        "cta_link": "#buy"
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "From £20 a pair",
+            "body": "Free UK delivery on every order. Buy more and it comes down to £15.99 a pair in a five-pack."
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Sized by actual foot length, not just shoe size.",
+            "body": "Four carefully calibrated size bands cover UK sizes 3–14. Measure your foot in centimetres and use our sizing chart to find your best fit. Designed for a more accurate, comfortable fit."
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Fourteen days to change your mind",
+            "body": "No reason needed, and no form to find. Your statutory rights are the floor here, not the ceiling."
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3"
+      ]
     },
     "activity": {
-      "type": "activity-grid",
-      "blocks": {
-        "a_wudu": {
-          "type": "activity",
-          "settings": {
-            "size": "featured",
-            "title": "Wudu and masah",
-            "problem": "Wipe over them during wudu instead of taking them off and washing your feet.",
-            "meta": "Built for the three conditions",
-            "link": "/pages/wudu-socks",
-            "image_alt": "Pulling on a pair of white HydroSox while seated",
-            "image_fallback": "activity-wudu-masah.webp"
-          }
-        },
-        "a1": {
-          "type": "activity",
-          "settings": {
-            "size": "standard",
-            "title": "Hiking and walking",
-            "problem": "Long days on wet ground, when your boots have soaked through and there’s nowhere to dry anything.",
-            "meta": "Long days, wet ground",
-            "link": "/pages/hiking-and-walking",
-            "image_alt": "A walker stopped on a rocky mountain path in white HydroSox.",
-            "image_fallback": "activity-hiking.webp"
-          }
-        },
-        "a3": {
-          "type": "activity",
-          "settings": {
-            "size": "standard",
-            "title": "Work and site",
-            "problem": "Ten-hour shifts in safety boots or wellies, all through a British winter.",
-            "meta": "Long shifts, five days a week",
-            "link": "/pages/all-day-in-boots",
-            "image_alt": "Brown leather lace-up boots on a city pavement, worn with HydroSox.",
-            "image_fallback": "activity-all-day-in-boots.webp"
-          }
-        },
-        "a4": {
-          "type": "activity",
-          "settings": {
-            "size": "wide",
-            "title": "Cycling and commuting",
-            "problem": "Road spray at the ankle, and shoes that are still wet when it’s time to ride home.",
-            "meta": "No drying option at the other end",
-            "link": "/pages/cycling-and-commuting",
-            "image_alt": "A cyclist mid-pedal on a city road, wearing white HydroSox.",
-            "image_fallback": "activity-cycling-and-commuting.webp"
-          }
-        },
-        "a5": {
-          "type": "activity",
-          "settings": {
-            "size": "full",
-            "title": "Running and trail",
-            "problem": "Cold, wet winter miles and muddy trails, where wet feet mean blisters.",
-            "meta": "Weight and bulk, stated honestly",
-            "link": "/pages/running-and-trail",
-            "image_alt": "A runner mid-stride on a stony mountain trail in white HydroSox.",
-            "image_fallback": "activity-running-and-trail.webp"
-          }
-        }
-      },
-      "block_order": [
-        "a_wudu",
-        "a1",
-        "a3",
-        "a4",
-        "a5"
-      ],
+      "type": "home-activity",
       "settings": {
-        "color_scheme": "ink",
-        "anchor_id": "activity",
-        "numbered": false,
+        "anchor": "activity",
         "eyebrow": "Every terrain",
         "heading": "Where people wear them",
-        "lede": "<p>Same sock every time. Pick the page that sounds like your week.</p>",
-        "footnote": "Any pair works for all five. The pages just explain each one properly."
-      }
+        "standfirst": "Same sock every time. Pick the page that sounds like your week.",
+        "closing": "Any pair works for all five. The pages just explain each one properly."
+      },
+      "blocks": {
+        "card1": {
+          "type": "card",
+          "settings": {
+            "title": "Wudu and masah",
+            "condition": "Wipe over them during wudu instead of taking them off and washing your feet.",
+            "meta": "Built for the three conditions",
+            "link": "/pages/wudu-socks",
+            "image_fallback": "product-putting-on.webp",
+            "image_alt": "Someone seated on a stool pulling on a pair of white HydroSox crew socks, trouser cuffs pushed up.",
+            "contain": false
+          }
+        },
+        "card2": {
+          "type": "card",
+          "settings": {
+            "title": "Hiking and walking",
+            "condition": "Long days on wet ground, when your boots have soaked through and there’s nowhere to dry anything.",
+            "meta": "Long days, wet ground",
+            "link": "/pages/hiking",
+            "image_fallback": "activity-hiking.webp",
+            "image_alt": "Close on a walker's white HydroSox crew socks and low approach shoes on a rocky mountain path, trekking pole planted, a green valley and peaks behind.",
+            "contain": false
+          }
+        },
+        "card3": {
+          "type": "card",
+          "settings": {
+            "title": "Work and site",
+            "condition": "Ten-hour shifts in safety boots or wellies, all through a British winter.",
+            "meta": "Long shifts, five days a week",
+            "link": "/pages/all-day-in-boots",
+            "image_fallback": "activity-all-day-in-boots.webp",
+            "image_alt": "Brown leather lace-up boots on a city pavement, worn with white HydroSox crew socks turned down over the cuff below rolled black jeans.",
+            "contain": false
+          }
+        },
+        "card4": {
+          "type": "card",
+          "settings": {
+            "title": "Cycling and commuting",
+            "condition": "Road spray at the ankle, and shoes that are still wet when it’s time to ride home.",
+            "meta": "No drying option at the other end",
+            "link": "/pages/cycling-and-commuting",
+            "image_fallback": "activity-cycling-and-commuting.webp",
+            "image_alt": "Close on a cyclist mid-pedal on a city road in white HydroSox crew socks and black cycling shoes, glass buildings behind.",
+            "contain": false
+          }
+        },
+        "card5": {
+          "type": "card",
+          "settings": {
+            "title": "Running and trail",
+            "condition": "Cold, wet winter miles and muddy trails, where wet feet mean blisters.",
+            "meta": "Winter miles and wet trails",
+            "link": "/pages/running-and-trail",
+            "image_fallback": "activity-running-and-trail.webp",
+            "image_alt": "A runner mid-stride on a stony mountain trail in white HydroSox crew socks and black trail shoes, pines and a ridgeline behind.",
+            "contain": false
+          }
+        }
+      },
+      "block_order": [
+        "card1",
+        "card2",
+        "card3",
+        "card4",
+        "card5"
+      ]
     },
     "construction": {
-      "type": "construction-layers",
+      "type": "home-construction",
+      "settings": {
+        "anchor": "construction",
+        "heading": "How they work",
+        "standfirst": "Three layers. Only the middle one is waterproof, and it never touches your skin or the inside of your boot.",
+        "link_label": "More on how they’re made",
+        "link_url": "/pages/technology",
+        "frame_prefix": "construction-",
+        "frame_count": 150
+      },
       "blocks": {
-        "y1": {
+        "layer1": {
           "type": "layer",
           "settings": {
-            "heading": "Inner layer",
+            "index": "01",
+            "name": "Inner layer",
             "role": "Next to the skin",
-            "body": "<p>A soft knitted lining against your foot. It moves sweat away and keeps the waterproof layer off your skin.</p>",
-            "image_alt": "",
-            "tint": "#eaeef1"
+            "detail": "A soft knitted lining against your foot. It moves sweat away and keeps the waterproof layer off your skin.",
+            "from": "0",
+            "to": "0.42"
           }
         },
-        "y2": {
+        "layer2": {
           "type": "layer",
           "settings": {
-            "heading": "Waterproof layer",
-            "role": "The waterproof barrier",
-            "body": "<p>A Porelle® membrane, sealed in the middle. Made by a separate company, so you can look it up. Water can’t get through it. Sweat can get out.</p>",
-            "image_alt": "",
-            "tint": "#0093ff"
+            "index": "02",
+            "name": "Waterproof layer",
+            "role": "Porelle® membrane",
+            "detail": "A Porelle® membrane — a licensed third-party layer, not a name we invented. Water can’t get in; sweat vapour from your foot can get out. PFOA free.",
+            "from": "0.42",
+            "to": "0.68"
           }
         },
-        "y3": {
+        "layer3": {
           "type": "layer",
           "settings": {
-            "heading": "Outer layer",
-            "role": "Wear surface",
-            "body": "<p>A tough knit that takes the rubbing inside your boot, so the membrane doesn’t have to. It’s also what keeps the sock in shape.</p>",
-            "image_alt": "",
-            "tint": "#111111"
-          }
-        },
-        "yl": {
-          "type": "link",
-          "settings": {
-            "label": "More on how they’re made",
-            "link": "/pages/technology"
+            "index": "03",
+            "name": "Outer layer",
+            "role": "Against your boot",
+            "detail": "The knitted face that takes the rubbing inside your boot or shoe, and holds the sock’s shape when you’re not wearing it.",
+            "from": "0.68",
+            "to": "1"
           }
         }
       },
       "block_order": [
-        "y1",
-        "y2",
-        "y3",
-        "yl"
-      ],
-      "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "construction",
-        "eyebrow": "How they work",
-        "heading": "How they work",
-        "lede": "<p>Three layers. Only the middle one is waterproof, and it never touches your skin or the inside of your boot.</p>",
-        "scroll_hint": "",
-        "track_height": 320,
-        "frame_count": 60,
-        "frame_prefix": "hs-layer-frame-",
-        "frame_ext": "webp",
-        "frame_alt": "A HydroSox sock separating into its three layers",
-        "frame_width": 1280,
-        "frame_height": 720,
-        "stage_background": "#f0ede8"
-      }
+        "layer1",
+        "layer2",
+        "layer3"
+      ]
     },
     "limits": {
-      "type": "honest-limits",
-      "blocks": {
-        "m1": {
-          "type": "limit",
-          "settings": {
-            "heading": "They won’t replace your boots.",
-            "body": "<p>If your footwear is wrong for the ground, socks won’t fix it. These keep your feet dry. They don’t add grip or ankle support.</p>",
-            "image_fallback": "",
-            "image_alt": "",
-            "width": "1",
-            "tone": "wash",
-            "side_by_side": false
-          }
-        },
-        "m2": {
-          "type": "limit",
-          "settings": {
-            "heading": "Water can get in over the top.",
-            "body": "<p>A sock is open at the top. Step into water deeper than the sock and it fills up, the same as any sock would.</p>",
-            "image_fallback": "",
-            "image_alt": "",
-            "width": "1",
-            "tone": "wash",
-            "side_by_side": false
-          }
-        },
-        "m3": {
-          "type": "limit",
-          "settings": {
-            "heading": "They won’t last forever.",
-            "body": "<p>Toenails, sharp stones and a tumble dryer will all finish off a waterproof layer. Looked after properly, they last a long time.</p>",
-            "image_fallback": "",
-            "image_alt": "",
-            "width": "2",
-            "tone": "blue",
-            "side_by_side": false
-          }
-        },
-        "m4": {
-          "type": "limit",
-          "settings": {
-            "heading": "You can still get sweaty feet.",
-            "body": "<p>Work hard enough and you’ll sweat faster than the membrane can cope with. It slows it down. It doesn’t stop it.</p>",
-            "image_fallback": "",
-            "image_alt": "",
-            "width": "4",
-            "tone": "wash",
-            "side_by_side": true
-          }
-        }
-      },
-      "block_order": [
-        "m1",
-        "m2",
-        "m3",
-        "m4"
-      ],
+      "type": "home-limitations",
       "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "limits",
+        "anchor": "limits",
         "eyebrow": "Before you buy",
         "heading": "What they won’t do",
-        "lede": "<p>Most brands only tell you what their socks do. Here’s the other half, so you know before you buy.</p>",
-        "footnote": "",
-        "cta_label": "Buy a pair",
-        "cta_link": "/#buy",
-        "link_label": "How it is built",
-        "link_url": "/#construction"
-      }
+        "body": "Most brands only tell you what their socks do. Here’s the other half, so you know before you buy.",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "secondary_label": "How it is built",
+        "secondary_link": "#construction"
+      },
+      "blocks": {
+        "limit1": {
+          "type": "limit",
+          "settings": {
+            "claim": "They won’t replace your boots.",
+            "detail": "If your footwear is wrong for the ground, socks won’t fix it. These keep your feet dry. They don’t add grip or ankle support.",
+            "fix": "Wear them with footwear that suits the ground."
+          }
+        },
+        "limit2": {
+          "type": "limit",
+          "settings": {
+            "claim": "Water can get in over the top.",
+            "detail": "A sock is open at the top. Step into water deeper than the sock and it fills up, the same as any sock would.",
+            "fix": "In deep water, wear them under trousers or with gaiters."
+          }
+        },
+        "limit3": {
+          "type": "limit",
+          "settings": {
+            "claim": "They won’t last forever.",
+            "detail": "Toenails, sharp stones and a tumble dryer will all finish off a waterproof layer. Looked after properly, they last a long time.",
+            "fix": "Cool wash, air dry, and keep toenails trimmed."
+          }
+        },
+        "limit4": {
+          "type": "limit",
+          "settings": {
+            "claim": "You can still get sweaty feet.",
+            "detail": "Work hard enough and you’ll sweat faster than the membrane can cope with. It slows it down. It doesn’t stop it.",
+            "fix": "On warm, dry days, a normal sock is the better choice."
+          }
+        }
+      },
+      "block_order": [
+        "limit1",
+        "limit2",
+        "limit3",
+        "limit4"
+      ]
     },
     "film": {
-      "type": "product-film",
-      "blocks": {
-        "f1": {
-          "type": "chapter",
-          "settings": {
-            "title": "Water thrown at the line",
-            "caption": "All four colourways on a washing line, hit at once.",
-            "video_fallback": "",
-            "video": "shopify://files/videos/WhatsApp Video 2026-07-29 at 7.29.30 PM (1).mp4",
-            "poster_alt": "Four HydroSox colourways pegged to a washing line against a blue ground, with water thrown across them.",
-            "poster_fallback": "wet-four-colourways.webp"
-          }
-        },
-        "f2": {
-          "type": "chapter",
-          "settings": {
-            "title": "Rain on a city street",
-            "caption": "Kerb spray and standing water, then the knit face in close-up.",
-            "video_fallback": "",
-            "video": "shopify://files/videos/WhatsApp Video 2026-07-29 at 7.29.25 PM.mp4",
-            "poster_alt": "Rain falling on a city street, with kerb spray and standing water.",
-            "poster_fallback": "wet-city-rain.webp"
-          }
-        },
-        "f3": {
-          "type": "chapter",
-          "settings": {
-            "title": "Straight through the puddle",
-            "caption": "Road and trail, at running pace, taking the wet line.",
-            "video_fallback": "",
-            "video": "shopify://files/videos/WhatsApp Video 2026-07-29 at 7.29.30 PM (1) (1).mp4",
-            "poster_alt": "A runner taking the wet line straight through a puddle.",
-            "poster_fallback": "wet-running.webp"
-          }
-        },
-        "f4": {
-          "type": "chapter",
-          "settings": {
-            "title": "Wet road, then mud",
-            "caption": "The unglamorous half — churned ground and a soaked verge.",
-            "video_fallback": "",
-            "video": "shopify://files/videos/WhatsApp Video 2026-07-29 at 7.29.22 PM.mp4",
-            "poster_alt": "Churned muddy ground beside a soaked grass verge.",
-            "poster_fallback": "wet-road-and-mud.webp"
-          }
-        },
-        "fl": {
-          "type": "link",
-          "settings": {
-            "label": "The membrane it is all resting on",
-            "link": "/#construction"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4",
-        "fl"
-      ],
+      "type": "home-film",
       "settings": {
-        "color_scheme": "ink",
-        "autoplay": true,
-        "anchor_id": "in-the-wet",
+        "anchor": "in-the-wet",
         "eyebrow": "The product film",
         "heading": "The sock, in the weather it is for.",
-        "lede": "<p>This is our own film rather than an independent test, so take it for what it is — the product in the conditions it is sold for. <strong>The claim underneath it is checkable</strong>, and that is the membrane, not the footage.</p>",
-        "stage_background": "#0b0b0b",
-        "stage_caption": "Four HydroSox colourways — black, white, black with navy and black with grey — pegged to a washing line against a blue ground, with water thrown across them.",
-        "play_label": "Play the clip",
-        "pause_label": "Pause the clip"
-      }
-    },
-    "comparison": {
-      "type": "comparison-table",
+        "standfirst": "This is our own film rather than an independent test, so take it for what it is — the product in the conditions it is sold for.",
+        "standfirst_strong": "The claim underneath it is checkable",
+        "standfirst_after": ", and that is the membrane, not the footage.",
+        "link_label": "The membrane it is all resting on",
+        "link_url": "#construction"
+      },
       "blocks": {
-        "k1": {
-          "type": "criterion",
+        "clip1": {
+          "type": "clip",
           "settings": {
-            "label": "The waterproof layer",
-            "ours_value": "Porelle®, named on the box.",
-            "ours_note": "",
-            "theirs_value": "Usually named too. This isn’t where we’ve saved money.",
-            "theirs_note": ""
+            "title": "Water thrown at the line",
+            "note": "All four colourways on a washing line, hit at once.",
+            "description": "Four HydroSox colourways — black, white, black with navy and black with grey — pegged to a washing line against a blue ground, with water thrown across them.",
+            "video_file": "wet-four-colourways.mp4",
+            "poster_file": "wet-four-colourways.webp"
           }
         },
-        "k2": {
-          "type": "criterion",
+        "clip2": {
+          "type": "clip",
           "settings": {
-            "label": "How big the range is",
-            "ours_value": "One product.",
-            "ours_note": "",
-            "theirs_value": "Hats, gloves, jackets and more. The range has to be paid for.",
-            "theirs_note": ""
+            "title": "Rain on a city street",
+            "note": "Kerb spray and standing water, then the knit face in close-up.",
+            "description": "A wet city street in the rain, then a black and grey HydroSox sock walking through the standing water on it, and a close-up of droplets sitting on the knit.",
+            "video_file": "wet-city-rain.mp4",
+            "poster_file": "wet-city-rain.webp"
           }
         },
-        "k3": {
-          "type": "criterion",
+        "clip3": {
+          "type": "clip",
           "settings": {
-            "label": "Where you buy it",
-            "ours_value": "Direct from us.",
-            "ours_note": "",
-            "theirs_value": "Through shops, each taking a margin.",
-            "theirs_note": ""
+            "title": "Straight through the puddle",
+            "note": "Road and trail, at running pace, taking the wet line.",
+            "description": "A runner in HydroSox and road shoes running through puddles on a wet street and along a grass verge, water breaking around the shoe.",
+            "video_file": "wet-running.mp4",
+            "poster_file": "wet-running.webp"
           }
         },
-        "k4": {
-          "type": "criterion",
+        "clip4": {
+          "type": "clip",
           "settings": {
-            "label": "What they tell you",
-            "ours_value": "We publish what these socks can’t do, in the section above.",
-            "ours_note": "",
-            "theirs_value": "Very few do.",
-            "theirs_note": ""
-          }
-        },
-        "k5": {
-          "type": "criterion",
-          "settings": {
-            "label": "Who you’re buying from",
-            "ours_value": "A UK company with an address and phone number on every page.",
-            "ours_note": "",
-            "theirs_value": "Sometimes a marketplace seller with neither.",
-            "theirs_note": ""
+            "title": "Wet road, then mud",
+            "note": "The unglamorous half — churned ground and a soaked verge.",
+            "description": "Rain falling on a road, a foot in black and white HydroSox stepping through a puddle, and the same sock crossing churned mud at the edge of the road.",
+            "video_file": "wet-road-and-mud.mp4",
+            "poster_file": "wet-road-and-mud.webp"
           }
         }
       },
       "block_order": [
-        "k1",
-        "k2",
-        "k3",
-        "k4",
-        "k5"
-      ],
+        "clip1",
+        "clip2",
+        "clip3",
+        "clip4"
+      ]
+    },
+    "comparison": {
+      "type": "home-comparison",
       "settings": {
-        "color_scheme": "wash",
-        "anchor_id": "comparison",
+        "anchor": "comparison",
         "eyebrow": "The price",
         "heading": "Why we’re £20 and not £40",
-        "lede": "<p>A fair question. It isn’t a cheaper waterproof layer — it’s everything around it that we don’t have to pay for.</p>",
-        "table_caption": "HydroSox compared against a £40 pair, across five criteria.",
-        "col_criterion": "What matters",
-        "col_ours": "HydroSox",
-        "col_theirs": "A £40 pair",
-        "link_label": "",
-        "link_url": ""
-      }
+        "standfirst": "A fair question. It isn’t a cheaper waterproof layer — it’s everything around it that we don’t have to pay for.",
+        "axis_label": "What matters",
+        "us_label": "HydroSox",
+        "against": "A £40 pair",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy"
+      },
+      "blocks": {
+        "row1": {
+          "type": "row",
+          "settings": {
+            "axis": "The waterproof layer",
+            "hydrosox": "Porelle®, named on the box.",
+            "note": "",
+            "typical": "Usually named too. This isn’t where we’ve saved money."
+          }
+        },
+        "row2": {
+          "type": "row",
+          "settings": {
+            "axis": "How big the range is",
+            "hydrosox": "One product.",
+            "note": "",
+            "typical": "Hats, gloves, jackets and more. The range has to be paid for."
+          }
+        },
+        "row3": {
+          "type": "row",
+          "settings": {
+            "axis": "Where you buy it",
+            "hydrosox": "Direct from us.",
+            "note": "",
+            "typical": "Through shops, each taking a margin."
+          }
+        },
+        "row4": {
+          "type": "row",
+          "settings": {
+            "axis": "What they tell you",
+            "hydrosox": "We publish what these socks can’t do, in the section above.",
+            "note": "",
+            "typical": "Very few do."
+          }
+        },
+        "row5": {
+          "type": "row",
+          "settings": {
+            "axis": "Who you’re buying from",
+            "hydrosox": "A UK company with an address and phone number on every page.",
+            "note": "",
+            "typical": "Sometimes a marketplace seller with neither."
+          }
+        }
+      },
+      "block_order": [
+        "row1",
+        "row2",
+        "row3",
+        "row4",
+        "row5"
+      ]
     },
-    "wudu_note": {
-      "type": "centre-note",
+    "wudu": {
+      "type": "home-wudu",
       "settings": {
-        "color_scheme": "paper",
-        "hide_rule": false,
-        "pace": "base",
-        "anchor_id": "",
-        "max_width": 46,
+        "anchor": "wudu",
         "eyebrow": "Made for wudu too",
         "heading": "Wipe over them instead of washing your feet.",
-        "heading_tag": "h2",
-        "heading_size": "h3",
-        "lead_first_para": false,
-        "body": "<p>Masah means wiping over your socks during wudu rather than washing your feet. The socks have to be waterproof, hold their shape and stay on the foot. Ours are made to do all three, and a UK scholar has examined them.</p>",
-        "footnote": "",
-        "pointer_label": "",
-        "pointer_link_label": "",
-        "pointer_url": "",
-        "cta_label": "",
-        "cta_url": "",
-        "link_label": "How masah works, and what the scholar said",
-        "link_url": "/pages/wudu-socks",
-        "tail_note": ""
+        "body": "Masah means wiping over your socks during wudu rather than washing your feet. The socks have to be waterproof, hold their shape and stay on the foot. Ours are made to do all three, and a UK scholar has examined them.",
+        "cta_label": "How masah works, and what the scholar said",
+        "cta_link": "/pages/wudu-socks#certification"
       }
     },
     "buy": {
-      "type": "buy-widget",
+      "type": "buy-block",
+      "settings": {
+        "product": "hydrosox-waterproof-socks",
+        "anchor": "buy",
+        "eyebrow": "Order",
+        "heading": "Choose your colour and size",
+        "standfirst": "One price, whichever page you came in on.",
+        "default_colour": "Black",
+        "default_quantity": 2,
+        "note": "Most people buy two: one on, one drying.",
+        "cta_label": "Preorder",
+        "shipping": "Shipping: As soon as possible",
+        "image_fallback": "product-black-pair.webp",
+        "image_alt": "A pair of black HydroSox crew socks side by side on white, the left and right markings on each foot.",
+        "proof_facts": "Porelle® membrane\nFree UK delivery on every order\n14-day returns",
+        "guide_heading": "Size guide",
+        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
+        "guide_how": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark.",
+        "guide_between": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane.",
+        "guide_link_label": "The full sizing and fit guide",
+        "guide_link_url": "/pages/size-guide"
+      },
       "blocks": {
-        "c1": {
+        "colour1": {
           "type": "colour",
           "settings": {
             "value": "Black",
-            "colour_one": "#111111",
-            "colour_two": ""
+            "swatch": "#111111",
+            "accent": "#111111"
           }
         },
-        "c2": {
+        "colour2": {
           "type": "colour",
           "settings": {
             "value": "Black / Grey",
-            "colour_one": "#111111",
-            "colour_two": "#8b9096"
+            "swatch": "#111111",
+            "accent": "#9aa1a8"
           }
         },
-        "c3": {
+        "colour3": {
           "type": "colour",
           "settings": {
             "value": "Black / Navy",
-            "colour_one": "#111111",
-            "colour_two": "#1f3160"
+            "swatch": "#111111",
+            "accent": "#1e3a72"
           }
         },
-        "c4": {
+        "colour4": {
           "type": "colour",
           "settings": {
             "value": "White",
-            "colour_one": "#f4f6f8",
-            "colour_two": ""
+            "swatch": "#ffffff",
+            "accent": "#e4e7ea"
           }
         },
-        "z1": {
+        "size1": {
           "type": "size",
           "settings": {
             "value": "S",
-            "sublabel": "UK 3-5"
+            "sublabel": "UK 3-5",
+            "foot": "22.0 - 24.0 cm"
           }
         },
-        "z2": {
+        "size2": {
           "type": "size",
           "settings": {
             "value": "M",
-            "sublabel": "UK 6-8"
+            "sublabel": "UK 6-8",
+            "foot": "24.5 - 26.5 cm"
           }
         },
-        "z3": {
+        "size3": {
           "type": "size",
           "settings": {
             "value": "L",
-            "sublabel": "UK 9-11"
+            "sublabel": "UK 9-11",
+            "foot": "27.0 - 29.0 cm"
           }
         },
-        "z4": {
+        "size4": {
           "type": "size",
           "settings": {
             "value": "XL",
-            "sublabel": "UK 12-14"
+            "sublabel": "UK 12-14",
+            "foot": "29.5 - 32.0 cm"
           }
         },
-        "t1": {
+        "tier1": {
           "type": "tier",
           "settings": {
             "label": "Single pair",
             "quantity": 1,
-            "discount_pence": 0
+            "discount_pence": 0,
+            "badge": ""
           }
         },
-        "t2": {
+        "tier2": {
           "type": "tier",
           "settings": {
             "label": "Two pairs",
             "quantity": 2,
-            "discount_pence": 301
+            "discount_pence": 301,
+            "badge": "Most popular"
           }
         },
-        "t3": {
+        "tier3": {
           "type": "tier",
           "settings": {
             "label": "Three pairs",
             "quantity": 3,
-            "discount_pence": 701
+            "discount_pence": 701,
+            "badge": ""
           }
         },
-        "t4": {
+        "tier4": {
           "type": "tier",
           "settings": {
             "label": "Four pairs",
             "quantity": 4,
-            "discount_pence": 1201
+            "discount_pence": 1201,
+            "badge": ""
           }
         },
-        "t5": {
+        "tier5": {
           "type": "tier",
           "settings": {
             "label": "Five pairs",
             "quantity": 5,
-            "discount_pence": 2001
+            "discount_pence": 2001,
+            "badge": "Best value"
           }
         },
-        "r1": {
-          "type": "trust",
+        "detail1": {
+          "type": "detail",
           "settings": {
             "label": "Delivery",
-            "value": "Free UK delivery on every order — single pairs included, as an exclusive offer"
+            "text": "Free UK delivery on every order"
           }
         },
-        "r2": {
-          "type": "trust",
+        "detail2": {
+          "type": "detail",
           "settings": {
             "label": "Sent from",
-            "value": "Our UK warehouse"
+            "text": "Our UK warehouse"
           }
         },
-        "r3": {
-          "type": "trust",
+        "detail3": {
+          "type": "detail",
           "settings": {
             "label": "Returns",
-            "value": "14 days, no reason needed"
+            "text": "14 days · free if faulty"
           }
         },
-        "r4": {
-          "type": "trust",
+        "detail4": {
+          "type": "detail",
           "settings": {
             "label": "Pay with",
-            "value": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
+            "text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay"
           }
         },
-        "l1": {
+        "link1": {
           "type": "link",
           "settings": {
             "label": "Full product details",
-            "link": "",
-            "use_product_url": true
+            "url": "/products/hydrosox-waterproof-socks"
           }
         },
-        "l2": {
+        "link2": {
           "type": "link",
           "settings": {
             "label": "How it is built",
-            "link": "/#construction",
-            "use_product_url": false
+            "url": "/#construction"
           }
         },
-        "l3": {
+        "link3": {
           "type": "link",
           "settings": {
             "label": "Delivery and sizing",
-            "link": "/#faq",
-            "use_product_url": false
-          }
-        },
-        "g1": {
-          "type": "guide_row",
-          "settings": {
-            "size": "S",
-            "foot_length": "22.0 - 24.0 cm",
-            "uk_shoe": "UK 3-5"
-          }
-        },
-        "g2": {
-          "type": "guide_row",
-          "settings": {
-            "size": "M",
-            "foot_length": "24.5 - 26.5 cm",
-            "uk_shoe": "UK 6-8"
-          }
-        },
-        "g3": {
-          "type": "guide_row",
-          "settings": {
-            "size": "L",
-            "foot_length": "27.0 - 29.0 cm",
-            "uk_shoe": "UK 9-11"
-          }
-        },
-        "g4": {
-          "type": "guide_row",
-          "settings": {
-            "size": "XL",
-            "foot_length": "29.5 - 32.0 cm",
-            "uk_shoe": "UK 12-14"
-          }
-        },
-        "n1": {
-          "type": "guide_note",
-          "settings": {
-            "label": "How to measure",
-            "body": "Stand on a sheet of paper with your heel to a wall, mark the tip of your longest toe, and measure heel to mark."
-          }
-        },
-        "n2": {
-          "type": "guide_note",
-          "settings": {
-            "label": "Between two sizes",
-            "body": "Between two bands? Take the larger one. These are a close, stretchy fit — a size down grips the toes and shortens the life of the membrane."
+            "url": "/#faq"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "z1",
-        "z2",
-        "z3",
-        "z4",
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "l1",
-        "l2",
-        "l3",
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "n1",
-        "n2"
-      ],
-      "settings": {
-        "product": "hydrosox-waterproof-socks",
-        "color_scheme": "paper",
-        "anchor_id": "buy",
-        "eyebrow": "Order",
-        "heading": "Choose your colour and size",
-        "lede": "<p>One price, whichever page you came in on.</p>",
-        "image_alt": "The four HydroSox colourways side by side: black with grey, white, black with navy and black.",
-        "colour_option_name": "Colour",
-        "size_option_name": "Size",
-        "delivery_charge_pence": 499,
-        "delivery_label": "delivery",
-        "total_label": "total",
-        "quantity_label": "Quantity",
-        "ladder_note": "Most people buy two. They air dry rather than tumble dry, so one pair doesn’t always keep up with a wet week.",
-        "default_quantity": 3,
-        "offer_label": "Exclusive offer — free UK delivery on a single pair",
-        "recommend_label": "Recommended — best value",
-        "add_label": "Add to cart",
-        "save_label": "Save",
-        "per_unit_label": "per pair",
-        "empty_help": "Choose a product for this section in the theme editor.",
-        "guide_label": "Size guide",
-        "guide_heading": "Size guide",
-        "guide_intro": "Measure the foot rather than relying on shoe size — sizing is not consistent across brands, and the foot length is what actually has to fit.",
-        "guide_col_size": "Size",
-        "guide_col_length": "Foot length",
-        "guide_col_shoe": "UK shoe",
-        "guide_link_label": "The full sizing and fit guide",
-        "guide_link_url": "/pages/size-guide",
-        "guide_close_label": "Close"
-      }
+        "colour1",
+        "colour2",
+        "colour3",
+        "colour4",
+        "size1",
+        "size2",
+        "size3",
+        "size4",
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4",
+        "tier5",
+        "detail1",
+        "detail2",
+        "detail3",
+        "detail4",
+        "link1",
+        "link2",
+        "link3"
+      ]
     },
     "faq": {
       "type": "faq-accordion",
+      "settings": {
+        "color_scheme": "paper",
+        "anchor_id": "faq",
+        "source": "blocks",
+        "one_at_a_time": false,
+        "emit_schema": true,
+        "eyebrow": "Questions",
+        "heading": "Common questions",
+        "lede": "<p>Answered with the same facts as the rest of this page.</p>",
+        "help_prefix": "Something not here?",
+        "help_label": "Phone or email us",
+        "help_link": "#about",
+        "cta_label": "Buy a pair — £20",
+        "cta_link": "#buy",
+        "cta_note": ""
+      },
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
-            "question": "Do waterproof socks actually work?",
-            "answer": "<p>Yes. There’s a waterproof layer sealed inside the sock, so rain, puddles and wet ground don’t reach your foot. Two things worth knowing: water that comes in over the top of the sock stays in, and if you work hard you’ll still sweat.</p>"
+            "question": "Will my feet get sweaty?",
+            "answer": "<p>If you work hard enough, yes. The membrane lets sweat vapour out, which slows down the point at which your foot gets damp from the inside. It doesn’t stop it.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Will my feet get sweaty?",
-            "answer": "<p>Less than you’d expect, but yes if you push hard. The middle layer lets sweat out as vapour, which buys you a lot of time. Walking, work and commuting are comfortably within it. A hard run in mild weather isn’t.</p>"
+            "question": "Do waterproof socks actually work?",
+            "answer": "<p>Yes, up to the top of the sock. The middle layer is a Porelle® membrane — a licensed third-party layer, not a name we invented — sealed between two knitted layers. Water that comes in over the top is inside the sock, and no waterproof sock behaves otherwise.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "Do they replace waterproof boots?",
-            "answer": "<p>No. They’re the layer that keeps working after your boots have soaked through, which on a wet day is usually a matter of when rather than if. They don’t give you grip or ankle support.</p>"
-          }
-        },
-        "q_wudu": {
-          "type": "question",
-          "settings": {
-            "question": "Can I use them for wudu?",
-            "answer": "<p>Yes, that’s what a lot of people buy them for. They’re waterproof, they hold their shape and they stay on your foot. A UK scholar has examined them, and the wudu page explains it properly.</p>"
+            "answer": "<p>No. They keep your feet dry, but they don’t add grip or ankle support. If your footwear is wrong for the ground you’re on, a sock won’t fix it.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "What size do I get?",
-            "answer": "<p>Four sizes cover UK 3 to 14. S is 3–5, M is 6–8, L is 9–11, XL is 12–14. If you’re between two, take the bigger one.</p>"
+            "question": "Can I use them for wudu?",
+            "answer": "<p>They’re made for it. For masah the socks have to be waterproof, hold their shape and stay on the foot, and ours are made to do all three. A UK scholar has examined them, and the wudu page sets out how masah works and what the scholar said.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
-            "question": "How much is delivery?",
-            "answer": "<p>Free. UK delivery is included on every order, whether you buy one pair or five — the price you see is the price you pay.</p>"
+            "question": "What size do I get?",
+            "answer": "<p>Four bands: S covers UK 3-5, M covers UK 6-8, L covers UK 9-11, XL covers UK 12-14. Measure your foot in centimetres and use the size guide — shoe sizing isn’t consistent between brands. Between two sizes, take the larger one.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
-            "question": "Why are there no reviews?",
-            "answer": "<p>Because we don’t have any yet. We’re new, and a few five-star reviews with nothing behind them aren’t worth reading. When there are real ones they’ll go here, including the bad ones.</p>"
+            "question": "How much is delivery?",
+            "answer": "<p>Nothing. Free UK delivery on every order, as an exclusive offer. No delivery speed is printed anywhere on this site, because we won’t promise one that confirmed stock can’t support.</p>"
           }
         },
         "q7": {
           "type": "question",
           "settings": {
+            "question": "Why are there no reviews?",
+            "answer": "<p>We’re new. Reviews go live as verified buyers send them — critical ones included. We won’t publish a rating with nothing behind it.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
             "question": "Who am I buying from?",
-            "answer": "<p>HydroSox, a UK company at 399–405 Oxford Street, Mayfair, London W1C 2BU. Our phone number and email are at the bottom of every page.</p>"
+            "answer": "<p>HydroSox, a UK registered company at 399-405 Oxford Street, Mayfair, London W1C 2BU. The phone number and email are on every page of this site, not behind a contact form.</p>"
           }
         }
       },
@@ -867,32 +729,26 @@
         "q1",
         "q2",
         "q3",
-        "q_wudu",
         "q4",
         "q5",
         "q6",
-        "q7"
-      ],
-      "settings": {
-        "color_scheme": "paper",
-        "anchor_id": "faq",
-        "source": "blocks",
-        "article_empty_note": "This blog post has no questions yet, so this section is hidden on the live site. Add them on the post under Metafields → FAQs, or as a \"Frequently asked questions\" heading 2 in the post with one heading 3 per question.",
-        "one_at_a_time": false,
-        "emit_schema": true,
-        "eyebrow": "Questions",
-        "heading": "Common questions",
-        "lede": "<p>Answered with the same facts as the rest of this page. If one of them contradicts something above, the answer above is the one that is wrong.</p>",
-        "help_prefix": "Something not here?",
-        "help_label": "Phone or email us",
-        "help_link": "/#about",
-        "cta_label": "Buy a pair",
-        "cta_link": "/#buy",
-        "cta_note": ""
-      }
+        "q7",
+        "q8"
+      ]
     },
     "about": {
       "type": "company-details",
+      "settings": {
+        "color_scheme": "wash",
+        "centre_head": false,
+        "email_cta": false,
+        "anchor_id": "about",
+        "emit_schema": true,
+        "eyebrow": "",
+        "heading": "Who we are",
+        "lede": "<p>If something goes wrong you should know who you’re dealing with. Here’s the company, the address and two ways to reach a person.</p>",
+        "link_label": ""
+      },
       "blocks": {
         "d1": {
           "type": "row",
@@ -915,10 +771,10 @@
           "settings": {
             "label": "Phone",
             "kind": "tel",
-            "value": ""
+            "value": "0203 4322 920"
           }
         },
-        "wa": {
+        "d4": {
           "type": "row",
           "settings": {
             "label": "WhatsApp",
@@ -926,12 +782,12 @@
             "value": "+44 7441 396244"
           }
         },
-        "d4": {
+        "d5": {
           "type": "row",
           "settings": {
             "label": "Email",
             "kind": "email",
-            "value": ""
+            "value": "info@hydrosox.com"
           }
         }
       },
@@ -939,50 +795,38 @@
         "d1",
         "d2",
         "d3",
-        "wa",
-        "d4"
-      ],
-      "settings": {
-        "color_scheme": "wash",
-        "centre_head": false,
-        "email_cta": false,
-        "anchor_id": "about",
-        "emit_schema": true,
-        "eyebrow": "Who we are",
-        "heading": "Who we are",
-        "lede": "<p>If something goes wrong you should know who you’re dealing with. Here’s the company, the address and two ways to reach a person.</p>",
-        "link_label": "",
-        "link_url": "/#faq"
-      }
+        "d4",
+        "d5"
+      ]
     },
-    "signup": {
+    "email": {
       "type": "newsletter-offer",
       "settings": {
-        "color_scheme": "wash",
+        "color_scheme": "blue",
         "anchor_id": "",
         "eyebrow": "£5 off your first pair",
         "heading": "Get the code before the weather turns.",
         "body": "<p>Applies to a single pair. The two-pair saving is already built into the price.</p>",
         "field_label": "Email address",
         "submit_label": "Send my code",
-        "success_message": "Thanks. Your code is on its way.",
+        "success_message": "Check your inbox — your code is on its way. Applies to a single pair. The two-pair saving is already built into the price.",
         "tag": "newsletter",
-        "note": "<p>One email to set you up, then only when there is something worth sending. Unsubscribe any time. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>"
+        "note": "<p>One email to set you up, then only when there is something worth sending. Unsubscribe any time. See our <a href=\"/policies/privacy-policy\" title=\"Privacy policy\">privacy policy</a>.</p>"
       }
     }
   },
   "order": [
     "hero",
-    "summary",
+    "product",
     "activity",
     "construction",
     "limits",
     "film",
     "comparison",
-    "wudu_note",
+    "wudu",
     "buy",
     "faq",
     "about",
-    "signup"
+    "email"
   ]
 }

@@ -1,0 +1,89 @@
+{%- comment -%}
+  The size bands — redesign size-guide page, "The four bands".
+
+  THE TABLE IS A REAL <table>, not a grid of divs. Four bands against three
+  conversions is tabular data by definition: a screen reader announces the
+  column when it reads the cell, and find-in-page for "EU 43" lands on the
+  row. overflow-x-auto sits on the tile and never on the page — the table is
+  wider than a 320px phone, and wide content scrolls inside its own container.
+
+  The same measurements appear in the size dialog over the buy block (the buy
+  block's size blocks). Keep the two in step.
+{%- endcomment -%}
+<section
+  {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}" {% endif %}class="{% if section.settings.anchor != blank %}scroll-mt-28{% endif %}"
+  {{ section.shopify_attributes }}
+>
+  <div class="shell pace-base">
+    <div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="type-h3 mt-3 max-w-[14ch] text-balance">{{ section.settings.heading }}</h2>
+        {%- if section.settings.standfirst != blank -%}
+          <p class="type-small-body mt-5 max-w-[38ch] text-pretty text-grey">{{ section.settings.standfirst }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="tile overflow-x-auto bg-wash px-6 pt-5 pb-1 sm:px-8 sm:pt-6">
+          <table class="w-full min-w-[30rem] border-collapse text-left">
+            <thead>
+              <tr class="border-b border-hairline-strong">
+                <th scope="col" class="eyebrow pb-3 text-grey">{{ section.settings.col_band }}</th>
+                <th scope="col" class="eyebrow pb-3 text-grey">{{ section.settings.col_foot }}</th>
+                <th scope="col" class="eyebrow pb-3 text-grey">{{ section.settings.col_uk }}</th>
+                <th scope="col" class="eyebrow pb-3 text-grey">{{ section.settings.col_eu }}</th>
+                <th scope="col" class="eyebrow pb-3 text-grey">{{ section.settings.col_us }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in section.blocks -%}
+                <tr class="border-b border-hairline last:border-b-0" {{ block.shopify_attributes }}>
+                  <th scope="row" class="type-h4 py-5 pr-6 font-semibold">{{ block.settings.label }}</th>
+                  <td class="tabular type-small-body py-5 pr-6 text-grey">{{ block.settings.foot }}</td>
+                  <td class="tabular type-small-body py-5 pr-6 text-grey">{{ block.settings.uk }}</td>
+                  <td class="tabular type-small-body py-5 pr-6 text-grey">{{ block.settings.eu }}</td>
+                  <td class="tabular type-small-body py-5 text-grey">{{ block.settings.us }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Size table",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The four bands" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The four bands" },
+    { "type": "textarea", "id": "standfirst", "label": "Standfirst" },
+    { "type": "header", "content": "Column headings" },
+    { "type": "text", "id": "col_band", "label": "Band", "default": "Band" },
+    { "type": "text", "id": "col_foot", "label": "Foot length", "default": "Foot length" },
+    { "type": "text", "id": "col_uk", "label": "UK", "default": "UK" },
+    { "type": "text", "id": "col_eu", "label": "EU", "default": "EU" },
+    { "type": "text", "id": "col_us", "label": "US", "default": "US" }
+  ],
+  "blocks": [
+    {
+      "type": "band",
+      "name": "Band",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Band", "default": "M" },
+        { "type": "text", "id": "foot", "label": "Foot length", "default": "24.5 - 26.5 cm" },
+        { "type": "text", "id": "uk", "label": "UK", "default": "UK 6-8" },
+        { "type": "text", "id": "eu", "label": "EU", "default": "EU 39-42" },
+        { "type": "text", "id": "us", "label": "US", "default": "US 6.5-9" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Size table", "blocks": [{ "type": "band" }] }]
+}
+{% endschema %}

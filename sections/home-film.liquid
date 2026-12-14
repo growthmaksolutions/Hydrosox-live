@@ -1,0 +1,121 @@
+{%- comment -%}
+  Redesign <InTheWet/> + <WetReel/> — the product film. The page's one dark
+  panel: bright footage reads best on a dark surround.
+
+  IT SAYS WHAT IT IS. The clips are supplied brand footage, rendered rather
+  than filmed, so the standfirst names it as our own film and not an
+  independent test, and every caption DESCRIBES WHAT IS ON SCREEN. Never edit a
+  caption into an outcome ("stayed dry", "passed") — the checkable claim is
+  the membrane, in the construction section directly below.
+
+  One frame plus an index of four (assets/hs-reel.js): plays as a reel, each
+  clip handing to the next; nothing downloads until the frame is within half a
+  viewport; one clip of lookahead once playback starts; hover-intent of 120ms;
+  pause control on the footage (WCAG 2.2.2). Reduced motion starts paused on
+  the poster and never auto-advances.
+
+  `text-blue` for the eyebrow, not blue-deep: on ink blue-deep fails AA.
+{%- endcomment -%}
+{%- assign clips = section.blocks | where: 'type', 'clip' -%}
+<section id="{{ section.settings.anchor | default: 'in-the-wet' }}" class="panel bg-ink text-paper">
+  <div class="shell pace-base">
+    <div class="grid gap-x-16 gap-y-5 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-blue">{{ section.settings.eyebrow }}</p>
+        <h2 class="type-h2 mt-3 max-w-[17ch] text-balance">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="type-body max-w-[46ch] text-pretty text-paper-70 lg:col-span-5 lg:col-start-8">
+        {{- section.settings.standfirst -}}
+        {%- if section.settings.standfirst_strong != blank %} <span class="text-paper">{{ section.settings.standfirst_strong }}</span>{%- endif -%}
+        {{- section.settings.standfirst_after -}}
+      </p>
+    </div>
+
+    <div class="mt-10 lg:mt-14">
+      <hs-reel class="grid items-start gap-x-16 gap-y-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <div class="relative mx-auto aspect-[9/16] w-full max-w-[20rem] overflow-hidden rounded-tile bg-ink-80 sm:max-w-[22rem] lg:mx-0" data-reel-frame>
+            {%- for clip in clips -%}
+              {%- liquid
+                assign src = ''
+                if clip.settings.video != blank
+                  assign source = clip.settings.video.sources | where: 'mime_type', 'video/mp4' | first
+                  assign src = source.url
+                  assign poster = clip.settings.video.preview_image | image_url: width: 720
+                elsif clip.settings.video_file != blank
+                  assign src = clip.settings.video_file | asset_url
+                  assign poster = clip.settings.poster_file | asset_url
+                endif
+              -%}
+              <video data-src="{{ src }}" poster="{{ poster }}" muted playsinline preload="none" {% unless forloop.first %}aria-hidden="true"{% endunless %} class="absolute inset-0 h-full w-full object-cover transition-opacity duration-250 ease-out {% if forloop.first %}opacity-100{% else %}pointer-events-none opacity-0{% endif %}" data-reel-video></video>
+            {%- endfor -%}
+
+            <button type="button" aria-pressed="false" class="tap absolute bottom-4 left-4 grid size-11 place-items-center rounded-full bg-ink/70 text-paper backdrop-blur-sm transition-[scale,background-color] duration-160 ease-out active:scale-[0.94] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink" data-reel-toggle>
+              <span data-reel-icon-pause hidden>{%- render 'icon', name: 'pause', class: 'size-4 fill-current', stroke: 0 -%}</span>
+              <span data-reel-icon-play>{%- render 'icon', name: 'play', class: 'size-4 translate-x-px fill-current', stroke: 0 -%}</span>
+              <span class="sr-only" data-reel-toggle-label>Play the clip</span>
+            </button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-reel-live>{{ clips.first.settings.description }}</p>
+        </div>
+
+        <ol class="grid gap-2 lg:col-span-8">
+          {%- for clip in clips -%}
+            <li {{ clip.shopify_attributes }}>
+              <button type="button" {% if forloop.first %}aria-current="true"{% else %}aria-current="false"{% endif %} class="tile group block w-full cursor-pointer px-5 py-5 text-left transition-[background-color,scale] duration-250 ease-out active:scale-[0.99] sm:px-6 lg:px-7 lg:py-6 {% if forloop.first %}bg-paper/10{% else %}bg-paper/5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/[0.08]{% endif %}" data-reel-row data-description="{{ clip.settings.description | escape }}">
+                <span class="flex items-baseline gap-5 sm:gap-7">
+                  <span class="tabular type-h4 shrink-0 transition-colors duration-250 ease-out {% if forloop.first %}text-blue{% else %}text-paper-45 [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-paper-70{% endif %}" aria-hidden="true" data-reel-index>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="type-h4 block text-pretty transition-colors duration-250 ease-out {% if forloop.first %}text-paper{% else %}text-paper-70{% endif %}" data-reel-title>{{ clip.settings.title }}</span>
+                    <span class="type-small-body mt-1.5 block max-w-[44ch] text-pretty text-paper-70">{{ clip.settings.note }}</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </hs-reel>
+    </div>
+
+    {%- if section.settings.link_label != blank -%}
+      <div class="mt-10 flex justify-center lg:mt-14">
+        <a href="{{ section.settings.link_url }}" class="{% render 'btn', variant: 'secondary' %}">{{ section.settings.link_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script src="{{ 'hs-reel.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Product film",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "in-the-wet" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The product film" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The sock, in the weather it is for." },
+    { "type": "textarea", "id": "standfirst", "label": "Standfirst" },
+    { "type": "text", "id": "standfirst_strong", "label": "Standfirst, emphasised part" },
+    { "type": "text", "id": "standfirst_after", "label": "Standfirst, after the emphasis" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "The membrane it is all resting on" },
+    { "type": "text", "id": "link_url", "label": "Link target", "default": "#construction" }
+  ],
+  "blocks": [
+    {
+      "type": "clip",
+      "name": "Clip",
+      "limit": 6,
+      "settings": [
+        { "type": "paragraph", "content": "Describe what is on screen. Never claim a result." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "note", "label": "Note" },
+        { "type": "textarea", "id": "description", "label": "Spoken description (screen readers)" },
+        { "type": "video", "id": "video", "label": "Video", "info": "9:16, muted, about ten seconds." },
+        { "type": "text", "id": "video_file", "label": "Bundled video file", "info": "Used when no video is picked. A file in the theme's assets." },
+        { "type": "text", "id": "poster_file", "label": "Bundled poster file", "info": "Frame 0 of the bundled video, as WebP." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product film" }]
+}
+{% endschema %}

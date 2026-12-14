@@ -1,0 +1,13 @@
+{
+  "name": "hydrosox-theme-tooling",
+  "private": true,
+  "description": "Build tooling only. Nothing here is uploaded to Shopify; the theme reads the compiled assets/hs.css.",
+  "scripts": {
+    "build:css": "tailwindcss -i tailwind/hs.css -o assets/hs.css --minify",
+    "watch:css": "tailwindcss -i tailwind/hs.css -o assets/hs.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "tailwindcss": "4.3.3"
+  }
+}

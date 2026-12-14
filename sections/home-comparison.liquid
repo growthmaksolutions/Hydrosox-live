@@ -1,0 +1,93 @@
+{%- comment -%}
+  Redesign <Comparison/> — why £20 and not £40. The answer to the one question
+  the page did not otherwise answer: why this one.
+
+  The comparison column is a price tier, never a named brand (R2 §4.2: no
+  competitor on cold-acquisition surfaces), and there is no wudu row until a
+  certificate is published.
+
+  A real <table> on the Apple compare-chart model: a white tile on a grey
+  panel, the HydroSox column one continuous blue-wash slab from its header to
+  the last row. border-separate so the slab can carry a radius. Below md it
+  stacks and each cell grows its own micro-label. Both columns keep the same
+  type size: the highlight is surface, weight and colour, never a bigger font.
+
+  Column widths 24 / 44 / 32 follow content (see the reference for why).
+{%- endcomment -%}
+{%- assign rows = section.blocks | where: 'type', 'row' -%}
+<section id="{{ section.settings.anchor | default: 'comparison' }}" class="panel bg-wash">
+  <div class="shell pace-base">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>
+      <h2 class="type-h2 mx-auto mt-3 max-w-[16ch] text-balance">{{ section.settings.heading }}</h2>
+      <p class="type-body mx-auto mt-5 max-w-[52ch] text-pretty text-grey">{{ section.settings.standfirst }}</p>
+    </div>
+
+    <div class="tile mt-10 bg-paper p-5 sm:p-7 md:px-6 md:pt-6 md:pb-4 lg:mt-14 lg:px-10 lg:pt-8 lg:pb-6">
+      <table class="w-full border-separate border-spacing-0 text-left md:table-fixed">
+        <caption class="sr-only">{{ section.settings.us_label }} compared against {{ section.settings.against | downcase }}, across {{ rows.size }} criteria.</caption>
+        <thead class="hidden md:table-header-group">
+          <tr>
+            <th scope="col" class="eyebrow w-[24%] pr-8 pb-5 align-bottom text-grey">{{ section.settings.axis_label }}</th>
+            <th scope="col" class="type-h4 w-[44%] rounded-t-inner bg-blue-wash px-8 pt-7 pb-5 text-center align-bottom text-blue-deep">{{ section.settings.us_label }}</th>
+            <th scope="col" class="eyebrow w-[32%] pb-5 pl-8 align-bottom text-grey">{{ section.settings.against }}</th>
+          </tr>
+        </thead>
+        <tbody class="stagger">
+          {%- for row in rows -%}
+            <tr class="block pt-6 pb-7 first:pt-0 last:pb-0 max-md:border-t max-md:border-hairline max-md:first:border-t-0 md:table-row md:pt-0 md:pb-0" {{ row.shopify_attributes }}>
+              <th scope="row" class="type-small-body block pb-3 leading-snug font-semibold tracking-[-0.01em] md:table-cell md:border-t md:border-hairline md:py-7 md:pr-8 md:align-top">{{ row.settings.axis }}</th>
+              <td class="block bg-blue-wash px-5 py-5 text-center text-ink max-md:rounded-inner md:table-cell md:border-t md:border-blue/10 md:px-8 md:py-7 md:align-top{% if forloop.last %} md:rounded-b-inner{% endif %}">
+                <span class="eyebrow mb-2 block text-blue-deep md:hidden">{{ section.settings.us_label }}</span>
+                <span class="type-small-body block leading-snug font-medium text-pretty">{{ row.settings.hydrosox }}</span>
+                {%- if row.settings.note != blank -%}
+                  <span class="type-caption mx-auto mt-2 block max-w-[46ch] leading-relaxed font-normal text-pretty text-ink-60">{{ row.settings.note }}</span>
+                {%- endif -%}
+              </td>
+              <td class="block pt-5 md:table-cell md:border-t md:border-hairline md:py-7 md:pl-8 md:align-top">
+                <span class="eyebrow mb-2 block text-grey md:hidden">{{ section.settings.against }}</span>
+                <span class="type-small-body block leading-snug text-pretty text-grey">{{ row.settings.typical }}</span>
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="mt-10 flex justify-center lg:mt-12">
+        <a href="{{ section.settings.cta_link }}" class="{% render 'btn', size: 'lg' %}">{{ section.settings.cta_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Price comparison",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "comparison" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The price" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why we’re £20 and not £40" },
+    { "type": "textarea", "id": "standfirst", "label": "Standfirst" },
+    { "type": "text", "id": "axis_label", "label": "First column heading", "default": "What matters" },
+    { "type": "text", "id": "us_label", "label": "Our column heading", "default": "HydroSox" },
+    { "type": "text", "id": "against", "label": "Compared against", "default": "A £40 pair", "info": "A price tier, never a named brand." },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Buy a pair — £20" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#buy" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "axis", "label": "What matters" },
+        { "type": "text", "id": "hydrosox", "label": "HydroSox" },
+        { "type": "text", "id": "note", "label": "HydroSox note (optional)" },
+        { "type": "text", "id": "typical", "label": "The other pair" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Price comparison" }]
+}
+{% endschema %}

@@ -1,54 +1,81 @@
 {%- comment -%}
-  Link cards — a centred heading over a row of compact cards.
-
-  The sibling-activity row at the foot of an activity page, and the same shape
-  wherever a page has to offer a short set of onward routes: recovery links on
-  a 404, self-service routes on a contact page, related guides.
+  Link cards — a centred heading over a row of onward routes. Modelled on the
+  redesign's <ProductCrossLinks/>: soft tiles, title in type-h4 that turns blue
+  on hover, a grey line under it, and an up-right arrow that nudges toward the
+  corner. Used for sibling-activity rows, self-service routes on a contact
+  page, partner tiles.
 
   Cards are text-only by default and take an optional image, so the same
   section serves both a tight cross-link row and a richer teaser grid.
+  "Outline" cards are drawn as a hairline ring on the section's ground instead
+  of a filled tile.
 {%- endcomment -%}
-
 {%- liquid
+  assign scheme = section.settings.color_scheme
   assign cards = section.blocks | where: 'type', 'card'
   assign card_count = cards | size
   assign columns = section.settings.columns | default: 4
+  case columns
+    when 1
+      assign grid_cols = ''
+    when 2
+      assign grid_cols = 'sm:grid-cols-2'
+    when 3
+      assign grid_cols = 'sm:grid-cols-2 lg:grid-cols-3'
+    else
+      assign grid_cols = 'sm:grid-cols-2 lg:grid-cols-4'
+  endcase
+
+  if scheme == 'ink'
+    assign body_tone = 'text-paper-70'
+    assign faint_tone = 'text-paper-45'
+    assign eyebrow_class = 'text-blue'
+    assign ring = 'ring-1 ring-inset ring-rule-dark'
+  else
+    assign body_tone = 'text-grey'
+    assign faint_tone = 'text-grey'
+    assign eyebrow_class = 'text-blue-deep'
+    assign ring = 'ring-1 ring-inset ring-hairline'
+  endif
 
   # Photographs fill the frame and crop; artwork with edges — a partner logo, a
   # certificate — must be shown whole, so 'contain' letterboxes it instead.
-  assign media_class = 'hs-cards__media'
   if section.settings.image_fit == 'contain'
-    assign media_class = 'hs-cards__media hs-cards__media--contain'
+    assign img_class = 'object-contain p-6'
+  else
+    assign img_class = 'object-cover object-center transition-transform duration-[600ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]'
   endif
 -%}
+{%- capture card_ground -%}
+  {%- if section.settings.card_fill == 'solid' -%}
+    {% render 'scheme', scheme: scheme, part: 'tile' %} {% render 'scheme', scheme: scheme, part: 'tile-hover' %}
+  {%- else -%}
+    {{ ring }} {% render 'scheme', scheme: scheme, part: 'tile-hover' %}
+  {%- endif -%}
+{%- endcapture -%}
 
 {%- if card_count > 0 -%}
   <section
-    class="hs-cards hs-scheme-{{ section.settings.color_scheme }}{% if section.settings.hide_rule %} hs-no-rule{% else %} hs-border-b{% endif %} hs-anchor"
-    {% if section.settings.anchor_id != blank %}
-      id="{{ section.settings.anchor_id }}"
-    {% endif %}
-    style="--hs-cards-cols: {{ columns }};"
+    class="{% render 'scheme', scheme: scheme, part: 'panel' %}{% if section.settings.anchor_id != blank %} scroll-mt-28{% endif %}"
+    {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
     {{ section.shopify_attributes }}
   >
-    <div class="hs-shell hs-pace-base">
+    <div class="shell pace-base">
       {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
-        <div class="hs-cards__head">
-          {%- if section.settings.eyebrow != blank -%}
-            <p class="hs-eyebrow">{{ section.settings.eyebrow }}</p>
-          {%- endif -%}
+        <div class="mx-auto max-w-[44rem] text-center">
+          {% render 'eyebrow-label', eyebrow: section.settings.eyebrow, heading: section.settings.heading, class: eyebrow_class %}
           {%- if section.settings.heading != blank -%}
-            <h2 class="hs-h3 hs-cards__heading hs-balance">{{ section.settings.heading }}</h2>
+            <h2 class="type-h3 mt-4 text-balance">{{ section.settings.heading }}</h2>
           {%- endif -%}
           {%- if section.settings.lede != blank -%}
-            <div class="hs-small-body hs-cards__lede hs-pretty hs-muted">
+            <div class="rte type-small-body mx-auto mt-5 max-w-[50ch] text-pretty {{ body_tone }}">
               {{ section.settings.lede }}
             </div>
           {%- endif -%}
         </div>
       {%- endif -%}
 
-      <ul class="hs-cards__grid hs-stagger" role="list">
+      <ul role="list" class="stagger mt-10 grid gap-3 lg:mt-12 lg:gap-5 {{ grid_cols }}">
         {%- for block in cards -%}
           {%- liquid
             assign has_link = false
@@ -60,50 +87,47 @@
               assign tag = 'a'
             endif
           -%}
-          <li class="hs-reveal hs-cards__item" {{ block.shopify_attributes }}>
+          <li {{ block.shopify_attributes }}>
             <{{ tag }}
-              class="hs-cards__card hs-cards__card--{{ section.settings.card_fill | default: 'outline' }}"
-              {% if has_link %}
-                href="{{ block.settings.link }}"
-              {% endif %}
+              {% if has_link %}href="{{ block.settings.link }}"{% endif %}
+              class="group tile flex h-full flex-col p-7 lg:p-8 {{ card_ground | strip }}{% if has_link %} transition-[scale,background-color] duration-160 ease-out active:scale-[0.97]{% endif %}"
             >
               {%- if block.settings.image != blank or block.settings.image_fallback != blank -%}
-                {% render 'hs-image',
-                  image: block.settings.image,
-                  fallback: block.settings.image_fallback,
-                  alt: block.settings.image_alt,
-                  aspect: '16 / 9',
-                  sizes: '(min-width: 64rem) 24vw, (min-width: 40rem) 45vw, 100vw',
-                  wrapper_class: media_class,
-                  class: 'hs-cards__img'
-                %}
+                <span class="relative mb-6 block aspect-video overflow-hidden rounded-inner {% if section.settings.image_fit == 'contain' %}bg-paper{% else %}bg-wash{% endif %}">
+                  {% render 'media',
+                    image: block.settings.image,
+                    fallback: block.settings.image_fallback,
+                    alt: block.settings.image_alt,
+                    sizes: '(min-width: 64rem) 24vw, (min-width: 40rem) 45vw, 100vw',
+                    fill: true,
+                    class: img_class
+                  %}
+                </span>
               {%- endif -%}
 
-              <span class="hs-cards__body">
-                <span class="hs-cards__text-group">
+              <span class="flex flex-1 items-start justify-between gap-6">
+                <span class="min-w-0">
                   {%- if section.settings.numbered -%}
-                    {% render 'hs-index-number',
-                      index: forloop.index0,
-                      size: 'label',
-                      class: 'hs-cards__index hs-faint'
-                    %}
-                  {%- endif -%}
-                  <span class="hs-h4 hs-cards__title">{{ block.settings.title }}</span>
-                  {%- if block.settings.body != blank -%}
-                    <span class="hs-small-body hs-cards__text hs-pretty hs-muted">
-                      {{- block.settings.body -}}
+                    <span aria-hidden="true" class="tabular type-caption mb-3 block {{ faint_tone }}">
+                      {%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}
                     </span>
                   {%- endif -%}
+                  <span class="type-h4 block text-pretty{% if has_link %} transition-colors duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue{% endif %}">
+                    {{- block.settings.title -}}
+                  </span>
+                  {%- if block.settings.body != blank -%}
+                    <span class="type-small-body mt-2 block text-pretty {{ body_tone }}">{{ block.settings.body }}</span>
+                  {%- endif -%}
                   {%- if block.settings.meta != blank -%}
-                    <span class="hs-eyebrow hs-cards__meta hs-faint">{{ block.settings.meta }}</span>
+                    <span class="eyebrow mt-4 block {{ faint_tone }}">{{ block.settings.meta }}</span>
                   {%- endif -%}
                 </span>
-                {%- comment -%}
-                  The arrow settles at the foot of the card, so a row of cards
-                  with different amounts of copy still lines its arrows up.
-                {%- endcomment -%}
                 {%- if has_link -%}
-                  {% render 'hs-icon', icon: 'arrow-up-right', size: 20, class: 'hs-cards__arrow' %}
+                  {% render 'icon',
+                    name: 'arrow-up-right',
+                    stroke: 1.75,
+                    class: 'mt-1 size-5 shrink-0 text-grey transition-[translate,color] duration-250 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-blue'
+                  %}
                 {%- endif -%}
               </span>
             </{{ tag }}>

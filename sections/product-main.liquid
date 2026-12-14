@@ -1,0 +1,586 @@
+{%- comment -%}
+  Sitemap 2.4 - 2.9 — redesign <ProductPurchase/>: the PDP's money block.
+
+  LAYOUT. Gallery in columns 1-7, purchase panel in 8-12, on white. The
+  gallery is one large rounded tile; whichever column is shorter sticks, so the
+  photographs and the price never scroll apart. The gallery is a native
+  scroll-snap strip — on a phone it swipes, on desktop the thumbnails drive it
+  (hs-product.js). Column placement uses col-start/col-end, never col-span.
+
+  ONE VIEWPORT on lg: the gallery column is sized to the screen below the
+  chrome, and the panel's `--row` spacing slopes against the viewport height so
+  Add to cart sits on the first screen (sitemap 2.8).
+
+  COMMERCE. The reference only showed a toast; here the chosen variant (colour
+  + size) is added at the tier's quantity via /cart/add.js.
+    · Prices come from the live variant price. Tier total = price × quantity −
+      the tier's discount (pence). The tier discount must ALSO exist as a
+      Shopify automatic discount — the theme displays it, Shopify charges it.
+    · Per pair is rounded DOWN in whole pence (perPair in site.ts).
+    · Without JavaScript the form still posts the default variant to /cart/add.
+
+  DELIBERATELY MISSING (as the reference): 2.5's star rating beside the price
+  (zero reviews exist — launchGates.reviews) and 2.9's delivery date
+  (launchGates.deliverySpeed, [CONFIRM C4]); the cost of delivery is stated
+  instead, with the "no date quoted" footnote.
+
+  The sticky bar (2.8, "sticky on mobile") is always on below lg and, from lg,
+  slides up only once the panel's own Add to cart leaves the viewport, so the
+  two never ask for the same click at once. It carries the live total.
+
+  Presets: ?size=m&qty=3&colour=white (the size guide's size buttons land here
+  as ?size=m), and the `hydrosox:buy-preset` window event.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  if p == blank
+    assign p = section.settings.product
+  endif
+  if p == blank
+    assign p = all_products['hydrosox-waterproof-socks']
+  endif
+
+  assign colour_name = section.settings.colour_option_name | default: 'Colour'
+  assign size_name = section.settings.size_option_name | default: 'Size'
+  assign colour_index = 0
+  assign size_index = 0
+  for option in p.options_with_values
+    if option.name == colour_name
+      assign colour_index = forloop.index
+    elsif option.name == size_name
+      assign size_index = forloop.index
+    endif
+  endfor
+
+  assign photos = section.blocks | where: 'type', 'photo'
+  assign colours = section.blocks | where: 'type', 'colour'
+  assign size_blocks = section.blocks | where: 'type', 'size'
+  assign tiers = section.blocks | where: 'type', 'tier'
+  assign terms = section.blocks | where: 'type', 'term'
+
+  assign default_colour = section.settings.default_colour | default: colours.first.settings.value
+  assign default_qty = section.settings.default_quantity | default: 2
+
+  assign current = p.selected_or_first_available_variant
+  assign ci = colour_index | minus: 1
+  for v in p.variants
+    if v.options[ci] == default_colour
+      assign current = v
+      break
+    endif
+  endfor
+  assign unit = current.price
+
+  assign default_tier = tiers.first
+  for t in tiers
+    if t.settings.quantity == default_qty
+      assign default_tier = t
+    endif
+  endfor
+  assign dq = default_tier.settings.quantity | default: 1
+  assign default_discount = default_tier.settings.discount_pence | default: 0
+  assign default_gross = unit | times: dq
+  assign default_total = default_gross | minus: default_discount
+  assign default_per = default_total | divided_by: dq
+  assign default_pct = 0
+  if default_gross > 0
+    assign default_pct = default_discount | times: 100.0 | divided_by: default_gross | round
+  endif
+
+  assign form_id = 'pdp-form-' | append: section.id
+  assign dialog_id = 'pdp-size-guide-' | append: section.id
+  assign photo_count = photos.size
+  if photo_count == 0
+    assign photo_count = p.images.size
+  endif
+
+  # The reference's choice control, as aria-pressed variants: JS only flips
+  # aria-pressed and the classes follow.
+  assign choice = 'transition-[scale,background-color,box-shadow] duration-160 ease-out active:scale-[0.97] aria-pressed:bg-blue-wash aria-pressed:ring-2 aria-pressed:ring-blue aria-pressed:ring-inset aria-[pressed=false]:bg-wash aria-[pressed=false]:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep'
+  assign saving_line = section.settings.saving_line | replace: '[pct]', default_pct
+-%}
+
+{%- comment -%}
+  Clearance for the floating bar, which is position: fixed and would otherwise
+  sit on the last row of the footer panel (the reference's h-20 lg:h-24 spacer
+  after the footer). Plain white page below the footer's own inset.
+{%- endcomment -%}
+<style>
+  body:has([data-pdp-bar]) { padding-bottom: 5rem; }
+  @media (width >= 64rem) { body:has([data-pdp-bar]) { padding-bottom: 6rem; } }
+</style>
+
+<section id="{{ section.settings.anchor | default: 'buy' }}" class="scroll-mt-28">
+  <hs-product
+    class="block"
+    data-money-format="{{ shop.money_format | strip_html | escape }}"
+    data-colour-index="{{ colour_index }}"
+    data-size-index="{{ size_index }}"
+    data-size-error="{{ section.settings.size_error | escape }}"
+    data-added-suffix="{{ section.settings.added_suffix | escape }}"
+    data-saving-line="{{ section.settings.saving_line | escape }}"
+    data-delivery-line="{{ section.settings.delivery_line | escape }}"
+    data-cta-label="{{ section.settings.cta_label | escape }}"
+    data-sold-out-label="{{ section.settings.sold_out_label | escape }}"
+    data-cart-url="{{ routes.cart_url }}"
+  >
+    <script type="application/json" data-variants>
+      [
+        {%- for v in p.variants -%}
+          {"id": {{ v.id }}, "available": {{ v.available | json }}, "price": {{ v.price }}, "options": {{ v.options | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    </script>
+
+    <div class="shell pt-2 pb-6 lg:grid lg:grid-cols-12 lg:gap-x-10 lg:pt-3 lg:pb-10 xl:gap-x-14">
+      {%- comment -%} ---- 2.4 Gallery ---- {%- endcomment -%}
+      <div class="lg:sticky lg:top-[calc(var(--chrome)+0.75rem)] lg:col-start-1 lg:col-end-8 lg:row-start-1 lg:flex lg:h-[calc(100svh-var(--chrome)-4.5rem)] lg:min-h-[30rem] lg:flex-col lg:self-start">
+        <div class="relative aspect-[5/4] overflow-hidden rounded-panel bg-wash sm:aspect-[4/3] lg:aspect-auto lg:min-h-0 lg:flex-1">
+          <div
+            data-gallery-strip
+            class="absolute inset-0 flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain [&::-webkit-scrollbar]:hidden"
+            aria-label="{{ section.settings.gallery_label | default: 'Product photos' | escape }}"
+            role="region"
+            tabindex="0"
+          >
+            {%- if photos.size > 0 -%}
+              {%- for shot in photos -%}
+                <div class="relative h-full w-full shrink-0 snap-center" {{ shot.shopify_attributes }}>
+                  {%- render 'media',
+                    image: shot.settings.image,
+                    fallback: shot.settings.image_fallback,
+                    alt: shot.settings.alt,
+                    sizes: '(min-width: 1024px) 56vw, 100vw',
+                    class: 'object-cover object-center',
+                    priority: forloop.first,
+                    fill: true
+                  -%}
+                </div>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for image in p.images -%}
+                <div class="relative h-full w-full shrink-0 snap-center">
+                  {%- render 'media',
+                    image: image,
+                    sizes: '(min-width: 1024px) 56vw, 100vw',
+                    class: 'object-cover object-center',
+                    priority: forloop.first,
+                    fill: true
+                  -%}
+                </div>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+          {%- if photo_count > 1 -%}
+            <p class="tabular type-caption pointer-events-none absolute top-3 right-3 rounded-full bg-paper/80 px-3 py-1 text-ink backdrop-blur-md sm:top-4 sm:right-4">
+              <span data-gallery-index>1</span> / {{ photo_count }}
+            </p>
+          {%- endif -%}
+        </div>
+
+        {%- if photo_count > 1 -%}
+          {%- comment -%} `px-1 -mx-1` gives the selected ring room inside the scroller. {%- endcomment -%}
+          <div class="-mx-1 flex shrink-0 [scrollbar-width:none] gap-2 overflow-x-auto px-1 pt-3 pb-1 [&::-webkit-scrollbar]:hidden">
+            {%- if photos.size > 0 -%}
+              {%- for shot in photos -%}
+                <button
+                  type="button"
+                  data-gallery-thumb="{{ forloop.index0 }}"
+                  data-caption="{{ shot.settings.caption | escape }}"
+                  aria-label="Photo {{ forloop.index }}: {{ shot.settings.caption | escape }}"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                  class="relative size-14 shrink-0 overflow-hidden rounded-inner bg-wash transition-[scale,opacity,box-shadow] duration-160 ease-out active:scale-[0.97] sm:size-16 aria-[current=true]:ring-2 aria-[current=true]:ring-blue aria-[current=true]:ring-offset-2 aria-[current=true]:ring-offset-paper aria-[current=false]:opacity-70 aria-[current=false]:[@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100"
+                >
+                  {%- render 'media', image: shot.settings.image, fallback: shot.settings.image_fallback, alt: '', sizes: '64px', class: 'object-cover', fill: true -%}
+                </button>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for image in p.images -%}
+                <button
+                  type="button"
+                  data-gallery-thumb="{{ forloop.index0 }}"
+                  data-caption="{{ image.alt | escape }}"
+                  aria-label="Photo {{ forloop.index }}{% if image.alt != blank %}: {{ image.alt | escape }}{% endif %}"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                  class="relative size-14 shrink-0 overflow-hidden rounded-inner bg-wash transition-[scale,opacity,box-shadow] duration-160 ease-out active:scale-[0.97] sm:size-16 aria-[current=true]:ring-2 aria-[current=true]:ring-blue aria-[current=true]:ring-offset-2 aria-[current=true]:ring-offset-paper aria-[current=false]:opacity-70 aria-[current=false]:[@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100"
+                >
+                  {%- render 'media', image: image, alt: '', sizes: '64px', class: 'object-cover', fill: true -%}
+                </button>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- comment -%}
+          Plate caption: an image on a page that has to prove a product is real
+          should say what it is showing you.
+        {%- endcomment -%}
+        {%- if photos.size > 0 -%}
+          <p class="type-caption shrink-0 pt-2 text-grey" data-gallery-caption>{{ photos.first.settings.caption }}</p>
+        {%- else -%}
+          <p class="type-caption shrink-0 pt-2 text-grey" data-gallery-caption>{{ p.images.first.alt }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} ---- 2.5 - 2.9 The panel ---- {%- endcomment -%}
+      <div class="mt-8 lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:mt-0">
+        <form id="{{ form_id }}" action="{{ routes.cart_add_url }}" method="post" novalidate data-buy-form class="[--row:1.75rem] lg:sticky lg:top-[var(--chrome)] lg:pt-2 lg:[--row:clamp(1.125rem,(100svh_-_680px)/6,1.8rem)]">
+          <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+          <input type="hidden" name="quantity" value="{{ dq }}" data-quantity>
+
+          <h1 class="type-h3 text-balance">{{ section.settings.title | default: p.title }}</h1>
+          {%- if section.settings.strapline != blank -%}
+            <p class="type-caption mt-2 text-grey">{{ section.settings.strapline }}</p>
+          {%- endif -%}
+
+          {%- comment -%}
+            Price. aria-live because the figure changes with the quantity. The
+            per-pair figure is suppressed on a single pair, where it only
+            restates the price beside it (CRO audit §4).
+          {%- endcomment -%}
+          <div aria-live="polite" class="mt-4 flex items-baseline gap-3">
+            <span class="tabular type-h3 leading-none" data-price-total>{{ default_total | money }}</span>
+            <span class="tabular type-caption text-grey{% if dq <= 1 %} hidden{% endif %}" data-price-per>
+              <span data-price-per-value>{{ default_per | money }}</span> {{ section.settings.per_pair_suffix }}
+            </span>
+          </div>
+
+          {%- comment -%} ---- 2.6 Colour ---- {%- endcomment -%}
+          {%- if colours.size > 0 -%}
+            <fieldset class="mt-[var(--row)] min-w-0">
+              <legend class="eyebrow text-grey">
+                {{ section.settings.colour_label }}: <span class="text-ink" data-colour-name>{{ default_colour }}</span>
+              </legend>
+              <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                {%- for c in colours -%}
+                  {%- assign accent = c.settings.accent | default: c.settings.swatch -%}
+                  <button
+                    type="button"
+                    data-colour="{{ c.settings.value | escape }}"
+                    aria-pressed="{% if c.settings.value == default_colour %}true{% else %}false{% endif %}"
+                    class="group flex min-h-14 min-w-0 items-center gap-2.5 rounded-inner px-3 py-2 text-left {{ choice }}"
+                    {{ c.shopify_attributes }}
+                  >
+                    <span aria-hidden="true" class="size-7 shrink-0 rounded-full" style="background: linear-gradient(135deg, {{ c.settings.swatch }} 0 50%, {{ accent }} 50% 100%); box-shadow: inset 0 0 0 1px rgba(17,17,17,0.12);"></span>
+                    {%- comment -%}
+                      A non-breaking space binds "/ Grey" to the word before it,
+                      so a narrow tile never orphans the slash.
+                    {%- endcomment -%}
+                    <span class="type-caption leading-tight text-ink group-aria-pressed:font-semibold">{{ c.settings.value | replace: ' / ', ' / ' }}</span>
+                  </button>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+
+          {%- comment -%} ---- 2.6 Size ---- {%- endcomment -%}
+          <fieldset id="size-fieldset" class="mt-5 min-w-0 scroll-mt-32" data-size-fieldset>
+            <div class="flex items-center justify-between gap-4">
+              <legend class="eyebrow text-grey">{{ section.settings.size_label }}</legend>
+              <button
+                type="button"
+                data-dialog-open="{{ dialog_id }}"
+                class="tap type-caption inline-flex items-center gap-1.5 font-medium text-blue underline decoration-blue/30 underline-offset-4 transition-opacity duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70"
+              >
+                {%- render 'icon', name: 'ruler', class: 'size-3.5' -%}
+                {{ section.settings.guide_label }}
+              </button>
+            </div>
+            {%- comment -%}
+              Four across from 360px; below that "UK 12-14" breaks mid-range,
+              so the bands go two by two. Centred, an uneven wrap reads as
+              deliberate.
+            {%- endcomment -%}
+            <div class="mt-3 grid grid-cols-2 gap-2 min-[22.5rem]:grid-cols-4">
+              {%- for s in size_blocks -%}
+                <button
+                  type="button"
+                  data-size="{{ s.settings.value | escape }}"
+                  aria-pressed="false"
+                  class="flex min-h-14 min-w-0 flex-col justify-center rounded-inner px-1 py-2 text-center {{ choice }}"
+                  {{ s.shopify_attributes }}
+                >
+                  <span class="type-small-body block font-semibold">{{ s.settings.value }}</span>
+                  <span class="tabular type-caption mt-0.5 block text-grey">{{ s.settings.sublabel }}</span>
+                </button>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+
+          {%- comment -%}
+            ---- 2.7 Quantity and saving ----
+            Five compact tiles, three over two (two, two and one below 360px):
+            a label, a price and a saving, read across. The badge sits on the
+            tile's top edge so it costs no row height.
+          {%- endcomment -%}
+          <fieldset class="mt-[var(--row)]">
+            <legend class="eyebrow text-grey">{{ section.settings.quantity_label }}</legend>
+            <div class="mt-4 flex flex-wrap gap-x-2 gap-y-4">
+              {%- for t in tiers -%}
+                {%- liquid
+                  assign q = t.settings.quantity
+                  assign discount = t.settings.discount_pence | default: 0
+                  assign gross = unit | times: q
+                  assign total = gross | minus: discount
+                  assign pct = 0
+                  if gross > 0
+                    assign pct = discount | times: 100.0 | divided_by: gross | round
+                  endif
+                -%}
+                <button
+                  type="button"
+                  data-tier
+                  data-qty="{{ q }}"
+                  data-discount="{{ discount }}"
+                  data-label="{{ t.settings.label | escape }}"
+                  aria-pressed="{% if t.id == default_tier.id %}true{% else %}false{% endif %}"
+                  class="relative flex min-h-[4.75rem] grow basis-[calc((100%-0.5rem)/2)] flex-col items-center justify-center rounded-inner px-2 pt-3 pb-2.5 text-center min-[22.5rem]:basis-[calc((100%-1rem)/3)] {{ choice }}"
+                  {{ t.shopify_attributes }}
+                >
+                  {%- if t.settings.badge != blank -%}
+                    <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-blue-deep px-2 py-0.5 text-[0.8125rem] leading-4 font-semibold whitespace-nowrap text-paper">{{ t.settings.badge }}</span>
+                  {%- endif -%}
+                  <span class="type-caption block leading-tight font-semibold">{{ t.settings.label }}</span>
+                  <span class="tabular type-small-body mt-0.5 block leading-snug font-semibold" data-total>{{ total | money }}</span>
+                  <span class="tabular type-caption block leading-tight font-medium text-blue-deep{% if pct <= 0 %} hidden{% endif %}" data-save>Save {{ pct }}%</span>
+                </button>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+
+          {%- comment -%} ---- 2.8 Add to cart ---- {%- endcomment -%}
+          <div class="mt-[var(--row)]">
+            <button
+              type="submit"
+              data-submit
+              data-panel-atc
+              {% unless p.available %}disabled{% endunless %}
+              class="inline-flex max-w-full items-center justify-center rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-blue text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6] type-small-body min-h-13 min-w-48 px-6 py-3 font-semibold sm:h-14 sm:w-auto sm:px-8 sm:py-0 w-full gap-3"
+            >
+              <span data-submit-label>{% if p.available %}{{ section.settings.cta_label }}{% else %}{{ section.settings.sold_out_label }}{% endif %}</span>
+              <span aria-hidden="true" class="h-4 w-px bg-paper/30"></span>
+              <span class="tabular" data-submit-total>{{ default_total | money }}</span>
+            </button>
+
+            <p class="tabular type-caption mt-4 text-center text-grey" data-saving>
+              {%- if default_discount > 0 -%}{{ saving_line }}{%- else -%}{{ section.settings.delivery_line }}{%- endif -%}
+            </p>
+
+            {%- render 'buy-proof', settings: section.settings, class: 'mt-4' -%}
+          </div>
+
+          {%- comment -%}
+            ---- 2.8 trust row + 2.9 delivery ----
+            The terms in one soft tile, three across with payment on its own
+            line. 2.9's estimate, minus the estimate: saying plainly that no
+            date is promised is the house position, as a footnote to Delivery.
+          {%- endcomment -%}
+          {%- if terms.size > 0 or section.settings.delivery_note != blank -%}
+            <div class="tile mt-[var(--row)] bg-wash p-5 sm:p-6">
+              {%- if terms.size > 0 -%}
+                <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-3">
+                  {%- for item in terms -%}
+                    <div class="min-w-0{% if item.settings.wide %} sm:col-span-3{% endif %}" {{ item.shopify_attributes }}>
+                      <dt class="eyebrow text-grey">{{ item.settings.label }}</dt>
+                      <dd class="type-caption mt-1 font-normal text-pretty text-ink">{{ item.settings.text }}</dd>
+                    </div>
+                  {%- endfor -%}
+                </dl>
+              {%- endif -%}
+              {%- if section.settings.delivery_note != blank -%}
+                <p class="type-caption mt-4 border-t border-hairline-strong/70 pt-4 text-pretty text-grey">{{ section.settings.delivery_note }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </form>
+      </div>
+    </div>
+
+    {%- comment -%}
+      2.8 — the floating frosted bar. Below lg always on; from lg parked while
+      the panel's button is on screen (data-atc="visible") and slid up when it
+      is not. `invisible` once parked so its button leaves the tab order. Its
+      button submits the panel's form.
+    {%- endcomment -%}
+    {%- if section.settings.show_bar -%}
+      <div
+        data-pdp-bar
+        data-atc="visible"
+        class="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-[var(--panel-inset)] pb-[max(var(--panel-inset),env(safe-area-inset-bottom))] transition-[translate,opacity,visibility] duration-250 ease-out lg:data-[atc=visible]:invisible lg:data-[atc=visible]:translate-y-[calc(100%+1rem)] lg:data-[atc=visible]:opacity-0"
+      >
+        <div class="pointer-events-auto mx-auto flex max-w-[40rem] items-center gap-4 rounded-full bg-paper/85 py-2 pr-2 pl-5 shadow-float ring-1 ring-ink/5 backdrop-blur-xl backdrop-saturate-150 sm:pl-6">
+          <p class="flex min-w-0 flex-col">
+            <span class="tabular type-small-body leading-none font-semibold" data-bar-total>{{ default_total | money }}</span>
+            <span class="type-caption mt-1 truncate leading-none text-grey" data-bar-label>{{ default_tier.settings.label }}</span>
+          </p>
+          <button
+            type="submit"
+            form="{{ form_id }}"
+            data-submit
+            {% unless p.available %}disabled{% endunless %}
+            class="inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-blue text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6] type-nav min-h-12 px-6 py-2.5 font-semibold lg:h-11 lg:min-h-0 lg:py-0 ml-auto min-w-0 flex-1 sm:min-w-44 sm:flex-none"
+          >
+            <span data-submit-label>{% if p.available %}{{ section.settings.cta_label }}{% else %}{{ section.settings.sold_out_label }}{% endif %}</span>
+          </button>
+        </div>
+      </div>
+    {%- endif -%}
+  </hs-product>
+
+  {%- comment -%}
+    Size guide overlay — never a page change (sitemap 2.6). The measurements
+    are IN here (CRO audit §5): the buyer between two sizes is the one most
+    likely to return the order. The deeper page is still linked.
+  {%- endcomment -%}
+  <dialog id="{{ dialog_id }}" data-dialog class="m-auto w-[min(30rem,calc(100%-2rem))] rounded-tile bg-paper p-0 text-ink shadow-float backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
+    <div class="p-6 sm:p-8">
+      <h2 class="type-h4">{{ section.settings.guide_heading }}</h2>
+      {%- if section.settings.guide_intro != blank -%}
+        <p class="type-caption mt-3 font-normal text-grey">{{ section.settings.guide_intro }}</p>
+      {%- endif -%}
+
+      <div class="mt-6 rounded-inner bg-wash px-4 py-1">
+        <table class="type-caption w-full text-left">
+          <thead>
+            <tr class="border-b border-hairline-strong/70">
+              <th class="eyebrow pt-3 pb-2 font-semibold text-grey">Size</th>
+              <th class="eyebrow pt-3 pb-2 font-semibold text-grey">Foot length</th>
+              <th class="eyebrow pt-3 pb-2 text-right font-semibold text-grey">UK shoe</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for s in size_blocks -%}
+              <tr class="border-b border-hairline-strong/70 last:border-0">
+                <td class="py-3 font-semibold">{{ s.settings.value }}</td>
+                <td class="tabular py-3">{{ s.settings.foot }}</td>
+                <td class="tabular py-3 text-right text-grey">{{ s.settings.sublabel }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      {%- if section.settings.guide_how != blank or section.settings.guide_between != blank -%}
+        <div class="mt-6 space-y-4">
+          {%- if section.settings.guide_how != blank -%}
+            <div>
+              <p class="type-caption font-semibold text-ink">How to measure</p>
+              <p class="type-caption mt-1 font-normal text-pretty text-grey">{{ section.settings.guide_how }}</p>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.guide_between != blank -%}
+            <div>
+              <p class="type-caption font-semibold text-ink">Between two sizes</p>
+              <p class="type-caption mt-1 font-normal text-pretty text-grey">{{ section.settings.guide_between }}</p>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.guide_link_label != blank and section.settings.guide_link_url != blank -%}
+        <a href="{{ section.settings.guide_link_url }}" class="tap type-caption mt-5 font-medium text-blue underline decoration-blue/30 underline-offset-4 transition-opacity duration-160 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-70">
+          {{- section.settings.guide_link_label -}}
+        </a>
+      {%- endif -%}
+
+      <button type="button" data-dialog-close class="inline-flex max-w-full items-center justify-center gap-2 rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-wash text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-wash-deep type-nav min-h-12 min-w-36 px-6 py-2.5 font-semibold lg:h-11 lg:min-h-0 lg:py-0 mt-6 w-full">Close</button>
+    </div>
+  </dialog>
+</section>
+
+<script src="{{ 'hs-product.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Product — purchase",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Only used outside the product template (e.g. a preview). On a product page the page's own product is sold." },
+    { "type": "text", "id": "colour_option_name", "label": "Colour option name", "default": "Colour" },
+    { "type": "text", "id": "size_option_name", "label": "Size option name", "default": "Size" },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "buy", "info": "Links to #buy on this page scroll here." },
+    { "type": "header", "content": "Title" },
+    { "type": "text", "id": "title", "label": "Heading", "info": "Leave empty to use the product title." },
+    { "type": "text", "id": "strapline", "label": "Strapline", "default": "Three-layer Porelle® membrane · Crew height · Unisex" },
+    { "type": "text", "id": "per_pair_suffix", "label": "Per-pair suffix", "default": "per pair" },
+    { "type": "header", "content": "Choices" },
+    { "type": "text", "id": "colour_label", "label": "Colour label", "default": "Colour" },
+    { "type": "text", "id": "size_label", "label": "Size label", "default": "Size" },
+    { "type": "text", "id": "quantity_label", "label": "Quantity label", "default": "Quantity" },
+    { "type": "text", "id": "default_colour", "label": "Opening colour", "default": "Black", "info": "Must match a colour block's value exactly." },
+    { "type": "number", "id": "default_quantity", "label": "Opening quantity", "default": 2 },
+    { "type": "header", "content": "Add to cart" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Add to cart" },
+    { "type": "text", "id": "sold_out_label", "label": "Button when unavailable", "default": "Sold out" },
+    { "type": "text", "id": "size_error", "label": "Message when no size is chosen", "default": "Choose a size first" },
+    { "type": "text", "id": "added_suffix", "label": "Toast after adding", "default": "added", "info": "Follows the tier label: \"Two pairs added\"." },
+    { "type": "text", "id": "saving_line", "label": "Saving line", "default": "You save [pct]% against buying single pairs", "info": "[pct] is replaced by the live saving." },
+    { "type": "text", "id": "delivery_line", "label": "Line under the button on a single pair", "default": "Free UK delivery on every order" },
+    { "type": "textarea", "id": "delivery_note", "label": "Delivery footnote", "default": "No delivery date is quoted anywhere on this site yet. Stock is not confirmed, and we will not print a speed we cannot meet." },
+    { "type": "checkbox", "id": "show_bar", "label": "Floating buy bar", "default": true },
+    { "type": "header", "content": "Gallery" },
+    { "type": "text", "id": "gallery_label", "label": "Gallery label (screen readers)", "default": "Product photos" },
+    { "type": "paragraph", "content": "Add Photo blocks for a curated gallery with captions. With none, the product's own images are used." },
+    { "type": "header", "content": "Proof strip" },
+    { "type": "text", "id": "proof_title", "label": "Clip label", "default": "Our own film · Straight through the puddle" },
+    { "type": "textarea", "id": "proof_facts", "label": "Facts", "info": "One per line.", "default": "Porelle® membrane\nFree UK delivery on every order\n14-day returns" },
+    { "type": "text", "id": "proof_video_file", "label": "Bundled clip", "default": "wet-running.mp4" },
+    { "type": "text", "id": "proof_poster_file", "label": "Bundled clip poster", "default": "wet-running.webp" },
+    { "type": "header", "content": "Size guide dialog" },
+    { "type": "text", "id": "guide_label", "label": "Link", "default": "Size guide" },
+    { "type": "text", "id": "guide_heading", "label": "Heading", "default": "Size guide" },
+    { "type": "textarea", "id": "guide_intro", "label": "Introduction" },
+    { "type": "textarea", "id": "guide_how", "label": "How to measure" },
+    { "type": "textarea", "id": "guide_between", "label": "Between two sizes" },
+    { "type": "text", "id": "guide_link_label", "label": "Link to the full guide", "default": "The full sizing and fit guide" },
+    { "type": "text", "id": "guide_link_url", "label": "Full guide page", "default": "/pages/size-guide" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photograph" },
+        { "type": "text", "id": "image_fallback", "label": "Bundled image file", "info": "Used when no photograph is chosen." },
+        { "type": "textarea", "id": "alt", "label": "Description (alt text)" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    },
+    {
+      "type": "colour",
+      "name": "Colour",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Option value", "info": "Exactly as on the product's variants." },
+        { "type": "color", "id": "swatch", "label": "Swatch, first half", "default": "#111111" },
+        { "type": "color", "id": "accent", "label": "Swatch, second half", "default": "#111111" }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Size",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Option value", "info": "Exactly as on the product's variants." },
+        { "type": "text", "id": "sublabel", "label": "Shoe sizes", "default": "UK 3-5" },
+        { "type": "text", "id": "foot", "label": "Foot length", "default": "22.0 - 24.0 cm" }
+      ]
+    },
+    {
+      "type": "tier",
+      "name": "Quantity tier",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Two pairs" },
+        { "type": "number", "id": "quantity", "label": "Pairs", "default": 2 },
+        { "type": "number", "id": "discount_pence", "label": "Saving in pence", "default": 0, "info": "Must match the store's automatic discount for this quantity." },
+        { "type": "text", "id": "badge", "label": "Badge" }
+      ]
+    },
+    {
+      "type": "term",
+      "name": "Term",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "checkbox", "id": "wide", "label": "Full width", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}
