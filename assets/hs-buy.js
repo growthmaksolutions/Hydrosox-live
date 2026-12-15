@@ -206,6 +206,18 @@ class HSBuy extends HTMLElement {
     if (label) label.textContent = unavailable ? 'Sold out' : this.submitLabel;
   }
 
+  /**
+   * The form's own fields, so anything an app adds to it (a selling plan,
+   * line-item properties) reaches the cart, with the chosen variant and
+   * quantity written over the hidden inputs.
+   */
+  formData(id, quantity) {
+    const data = this.form ? new FormData(this.form) : new FormData();
+    data.set('id', id);
+    data.set('quantity', quantity);
+    return data;
+  }
+
   async onSubmit(event) {
     event.preventDefault();
     const { size, qty, colour } = this.state;
@@ -224,8 +236,8 @@ class HSBuy extends HTMLElement {
     try {
       const response = await fetch(`${window.Shopify?.routes?.root || '/'}cart/add.js`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ items: [{ id: variant.id, quantity: qty }] }),
+        headers: { Accept: 'application/json' },
+        body: this.formData(variant.id, qty),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.description || result.message || 'Could not add to cart');

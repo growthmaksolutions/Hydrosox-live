@@ -271,10 +271,13 @@
       });
       try {
         const root = window.Shopify?.routes?.root || '/';
+        const data = this.form ? new FormData(this.form) : new FormData();
+        data.set('id', variant.id);
+        data.set('quantity', qty);
         const response = await fetch(`${root}cart/add.js`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ items: [{ id: variant.id, quantity: qty }] }),
+          headers: { Accept: 'application/json' },
+          body: data,
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.description || result.message || 'Could not add to cart');

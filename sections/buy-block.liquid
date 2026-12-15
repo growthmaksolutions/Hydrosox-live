@@ -124,9 +124,19 @@
         </div>
       </div>
 
-      <form action="{{ routes.cart_add_url }}" method="post" class="min-w-0 lg:col-span-5" data-buy-form novalidate>
-        <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
-        <input type="hidden" name="quantity" value="{{ default_tier.settings.quantity }}" data-quantity>
+      {%- comment -%}
+        The cart form holds only the hidden inputs; every button sits outside
+        it and the submit joins it through form="". Restock Rocket (the
+        pre-order app) takes the first <button> inside any /cart/add form to be
+        the buy button and rewrites it, which on this layout was the first
+        colour swatch. With no button inside the form it has nothing to take.
+      {%- endcomment -%}
+      {%- assign form_id = 'buy-form-' | append: section.id -%}
+      <div class="min-w-0 lg:col-span-5">
+        <form id="{{ form_id }}" action="{{ routes.cart_add_url }}" method="post" data-buy-form novalidate>
+          <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+          <input type="hidden" name="quantity" value="{{ default_tier.settings.quantity }}" data-quantity>
+        </form>
 
         <div class="tile bg-wash p-3 min-[23.5rem]:p-4 sm:p-6 lg:p-7">
           {%- if colours.size > 0 -%}
@@ -210,7 +220,7 @@
         </div>
 
         <div aria-live="polite" class="mt-4">
-          <button type="submit" class="inline-flex max-w-full items-center justify-center rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-blue text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6] type-small-body min-h-13 min-w-48 px-6 py-3 font-semibold sm:w-auto sm:px-8 sm:py-0 h-14 w-full gap-4 sm:h-15" data-submit {% unless current.available %}disabled{% endunless %}>
+          <button type="submit" form="{{ form_id }}" class="inline-flex max-w-full items-center justify-center rounded-full text-center whitespace-nowrap select-none max-sm:text-balance max-sm:whitespace-normal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 transition-[scale,background-color,color,border-color] duration-160 ease-out active:scale-[0.97] bg-blue text-paper [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0084e6] type-small-body min-h-13 min-w-48 px-6 py-3 font-semibold sm:w-auto sm:px-8 sm:py-0 h-14 w-full gap-4 sm:h-15" data-submit {% unless current.available %}disabled{% endunless %}>
             <span data-submit-label>{% if current.available %}{{ section.settings.cta_label }}{% else %}{{ section.settings.sold_out_label }}{% endif %}</span>
             <span aria-hidden="true" class="h-5 w-px bg-paper/40"></span>
             <span class="tabular" data-submit-total>{{ default_total | money }}</span>
@@ -247,7 +257,7 @@
             {%- endfor -%}
           </div>
         {%- endif -%}
-      </form>
+      </div>
     </div>
   </hs-buy>
 

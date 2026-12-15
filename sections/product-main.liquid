@@ -223,9 +223,18 @@
 
       {%- comment -%} ---- 2.5 - 2.9 The panel ---- {%- endcomment -%}
       <div class="mt-8 lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:mt-0">
-        <form id="{{ form_id }}" action="{{ routes.cart_add_url }}" method="post" novalidate data-buy-form class="[--row:1.75rem] lg:sticky lg:top-[var(--chrome)] lg:pt-2 lg:[--row:clamp(1.125rem,(100svh_-_680px)/6,1.8rem)]">
+        {%- comment -%}
+          The cart form holds only the hidden inputs; every button sits outside
+          it and the submits join it through form="". Restock Rocket (the
+          pre-order app) takes the first <button> inside any /cart/add form to
+          be the buy button and rewrites it — here that would be a colour
+          swatch. With no button inside the form it has nothing to take.
+        {%- endcomment -%}
+        <form id="{{ form_id }}" action="{{ routes.cart_add_url }}" method="post" novalidate data-buy-form>
           <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
           <input type="hidden" name="quantity" value="{{ dq }}" data-quantity>
+        </form>
+        <div class="[--row:1.75rem] lg:sticky lg:top-[var(--chrome)] lg:pt-2 lg:[--row:clamp(1.125rem,(100svh_-_680px)/6,1.8rem)]">
 
           <h1 class="type-h3 text-balance">{{ section.settings.title | default: p.title }}</h1>
           {%- if section.settings.strapline != blank -%}
@@ -351,6 +360,7 @@
           <div class="mt-[var(--row)]">
             <button
               type="submit"
+              form="{{ form_id }}"
               data-submit
               data-panel-atc
               {% unless p.available %}disabled{% endunless %}
@@ -391,7 +401,7 @@
               {%- endif -%}
             </div>
           {%- endif -%}
-        </form>
+        </div>
       </div>
     </div>
 
