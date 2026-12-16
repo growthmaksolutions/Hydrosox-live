@@ -1,14 +1,39 @@
-{%- if template.name == 'product' -%}
-    <script>
-    /* STOQ pre-order label sync: shows "Preorder" on the PDP buttons (main + sticky bar) only when STOQ applies its pre-order plan to the selected variant. */
+<script>
+    /* STOQ pre-order sync for every theme buy form (product page + "Buy block" on home/landing pages).
+    Source of truth = STOQ's own pre-order variant list (sold-out variants in the offer).
+    Sold-out variant: button says "Preorder" and the STOQ pre-order selling plan is attached.
+    In-stock variant: button says "Add to cart" and the pre-order plan/properties are removed (normal purchase). */
     (function () {
-    var PREORDER = 'Preorder', queued = false;
+    var PREORDER = 'Preorder', queued = false, saved = {};
+    function cfg() { return window._StoqConfig || window._RestockRocketConfig || null; }
+    function preorderIds() {
+    var c = cfg(), p = c && c.cachedPreorderVariantIds && c.cachedPreorderVariantIds.preorder_variant_ids;
+    return p ? p.map(String) : null;
+    }
+    function planFor(id) {
+    var c = cfg(), sp = (c && c.sellingPlans) || [];
+    for (var i = 0; i < sp.length; i++) { if (sp[i].enabled && (sp[i].variant_ids || []).map(String).indexOf(id) > -1) return sp[i]; }
+    return null;
+    }
     function sync() {
     queued = false;
-    var form = document.querySelector('form[action*="/cart/add"][id^="pdp-form"]');
-    if (!form) return;
-    var pre = !!form.querySelector('input[name="selling_plan"][data-stoq-injected]');
-    var labels = document.querySelectorAll('button[form="' + form.getAttribute('id') + '"] [data-submit-label]');
+    var ids = preorderIds();
+    var forms = document.querySelectorAll('form[action*="/cart/add"][data-buy-form]');
+    for (var f = 0; f < forms.length; f++) {
+    var form = forms[f], fid = form.getAttribute('id'), input = form.querySelector('input[name="id"]');
+    if (!fid || !input) continue;
+    var vid = String(input.value);
+    var injected = form.querySelectorAll('[data-stoq-injected]');
+    var pre = ids ? ids.indexOf(vid) > -1 : injected.length > 0;
+    if (injected.length && !saved[fid]) saved[fid] = [].map.call(injected, function (n) { return n.cloneNode(true); });
+    if (!pre && injected.length) [].forEach.call(injected, function (n) { n.parentNode.removeChild(n); });
+    if (pre && !form.querySelector('input[name="selling_plan"]')) {
+    var plan = planFor(vid);
+    var nodes = saved[fid] ? saved[fid].map(function (n) { return n.cloneNode(true); }) : [];
+    if (!nodes.length && plan) { var sp = document.createElement('input'); sp.type = 'hidden'; sp.name = 'selling_plan'; sp.setAttribute('data-stoq-injected', 'true'); nodes.push(sp); }
+    nodes.forEach(function (n) { if (n.name === 'selling_plan' && plan) n.value = plan.shopify_selling_plan_id; form.appendChild(n); });
+    }
+    var labels = document.querySelectorAll('button[form="' + fid + '"] [data-submit-label], form[id="' + fid + '"] [data-submit-label]');
     for (var i = 0; i < labels.length; i++) {
     var el = labels[i], t = el.textContent.trim();
     if (t !== PREORDER) el.setAttribute('data-default-label', t);
@@ -16,12 +41,14 @@
     if (t !== want) el.textContent = want;
     }
     }
+    }
     function queue() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
     function start() {
-    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['value'] });
+    document.addEventListener('click', function () { setTimeout(queue, 0); }, true);
+    document.addEventListener('change', function () { setTimeout(queue, 0); }, true);
     queue();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
     })();
     </script>
-    {%- endif -%}
