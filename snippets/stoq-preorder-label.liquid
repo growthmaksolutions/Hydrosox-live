@@ -1,0 +1,27 @@
+{%- if template.name == 'product' -%}
+    <script>
+    /* STOQ pre-order label sync: shows "Preorder" on the PDP buttons (main + sticky bar) only when STOQ applies its pre-order plan to the selected variant. */
+    (function () {
+    var PREORDER = 'Preorder', queued = false;
+    function sync() {
+    queued = false;
+    var form = document.querySelector('form[action*="/cart/add"][id^="pdp-form"]');
+    if (!form) return;
+    var pre = !!form.querySelector('input[name="selling_plan"][data-stoq-injected]');
+    var labels = document.querySelectorAll('button[form="' + form.id + '"] [data-submit-label]');
+    for (var i = 0; i < labels.length; i++) {
+    var el = labels[i], t = el.textContent.trim();
+    if (t !== PREORDER) el.setAttribute('data-default-label', t);
+    var want = pre ? PREORDER : (el.getAttribute('data-default-label') || 'Add to cart');
+    if (t !== want) el.textContent = want;
+    }
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
+    function start() {
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, characterData: true });
+    queue();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+    })();
+    </script>
+    {%- endif -%}
