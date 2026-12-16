@@ -81,7 +81,7 @@
           "type": "point",
           "settings": {
             "title": "The ruling this question turns on",
-            "detail": "The JKN Fatawa Department in Bradford published Wiping over Durable Wudhu Socks on 25 April 2018, written by Mufti Abdul Waheed and attested by Shaykh Mufti Saiful Islam. It sets out the criteria commonly stipulated — covering the ankles, staying up without tying, durable enough to walk in, water-impermeable, not torn, and put on after wudhu — and concludes that socks meeting them may be wiped over. It is a ruling about durable wudhu socks as a category. It is not a ruling about HydroSox, and we do not ask you to read it as one."
+            "detail": "The JKN Fatawa Department in Bradford published Wiping over Durable Wudhu Socks on 25 April 2018, written by Mufti Abdul Waheed and attested by Shaykh Mufti Saiful Islam. It sets out the criteria commonly stipulated — covering the ankles, staying up without tying, durable enough to walk in, water-impermeable, not torn, and put on after wudu — and concludes that socks meeting them may be wiped over. It is a ruling about durable wudu socks as a category. It is not a ruling about HydroSox, and we do not ask you to read it as one."
           }
         }
       },
@@ -173,7 +173,7 @@
       "settings": {
         "eyebrow": "Every day",
         "heading": "Wudu at work, five times a day.",
-        "standfirst": "Hajj is a few weeks. The reason most people buy waterproof wudhu socks is the other fifty-one weeks.",
+        "standfirst": "Hajj is a few weeks. The reason most people buy waterproof wudu socks is the other fifty-one weeks.",
         "link_label": "How masah is performed",
         "link_url": "/pages/how-to-make-masah"
       },
@@ -466,7 +466,7 @@
         "b1": {
           "type": "question",
           "settings": {
-            "question": "What are wudhu socks?",
+            "question": "What are wudu socks?",
             "answer": "<p>Socks worn so that wudu can be renewed by wiping over them — masah — rather than washing the feet each time. The practice has conditions attached, and those conditions concern the covering itself: whether it keeps water out, whether it holds its shape, whether it stays on the foot. Whether a particular sock satisfies them is a question for a scholar, not for a manufacturer.</p>"
           }
         },

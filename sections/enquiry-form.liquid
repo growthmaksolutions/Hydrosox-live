@@ -80,7 +80,8 @@
                 <a
                   class="tabular {{ direct_link }}"
                   href="https://wa.me/{{ section.settings.whatsapp | remove: ' ' | remove: '+' }}"
-                  rel="noopener"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >WhatsApp {{ section.settings.whatsapp }}</a>
               </li>
             {%- endif -%}

@@ -22,7 +22,7 @@
   assign wa_digits = settings.whatsapp_number | remove: ' ' | remove: '+' | remove: '(' | remove: ')' | remove: '-'
   assign address_lines = settings.address | newline_to_br | split: '<br />'
 -%}
-<footer class="panel mb-[var(--panel-gap)] bg-wash text-ink">
+<footer class="panel mb-[var(--panel-gap)] bg-wash text-ink" data-site-footer>
   <div class="shell pt-16 pb-10 lg:pt-20">
     <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-y-12 md:grid-cols-4 lg:grid-cols-[1.3fr_repeat(4,1fr)] lg:gap-10">
       {%- comment -%} Brand and the company, in full {%- endcomment -%}
@@ -57,7 +57,7 @@
               <a href="tel:{{ phone_href }}" class="tabular {{ contact_link }}">{{ settings.phone }}</a>
             {%- endif -%}
             {%- if settings.whatsapp_number != blank -%}
-              <a href="https://wa.me/{{ wa_digits }}" class="tabular {{ contact_link }}">WhatsApp {{ settings.whatsapp_number }}</a>
+              <a href="https://wa.me/{{ wa_digits }}" target="_blank" rel="noopener noreferrer" class="tabular {{ contact_link }}">WhatsApp {{ settings.whatsapp_number }}</a>
             {%- endif -%}
             {%- if settings.email != blank -%}
               <a href="mailto:{{ settings.email }}" class="{{ contact_link }}">{{ settings.email }}</a>

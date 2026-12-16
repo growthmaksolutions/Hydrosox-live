@@ -62,7 +62,7 @@
         <ol class="grid gap-2 lg:col-span-8">
           {%- for clip in clips -%}
             <li {{ clip.shopify_attributes }}>
-              <button type="button" {% if forloop.first %}aria-current="true"{% else %}aria-current="false"{% endif %} class="tile group block w-full cursor-pointer px-5 py-5 text-left transition-[background-color,scale] duration-250 ease-out active:scale-[0.99] sm:px-6 lg:px-7 lg:py-6 {% if forloop.first %}bg-paper/10{% else %}bg-paper/5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/[0.08]{% endif %}" data-reel-row data-description="{{ clip.settings.description | escape }}">
+              <button type="button" {% if forloop.first %}aria-current="true"{% else %}aria-current="false"{% endif %} class="tile group block w-full cursor-default px-5 py-5 text-left transition-[background-color,scale] duration-250 ease-out active:scale-[0.99] sm:px-6 lg:px-7 lg:py-6 {% if forloop.first %}bg-paper/10{% else %}bg-paper/5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-paper/[0.08]{% endif %}" data-reel-row data-description="{{ clip.settings.description | escape }}">
                 <span class="flex items-baseline gap-5 sm:gap-7">
                   <span class="tabular type-h4 shrink-0 transition-colors duration-250 ease-out {% if forloop.first %}text-blue{% else %}text-paper-45 [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-paper-70{% endif %}" aria-hidden="true" data-reel-index>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
                   <span class="min-w-0 flex-1">

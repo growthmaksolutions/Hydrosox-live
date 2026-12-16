@@ -29,6 +29,16 @@ const LIVE = [
   ['"/pages/warranty"', '"/pages/returns-and-refunds"'],
   ['label: "The warranty page"', 'label: "Returns and faults"'],
   ["The warranty page draws the line honestly.", "The returns page draws the line honestly."],
+  /*
+   * "Wudu" is the store's spelling (client, 2026-12-16). The redesign's copy
+   * slipped into "wudhu" in four reader-facing places. The ruling's published
+   * title, "Wiping over Durable Wudhu Socks", is a citation and stays as
+   * written; the schema's alternateName keeps the variant for search.
+   */
+  ["Durable Wudhu Socks", "\u0000TITLE\u0000"],
+  ["wudhu", "wudu"],
+  ["Wudhu", "Wudu"],
+  ["\u0000TITLE\u0000", "Durable Wudhu Socks"],
 ];
 
 for (const file of readdirSync(lib).filter((f) => f.endsWith(".ts"))) {

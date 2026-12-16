@@ -22,8 +22,15 @@
   photograph inset at rounded-inner. No borders, no scrim, no hover gate on
   the image: full opacity on first paint, on every device.
 {%- endcomment -%}
-<section id="{{ section.settings.anchor | default: 'activity' }}" class="panel bg-wash">
-  <div class="shell pace-loose">
+<section id="{{ section.settings.anchor | default: 'activity' }}" class="panel bg-wash mb-[var(--pace-tight)]">
+  {%- comment -%}
+    Tight inside, both ends: the section above already closes on its own
+    padding plus the panel gap, so a loose top stacked a second band of
+    white space before the eyebrow. The space taken off the bottom is given
+    back OUTSIDE the panel (mb- on the section), so "How they work" keeps
+    its distance from the cards while the panel hugs its content.
+  {%- endcomment -%}
+  <div class="shell pace-tight">
     <div class="grid gap-x-16 gap-y-5 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
         <p class="eyebrow text-blue-deep">{{ section.settings.eyebrow }}</p>

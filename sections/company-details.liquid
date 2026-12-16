@@ -134,7 +134,7 @@
                       WhatsApp only. wa.me wants digits with the country code
                       and no plus.
                     {%- endcomment -%}
-                    <a class="{{ link_class }}" href="https://wa.me/{{ value | remove: ' ' | remove: '+' }}" rel="noopener">{{ value }}</a>
+                    <a class="{{ link_class }}" href="https://wa.me/{{ value | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer">{{ value }}</a>
                   {%- when 'email' -%}
                     <a class="{{ link_class }}" href="mailto:{{ value }}">{{ value }}</a>
                   {%- when 'address' -%}

@@ -10,7 +10,9 @@
 
   WHEN IT SHOWS (hs-chrome.js): only after the buy block (`#buy`) has been
   scrolled past, and it parks again if the reader scrolls back to it — never
-  over the hero, never while the buy block is on screen. While shown it sets
+  over the hero, never while the buy block is on screen. It also parks once
+  the footer comes into view, so it never covers the footer's last row
+  (footer.liquid carries data-site-footer for this). While shown it sets
   data-sticky-bar="true" on <html>, which the WhatsApp button reads to lift
   itself clear.
 

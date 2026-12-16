@@ -205,21 +205,38 @@
   /*
    * Shown once the buy block has been scrolled PAST (out of view and above
    * the viewport) — out of view and below is the hero, where it stays parked.
+   * Parked again as soon as the footer comes into view, so it never sits on
+   * the footer's last row (legal links, company line); the header keeps its
+   * own buy button there.
    * Mirrors the state onto <html data-sticky-bar> for the WhatsApp button.
    */
   const buyBar = document.querySelector('[data-sticky-buybar]');
   const watched = buyBar && document.querySelector(buyBar.dataset.watch || '#buy');
-  if (buyBar && watched && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        buyBar.dataset.shown = String(passed);
-        buyBar.inert = !passed;
-        document.documentElement.dataset.stickyBar = String(passed);
-      },
-      { rootMargin: '-96px 0px 0px 0px' },
-    );
-    io.observe(watched);
+  if (buyBar && watched) {
+    /*
+     * Read from positions on scroll rather than an IntersectionObserver: an
+     * observer only reports crossings, so a jump from the hero to below the
+     * buy block (an anchor link, a fling) never fired and the bar stayed
+     * parked.
+     */
+    const footer = document.querySelector('[data-site-footer]');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const passed = watched.getBoundingClientRect().bottom < 96;
+      const atFooter = !!footer && footer.getBoundingClientRect().top < window.innerHeight;
+      const shown = String(passed && !atFooter);
+      if (buyBar.dataset.shown === shown) return;
+      buyBar.dataset.shown = shown;
+      buyBar.inert = shown !== 'true';
+      document.documentElement.dataset.stickyBar = shown;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
   }
 
   /* --------------------------------------------------- whatsapp button -- */

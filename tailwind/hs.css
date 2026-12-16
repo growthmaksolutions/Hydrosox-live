@@ -172,11 +172,13 @@
 
   /*
    * ---- Panels ---------------------------------------------------------------
-   * A `.panel` section sits inset from the viewport by --panel-inset, with
-   * --panel-gap above it. Inside a panel --gutter is reduced by the inset, so
-   * panel content keeps the SAME left edge as content on white — the panel's
-   * edge moves, the type does not. Floor of 1rem so text never crowds a
-   * rounded corner on a phone.
+   * A `.panel` section's outer edge sits on the page gutter — the same line
+   * as content on white — so cards and text share one left and one right
+   * edge down the whole page (client direction, Dec 2026; the redesign had
+   * panels bleeding out to --panel-inset). --panel-gap sits above each panel.
+   * Inside, --gutter is page-gutter minus --panel-inset: the card's own
+   * padding. Floor of 1rem so text never crowds a rounded corner on a phone.
+   * --panel-inset still sets the floating bars' distance from the screen.
    */
   --panel-inset: 0.5rem;
   --panel-gap: 0.5rem;
@@ -577,13 +579,17 @@
 
   /*
    * ---- Panel ---------------------------------------------------------------
-   * A section lifted off the white page: inset, rounded, capped at the shell
-   * width. Put the ground on the same element (`panel bg-ink`, `panel
+   * A section lifted off the white page: rounded, its edges on the page
+   * gutter (aligned with content on white), capped at the shell width. Put the ground on the same element (`panel bg-ink`, `panel
    * bg-wash`). Consecutive panels stack with --panel-gap between them.
    */
   .panel {
     --gutter: max(calc(var(--page-gutter) - var(--panel-inset)), 1rem);
-    margin-inline: max(var(--panel-inset), calc((100% - var(--shell-max)) / 2));
+    margin-inline: max(
+      var(--page-gutter),
+      env(safe-area-inset-left),
+      calc((100% - var(--shell-max)) / 2 + var(--page-gutter))
+    );
     margin-top: var(--panel-gap);
     border-radius: var(--radius-panel);
     overflow: clip;
@@ -654,6 +660,9 @@
   .reveal-line {
     display: block;
     overflow: hidden;
+    /* Room for descenders under tight display leading; see .hero-line. */
+    padding-bottom: 0.15em;
+    margin-bottom: -0.15em;
   }
 
   @supports (animation-timeline: view()) {
@@ -719,6 +728,14 @@
   .hero-line {
     display: block;
     overflow: hidden;
+    /*
+     * The display step's leading (1.0476) is tighter than Inter's descent, so
+     * a line box alone would clip the tails of y, g, p and commas. The mask
+     * reaches 0.15em further down and the negative margin hands the space
+     * back, so the layout is unchanged.
+     */
+    padding-bottom: 0.15em;
+    margin-bottom: -0.15em;
   }
 
   /*
@@ -747,7 +764,8 @@
 
   @keyframes hero-line-rise {
     from {
-      transform: translateY(1.05em);
+      /* line box + the mask's 0.15em extension: hidden on the first frame */
+      transform: translateY(1.25em);
     }
   }
 
