@@ -25,9 +25,6 @@
     },
     "footer": {
       "type": "footer",
-      "settings": {
-        "legal_line": "HydroSox is a UK registered company. All prices in GBP and include VAT."
-      },
       "blocks": {
         "f1": {
           "type": "column",
@@ -243,13 +240,16 @@
         "f25",
         "f26",
         "f27"
-      ]
+      ],
+      "settings": {
+        "legal_line": "HydroSox is a UK registered company. All prices in GBP and include VAT."
+      }
     },
     "whatsapp": {
       "type": "whatsapp-button",
       "settings": {
         "enabled": true,
-        "everywhere": false,
+        "everywhere": true,
         "number": "",
         "message": "Hi HydroSox — I have a question about your waterproof socks.",
         "aria_label": "Message HydroSox on WhatsApp"
