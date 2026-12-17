@@ -65,19 +65,20 @@
       else panel?.removeAttribute('aria-modal');
       opener.setAttribute('aria-expanded', String(open));
 
-      const { body, documentElement } = document;
+      // Locked on <html>: with html's `overflow-x: clip`, body's overflow no
+      // longer reaches the viewport, so a body lock let the page scroll.
+      const html = document.documentElement;
       if (open) {
-        // Compensate the scrollbar so the page does not shift sideways.
-        const scrollbar = window.innerWidth - documentElement.clientWidth;
-        previousOverflow = body.style.overflow;
-        previousPadding = body.style.paddingRight;
-        body.style.overflow = 'hidden';
-        if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+        const scrollbar = window.innerWidth - html.clientWidth;
+        previousOverflow = html.style.overflow;
+        previousPadding = html.style.scrollbarGutter;
+        html.style.overflow = 'hidden';
+        if (scrollbar > 0) html.style.scrollbarGutter = 'stable';
         document.addEventListener('keydown', onKeyDown);
         panel?.querySelector('[data-drawer-close]')?.focus({ preventScroll: true });
       } else {
-        body.style.overflow = previousOverflow;
-        body.style.paddingRight = previousPadding;
+        html.style.overflow = previousOverflow;
+        html.style.scrollbarGutter = previousPadding;
         document.removeEventListener('keydown', onKeyDown);
         // A closed drawer forgets which group was disclosed.
         disclosures.forEach((button) => setDisclosure(button, false));

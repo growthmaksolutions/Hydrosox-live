@@ -11,7 +11,7 @@
 {%- endcomment -%}
 {%- assign scheme = section.settings.color_scheme -%}
 <section class="{% render 'scheme', scheme: scheme, part: 'panel' %}">
-  <div class="shell pace-base" data-cart-swap="{{ section.id }}" data-cart-count="{{ cart.item_count }}">
+  <div class="shell pace-base" data-cart-swap="{{ section.id }}" data-cart-item-count="{{ cart.item_count }}">
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
       <h1 class="type-h2 text-balance">{{ 'cart.general.title' | t }}</h1>
       {%- if cart.item_count > 0 -%}

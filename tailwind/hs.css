@@ -338,6 +338,16 @@
     overflow-x: clip;
   }
 
+  /*
+   * A modal <dialog> (size guide) holds the page still behind it. The lock is
+   * on html because of the clip above: body's overflow no longer reaches the
+   * viewport. The cart drawer and mobile menu set the same lock from JS.
+   */
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);

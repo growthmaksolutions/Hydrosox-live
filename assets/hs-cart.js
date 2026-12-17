@@ -9,7 +9,10 @@
  *
  * Hooks (data attributes, so classes can change freely):
  *   [data-cart-swap="<section id>"]  region replaced after a change; carries
- *                                    data-cart-count
+ *                                    data-cart-item-count. NOT data-cart-count:
+ *                                    that is the header badge, whose text
+ *                                    hs-chrome.js overwrites with the count —
+ *                                    on a region it wiped the whole cart.
  *   [data-cart-stepper]              per-line /cart/change form (− / +)
  *   [data-cart-remove][data-line]    remove link (url_to_remove without JS)
  *   [data-cart-note]                 order note textarea
@@ -51,8 +54,8 @@
       const fresh = doc.querySelector(`[data-cart-swap="${region.dataset.cartSwap}"]`);
       if (!fresh) return;
       region.innerHTML = fresh.innerHTML;
-      region.dataset.cartCount = fresh.dataset.cartCount;
-      count = Number(fresh.dataset.cartCount);
+      region.dataset.cartItemCount = fresh.dataset.cartItemCount;
+      count = Number(fresh.dataset.cartItemCount);
     });
     return count;
   }
@@ -288,19 +291,27 @@
       if (this.previousFocus instanceof HTMLElement) this.previousFocus.focus({ preventScroll: true });
     }
 
+    /*
+     * The lock goes on <html>, not <body>. The base styles give html
+     * `overflow-x: clip`, and once html's overflow is not `visible` the
+     * browser stops passing body's overflow to the viewport — so
+     * `body { overflow: hidden }` locked nothing and the page scrolled behind
+     * the open drawer. scrollbar-gutter keeps the scrollbar's width reserved,
+     * so the page does not jump sideways when it disappears.
+     */
     lockScroll() {
-      const { body, documentElement } = document;
-      this.prevOverflow = body.style.overflow;
-      this.prevPadding = body.style.paddingRight;
-      // Compensate a classic scrollbar so the page does not shift sideways.
-      const bar = window.innerWidth - documentElement.clientWidth;
-      body.style.overflow = 'hidden';
-      if (bar > 0 && bar < 40) body.style.paddingRight = `${bar}px`;
+      const html = document.documentElement;
+      this.prevOverflow = html.style.overflow;
+      this.prevGutter = html.style.scrollbarGutter;
+      const hasBar = window.innerWidth - html.clientWidth > 0;
+      html.style.overflow = 'hidden';
+      if (hasBar) html.style.scrollbarGutter = 'stable';
     }
 
     unlockScroll() {
-      document.body.style.overflow = this.prevOverflow || '';
-      document.body.style.paddingRight = this.prevPadding || '';
+      const html = document.documentElement;
+      html.style.overflow = this.prevOverflow || '';
+      html.style.scrollbarGutter = this.prevGutter || '';
     }
   }
 
