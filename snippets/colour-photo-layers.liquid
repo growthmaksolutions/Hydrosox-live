@@ -1,0 +1,36 @@
+{%- comment -%}
+  One hidden photo layer per colour, stacked over a photo that is already in
+  place. The script (hs-buy.js / hs-product.js) fades in the layer whose
+  data-colour-photo matches the colour the visitor picked.
+
+  A colour's photo is its colour block's Photograph or, when that is empty,
+  the image attached to that colour's variants in Shopify. A colour with
+  neither renders no layer, and the photo underneath stays.
+
+  product   the product
+  colours   the section's colour blocks
+  ci        zero-based index of the colour option on the variants
+  sizes     the `sizes` attribute
+  class     classes for the <img>
+  layer_class  classes for each layer. A blend mode belongs here, not on the
+            <img>: the layer's opacity fade isolates whatever is inside it.
+{%- endcomment -%}
+{%- for c in colours -%}
+  {%- liquid
+    assign c_image = c.settings.image
+    if c_image == blank and ci >= 0
+      for v in product.variants
+        if v.options[ci] == c.settings.value and v.featured_image != blank
+          assign c_image = v.featured_image
+          break
+        endif
+      endfor
+    endif
+  -%}
+  {%- if c_image != blank -%}
+    {%- capture c_alt -%}A pair of HydroSox crew socks in {{ c.settings.value | downcase | replace: ' / ', ' and ' }}, side by side on white, with the left and right markings on each foot.{%- endcapture -%}
+    <span class="absolute inset-0 opacity-0 transition-opacity duration-300 ease-out {{ layer_class }}" data-colour-photo="{{ c.settings.value | escape }}" aria-hidden="true">
+      {%- render 'media', image: c_image, alt: c_alt, sizes: sizes, class: class, fill: true -%}
+    </span>
+  {%- endif -%}
+{%- endfor -%}

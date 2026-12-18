@@ -145,16 +145,44 @@
           >
             {%- if photos.size > 0 -%}
               {%- for shot in photos -%}
-                <div class="relative h-full w-full shrink-0 snap-center" {{ shot.shopify_attributes }}>
-                  {%- render 'media',
-                    image: shot.settings.image,
-                    fallback: shot.settings.image_fallback,
-                    alt: shot.settings.alt,
-                    sizes: '(min-width: 1024px) 56vw, 100vw',
-                    class: 'object-cover object-center',
-                    priority: forloop.first,
-                    fill: true
-                  -%}
+                <div class="relative h-full w-full shrink-0 snap-center" {% if shot.settings.follows_colour %}data-gallery-colour-slide="{{ forloop.index0 }}"{% endif %} {{ shot.shopify_attributes }}>
+                  {%- if shot.settings.follows_colour -%}
+                    {%- comment -%}
+                      The colour slide: the block's own photograph until a colour
+                      is picked, then that colour's pack shot (see snippet). Both
+                      are studio shots on white; multiply lets the white take the
+                      frame's grey so the rounded frame still reads.
+                    {%- endcomment -%}
+                    <div class="absolute inset-0 mix-blend-multiply transition-opacity duration-300 ease-out" data-colour-photo-base>
+                      {%- render 'media',
+                        image: shot.settings.image,
+                        fallback: shot.settings.image_fallback,
+                        alt: shot.settings.alt,
+                        sizes: '(min-width: 1024px) 56vw, 100vw',
+                        class: 'object-cover object-center',
+                        priority: forloop.first,
+                        fill: true
+                      -%}
+                    </div>
+                    {%- render 'colour-photo-layers',
+                      product: p,
+                      colours: colours,
+                      ci: ci,
+                      sizes: '(min-width: 1024px) 56vw, 100vw',
+                      class: 'object-cover object-center',
+                      layer_class: 'mix-blend-multiply'
+                    -%}
+                  {%- else -%}
+                    {%- render 'media',
+                      image: shot.settings.image,
+                      fallback: shot.settings.image_fallback,
+                      alt: shot.settings.alt,
+                      sizes: '(min-width: 1024px) 56vw, 100vw',
+                      class: 'object-cover object-center',
+                      priority: forloop.first,
+                      fill: true
+                    -%}
+                  {%- endif -%}
                 </div>
               {%- endfor -%}
             {%- else -%}
@@ -187,11 +215,19 @@
                   type="button"
                   data-gallery-thumb="{{ forloop.index0 }}"
                   data-caption="{{ shot.settings.caption | escape }}"
+                  {% if shot.settings.follows_colour %}data-colour-caption="{{ shot.settings.colour_caption | default: '[colour], left and right' | escape }}"{% endif %}
                   aria-label="Photo {{ forloop.index }}: {{ shot.settings.caption | escape }}"
                   aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
                   class="relative size-14 shrink-0 overflow-hidden rounded-inner bg-wash transition-[scale,opacity,box-shadow] duration-160 ease-out active:scale-[0.97] sm:size-16 aria-[current=true]:ring-2 aria-[current=true]:ring-blue aria-[current=true]:ring-offset-2 aria-[current=true]:ring-offset-paper aria-[current=false]:opacity-70 aria-[current=false]:[@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100"
                 >
-                  {%- render 'media', image: shot.settings.image, fallback: shot.settings.image_fallback, alt: '', sizes: '64px', class: 'object-cover', fill: true -%}
+                  {%- if shot.settings.follows_colour -%}
+                    <span class="absolute inset-0 mix-blend-multiply transition-opacity duration-300 ease-out" data-colour-photo-base>
+                      {%- render 'media', image: shot.settings.image, fallback: shot.settings.image_fallback, alt: '', sizes: '64px', class: 'object-cover', fill: true -%}
+                    </span>
+                    {%- render 'colour-photo-layers', product: p, colours: colours, ci: ci, sizes: '64px', class: 'object-cover', layer_class: 'mix-blend-multiply' -%}
+                  {%- else -%}
+                    {%- render 'media', image: shot.settings.image, fallback: shot.settings.image_fallback, alt: '', sizes: '64px', class: 'object-cover', fill: true -%}
+                  {%- endif -%}
                 </button>
               {%- endfor -%}
             {%- else -%}
@@ -551,7 +587,9 @@
         { "type": "image_picker", "id": "image", "label": "Photograph" },
         { "type": "text", "id": "image_fallback", "label": "Bundled image file", "info": "Used when no photograph is chosen." },
         { "type": "textarea", "id": "alt", "label": "Description (alt text)" },
-        { "type": "text", "id": "caption", "label": "Caption" }
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "checkbox", "id": "follows_colour", "label": "Shows the picked colour", "default": false, "info": "Once a colour is picked, this photo becomes that colour's pack shot and the gallery turns to it." },
+        { "type": "text", "id": "colour_caption", "label": "Caption once a colour is picked", "default": "[colour], left and right", "info": "[colour] is replaced with the colour's name." }
       ]
     },
     {
@@ -560,7 +598,8 @@
       "settings": [
         { "type": "text", "id": "value", "label": "Option value", "info": "Exactly as on the product's variants." },
         { "type": "color", "id": "swatch", "label": "Swatch, first half", "default": "#111111" },
-        { "type": "color", "id": "accent", "label": "Swatch, second half", "default": "#111111" }
+        { "type": "color", "id": "accent", "label": "Swatch, second half", "default": "#111111" },
+        { "type": "image_picker", "id": "image", "label": "Photograph", "info": "Shown on the gallery's colour photo once this colour is picked. Leave empty to use the image attached to this colour's variants in Shopify." }
       ]
     },
     {

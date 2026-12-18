@@ -12,6 +12,9 @@
  *   [data-variant-id] [data-quantity]     the form's hidden inputs
  *   [data-submit] [data-submit-label] [data-submit-total]
  *   [data-size-fieldset]       scrolled to when no size is chosen
+ *   [data-colour-photo-base] [data-colour-photo=value]   stacked photo layers:
+ *                              the page's own photo until a colour is picked,
+ *                              then that colour's pack shot (if it has one)
  *   data-choice-on / data-choice-off on the host: the two class strings of the
  *   reference's choice() control.
  *
@@ -113,8 +116,24 @@ class HSBuy extends HTMLElement {
   }
 
   set(patch) {
+    if (patch.colour) this.colourPicked = true;
     Object.assign(this.state, patch);
     this.render();
+  }
+
+  /** Cross-fades the photo tile to the chosen colour's pack shot. */
+  renderPhoto() {
+    const base = this.querySelector('[data-colour-photo-base]');
+    const layers = [...this.querySelectorAll('[data-colour-photo]')];
+    const shown = this.colourPicked ? layers.find((l) => l.dataset.colourPhoto === this.state.colour) : null;
+    layers.forEach((l) => {
+      l.classList.toggle('opacity-0', l !== shown);
+      l.setAttribute('aria-hidden', String(l !== shown));
+    });
+    if (base) {
+      base.classList.toggle('opacity-0', Boolean(shown));
+      base.setAttribute('aria-hidden', String(Boolean(shown)));
+    }
   }
 
   /** The variant for the current colour and size. Before a size is chosen, the first size of that colour prices the tiers. */
@@ -147,6 +166,7 @@ class HSBuy extends HTMLElement {
     });
     const colourName = this.querySelector('[data-colour-name]');
     if (colourName && colour) colourName.textContent = colour;
+    this.renderPhoto();
 
     this.sizeButtons.forEach((b) => this.choice(b, b.dataset.size === size));
 

@@ -109,17 +109,35 @@
     <div class="mt-8 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-5">
       {%- comment -%}
         mix-blend-multiply lets a white studio shot take the tile's grey, so the
-        rounded tile reads as an object.
+        rounded tile reads as an object. It sits on each fading layer, not on
+        the <img>, because the fade's opacity would isolate the image's blend.
+
+        COLOUR PHOTOS. The page's own photograph shows until the visitor picks
+        a colour; from then on the tile shows that colour's pack shot. Each
+        colour's shot is the colour block's Photograph, or else the image
+        attached to that colour's variants in Shopify. A colour with neither
+        keeps the page's photograph. All layers are stacked and cross-faded by
+        hs-buy.js through data-colour-photo, so a swap never waits on a fetch.
       {%- endcomment -%}
       <div class="lg:col-span-7">
         <div class="relative aspect-[4/3] overflow-hidden rounded-panel bg-wash sm:aspect-[16/10] lg:sticky lg:top-[calc(var(--chrome)+1.5rem)] lg:aspect-square">
-          {%- render 'media',
-            image: section.settings.image,
-            fallback: section.settings.image_fallback,
-            alt: section.settings.image_alt,
+          <div class="absolute inset-0 mix-blend-multiply transition-opacity duration-300 ease-out" data-colour-photo-base>
+            {%- render 'media',
+              image: section.settings.image,
+              fallback: section.settings.image_fallback,
+              alt: section.settings.image_alt,
+              sizes: '(min-width: 1024px) 55vw, 100vw',
+              class: 'object-cover object-center',
+              fill: true
+            -%}
+          </div>
+          {%- render 'colour-photo-layers',
+            product: product,
+            colours: colours,
+            ci: ci,
             sizes: '(min-width: 1024px) 55vw, 100vw',
-            class: 'object-cover object-center mix-blend-multiply',
-            fill: true
+            class: 'object-cover object-center',
+            layer_class: 'mix-blend-multiply'
           -%}
         </div>
       </div>
@@ -314,7 +332,8 @@
       "settings": [
         { "type": "text", "id": "value", "label": "Option value", "info": "Exactly as on the product's variants." },
         { "type": "color", "id": "swatch", "label": "Swatch, left half", "default": "#111111" },
-        { "type": "color", "id": "accent", "label": "Swatch, right half", "default": "#111111" }
+        { "type": "color", "id": "accent", "label": "Swatch, right half", "default": "#111111" },
+        { "type": "image_picker", "id": "image", "label": "Photograph", "info": "Shown once this colour is picked. Leave empty to use the image attached to this colour's variants in Shopify." }
       ]
     },
     {

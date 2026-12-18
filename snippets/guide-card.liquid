@@ -58,7 +58,13 @@
       {%- if label != blank -%}
         {{ label }}
       {%- elsif article.tags.size > 0 -%}
-        {{ article.tags.first }}
+        {%- comment -%}
+          Tags are typed by hand in the admin and arrive in either case
+          ("choosing", "How they work"). Only the first letter is raised, so a
+          tag's own capitals ("Wudu & Masah") survive.
+        {%- endcomment -%}
+        {%- assign first_tag = article.tags.first -%}
+        {{- first_tag | slice: 0 | upcase -}}{{- first_tag | slice: 1, first_tag.size -}}
       {%- else -%}
         {{ article.published_at | date: format: 'date' }}
       {%- endif -%}

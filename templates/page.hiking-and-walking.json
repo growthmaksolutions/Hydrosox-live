@@ -14,7 +14,7 @@
     "hero": {
       "type": "activity-hero",
       "settings": {
-        "index": "01",
+        "index": "",
         "eyebrow": "Shop by use",
         "heading": "Four hours in, the boot gives up.",
         "lede": "Every waterproof boot wets out eventually — the outer soaks, the membrane stops breathing, and there is nowhere on a hill to dry anything. This is the layer that is still working when that happens.",

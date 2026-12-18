@@ -148,7 +148,7 @@
       "type": "content-statement",
       "settings": {
         "ground": "blue-wash",
-        "pace": "pace-loose",
+        "pace": "pace-tight",
         "eyebrow": "How this is tested",
         "heading": "We publish no test figures yet.",
         "body": "Independent test data is the only kind worth printing, and we do not have it yet. Rather than quote a hydrostatic head or a breathability rating we cannot evidence, we name the membrane and let you look it up.",

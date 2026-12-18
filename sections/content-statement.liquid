@@ -14,18 +14,18 @@
   {{ section.shopify_attributes }}
 >
   <div class="shell {{ section.settings.pace }}">
-    <div class="mx-auto max-w-[50rem] text-center">
+    <div class="mx-auto max-w-[60rem] text-center">
       {%- if section.settings.eyebrow != blank -%}
         <p class="eyebrow {% render 'content-tone', ground: ground, part: 'eyebrow' %}">{{ section.settings.eyebrow }}</p>
       {%- endif -%}
       <h2 class="type-h3 mt-3 text-balance">{{ section.settings.heading }}</h2>
       {%- if section.settings.body != blank -%}
-        <p class="type-body mx-auto mt-6 max-w-[58ch] text-pretty {% render 'content-tone', ground: ground, part: 'body' %}">
+        <p class="type-body mx-auto mt-5 max-w-[68ch] text-pretty {% render 'content-tone', ground: ground, part: 'body' %}">
           {{- section.settings.body -}}
         </p>
       {%- endif -%}
       {%- if section.settings.note != blank -%}
-        <p class="type-caption mx-auto mt-8 max-w-[54ch] font-normal text-pretty {% render 'content-tone', ground: ground, part: 'body' %}">
+        <p class="type-caption mx-auto mt-6 max-w-[72ch] font-normal text-pretty {% render 'content-tone', ground: ground, part: 'body' %}">
           {{- section.settings.note -}}
         </p>
       {%- endif -%}

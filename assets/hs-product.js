@@ -11,6 +11,9 @@
  * removes a utility class except `hidden`):
  *   [data-variants]        JSON: [{ id, available, price, options }]
  *   [data-gallery-strip] [data-gallery-thumb=i] [data-gallery-index] [data-gallery-caption]
+ *   [data-gallery-colour-slide=i]  the slide that follows the picked colour; its
+ *                              thumb carries data-colour-caption ("[colour], …")
+ *   [data-colour-photo-base] [data-colour-photo=value]   stacked photo layers
  *   [data-colour] [data-size] [data-tier] (data-qty, data-discount, data-label)
  *   [data-total] [data-save] inside each tier
  *   [data-price-total] [data-price-per] [data-price-per-value] [data-colour-name]
@@ -122,6 +125,14 @@
         if (caption && thumbs[i]) caption.textContent = thumbs[i].dataset.caption || '';
       };
 
+      this.gallery = {
+        strip,
+        thumbs,
+        caption,
+        current: () => current,
+        colourSlide: strip.querySelector('[data-gallery-colour-slide]'),
+      };
+
       strip.addEventListener(
         'scroll',
         () => {
@@ -167,8 +178,47 @@
     }
 
     set(patch) {
+      const picked = Boolean(patch.colour);
+      if (picked) this.colourPicked = true;
       Object.assign(this.state, patch);
       this.render();
+      if (picked) this.showColourSlide();
+    }
+
+    /** Swaps every colour photo layer (the colour slide and its thumb) to the picked colour. */
+    renderPhoto() {
+      if (!this.colourPicked) return;
+      const colour = this.state.colour;
+      const layers = [...this.querySelectorAll('[data-colour-photo]')];
+      const has = layers.some((l) => l.dataset.colourPhoto === colour);
+      layers.forEach((l) => {
+        const on = l.dataset.colourPhoto === colour;
+        l.classList.toggle('opacity-0', !on);
+        l.setAttribute('aria-hidden', String(!on));
+      });
+      this.querySelectorAll('[data-colour-photo-base]').forEach((b) => {
+        b.classList.toggle('opacity-0', has);
+        b.setAttribute('aria-hidden', String(has));
+      });
+      // The colour slide's caption names the colour it now shows.
+      const slide = this.gallery?.colourSlide;
+      if (!slide || !has) return;
+      const i = parseInt(slide.dataset.galleryColourSlide, 10);
+      const thumb = this.gallery.thumbs[i];
+      if (thumb?.dataset.colourCaption) {
+        thumb.dataset.caption = thumb.dataset.colourCaption.replace('[colour]', colour);
+        if (this.gallery.current() === i && this.gallery.caption) this.gallery.caption.textContent = thumb.dataset.caption;
+      }
+    }
+
+    /** Turns the gallery to the colour slide, so the pick is seen at once. */
+    showColourSlide() {
+      const slide = this.gallery?.colourSlide;
+      if (!slide || !this.querySelector(`[data-colour-photo="${CSS.escape(this.state.colour)}"]`)) return;
+      const { strip } = this.gallery;
+      const i = parseInt(slide.dataset.galleryColourSlide, 10);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      strip.scrollTo({ left: i * strip.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
     }
 
     /** The variant for the current colour and size; before a size is chosen, the colour's first available size prices the tiers. */
@@ -193,6 +243,7 @@
       this.colourButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.colour === colour)));
       const colourName = this.querySelector('[data-colour-name]');
       if (colourName && colour) colourName.textContent = colour;
+      this.renderPhoto();
       this.sizeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
 
       const variant = this.variant();

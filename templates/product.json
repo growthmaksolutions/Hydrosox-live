@@ -32,7 +32,9 @@
           "settings": {
             "image_fallback": "product-black-pair.webp",
             "alt": "A pair of black HydroSox crew socks side by side on white, the left and right markings on each foot.",
-            "caption": "Black, left and right"
+            "caption": "Black, left and right",
+            "follows_colour": true,
+            "colour_caption": "[colour], left and right"
           }
         },
         "photo_3": {
