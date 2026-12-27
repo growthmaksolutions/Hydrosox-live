@@ -128,8 +128,13 @@
 <section class="{% render 'scheme', scheme: scheme, part: 'panel' %}" {{ section.shopify_attributes }}>
   <div class="shell pace-base">
     <article>
-      {%- comment -%} Article header: kicker, title, standfirst — centred, as a statement. {%- endcomment -%}
-      <header class="mx-auto flex max-w-[52rem] flex-col items-center text-center">
+      {%- comment -%}
+        Article header: kicker, title, standfirst — centred, as a statement.
+        Guide titles are long questions (60–80 characters), so the title gets
+        a wide measure: at 20ch they stacked five lines deep with wide empty
+        sides. The standfirst keeps its own reading measure.
+      {%- endcomment -%}
+      <header class="mx-auto flex max-w-[76rem] flex-col items-center text-center">
         <p class="eyebrow flex flex-wrap items-center justify-center gap-x-2 gap-y-1 {% render 'scheme', scheme: scheme, part: 'eyebrow' %}">
           <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
             {{- article.published_at | date: format: 'date' -}}
@@ -143,7 +148,7 @@
             <span>{{ 'blogs.article.by' | t: author: article.author }}</span>
           {%- endif -%}
         </p>
-        <h1 class="type-h1 mt-4 max-w-[20ch] text-balance">{{ article.title }}</h1>
+        <h1 class="type-h1 mt-4 max-w-[28ch] text-balance">{{ article.title }}</h1>
         {%- if article.excerpt != blank -%}
           <div class="rte type-hero-body mt-6 max-w-[46ch] text-pretty {% render 'scheme', scheme: scheme, part: 'muted' %}">
             {{ article.excerpt }}
